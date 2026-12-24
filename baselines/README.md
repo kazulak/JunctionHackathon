@@ -51,6 +51,17 @@ Timeline: [PROVENANCE.md](../PROVENANCE.md). Known issues: [ERRATA.md](../ERRATA
 git history: `git show f3c0b3d:baselines/post_hackathon/<folder>/README.md`. Archived summaries may name configs
 that have since been removed; those are also in history at `f3c0b3d`.
 
+## Raw shots
+
+Every IQM surface-code job from 2026-06-08 on has its raw measurement records in `raw_shots.npz` next to its results
+(all circuits, shots and job IDs). The hackathon run's raw data was not kept. A test re-decodes the October runs and
+requires the archived numbers. To try another decoder:
+
+```bash
+python scripts/redecode_sweep.py baselines/post_hackathon/hw_20261012/A_current_design \
+    --decoder pymatching --option enable_correlations=true --output results/my_redecode
+```
+
 ## Archiving a new sweep
 
 ```bash

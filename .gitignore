@@ -27,6 +27,7 @@ gate_crushers_submission_*.zip
 Quantum Hack*.pdf
 *.npy
 *.npz
+!baselines/**/raw_shots.npz
 *.h5
 *.hdf5
 *.qasm

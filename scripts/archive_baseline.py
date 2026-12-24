@@ -1,4 +1,4 @@
-"""Archive a compact summary of a finished sweep under baselines/.
+"""Archive a compact summary of a finished sweep under baselines/ (for hardware also the raw shots).
 
     python scripts/archive_baseline.py results/<sweep>/<timestamp> --name <folder> \\
         --provenance post_hackathon --output-root baselines/post_hackathon --title "<title>"
@@ -19,6 +19,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from qec_pipeline.analysis.tables import fmt, read_sweep_csv, wilson_text, write_csv
+from qec_pipeline.artifacts import RAW_ARCHIVE, write_raw_archive
 from qec_pipeline.provenance import uuid7_time
 
 PROVENANCE_LABELS = {
@@ -68,6 +69,8 @@ def main() -> int:
     rows = read_sweep_csv(sweep_dir / "sweep_results.csv")
     hardware_rows = _hardware_rows(rows)
     write_csv(output_dir / "hardware_metadata.csv", hardware_rows)
+    if hardware_rows and write_raw_archive(sweep_dir, output_dir / RAW_ARCHIVE):
+        copied.append(RAW_ARCHIVE)
     _write_readme(
         output_dir, args.title or args.name, sweep_dir, rows, hardware_rows, copied, args.notes, args.provenance
     )
