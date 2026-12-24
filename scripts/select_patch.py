@@ -42,7 +42,8 @@ def main() -> int:
     options = config["mapping"].get("options") or {}
 
     ranked = rank_calibration_best_patches(stim_circuit, stim_to_dense, calibration, weights=weights, options=options)
-    print(f"{len(ranked)} native patches; lower score is better")
+    qubit_sets = {frozenset(candidate["stim_to_hardware"].values()) for candidate in ranked}
+    print(f"{len(ranked)} native placements on {len(qubit_sets)} distinct qubit sets; lower score is better")
     for candidate in ranked[: args.top]:
         print(f"  {candidate['score']:.4f}  data {candidate['data_hardware']}  ancilla {candidate['ancilla_hardware']}")
 

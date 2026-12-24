@@ -14,9 +14,10 @@ terms:
    adapted from it.
 
 2. IQM calibration data
-   configs/calibration/emerald_2026-06-06T*.json are calibration observation sets from IQM quantum
-   computers (54-qubit Emerald and 20-qubit Garnet), dated 2026-06-06 and
-   added during the hackathon.
+   configs/calibration/*.json are calibration observation sets from IQM quantum
+   computers. The two files dated 2026-06-06 were added during the hackathon
+   (emerald_2026-06-06T16_44_10Z.json is from the 20-qubit Garnet despite its
+   name); all later files are from the 54-qubit Emerald.
 
 3. Hackathon teammate contribution
    The repetition-code route in the hackathon submission (tag junction-quantum-hackathon-final-2026) was

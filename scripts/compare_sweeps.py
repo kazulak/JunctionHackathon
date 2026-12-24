@@ -1,5 +1,7 @@
 """Compare several rounds sweeps: per-round fits, tables, and plots.
 
+When sweeps cover different rounds (e.g. an ablation run at r = 1, 5, 9 only), add --common-rounds.
+
 python scripts/compare_sweeps.py hardware=results/<sweep>/<ts> model=results/<sweep>/<ts> --output <dir>
 """
 
@@ -27,12 +29,19 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("series", nargs="+", help="label=SWEEP_DIR_OR_CSV, e.g. baseline=results/run/sweep_results.csv")
     parser.add_argument("--output", type=Path, default=None, help="Defaults to results/comparisons/<timestamp>.")
+    parser.add_argument(
+        "--common-rounds",
+        action="store_true",
+        help="Use only round values present in every series, so fits over different ranges are not compared.",
+    )
     args = parser.parse_args()
 
     rows = []
     for item in args.series:
         label, path = _parse_series_arg(item)
         rows.extend(_read_rows(label, path))
+    if args.common_rounds:
+        rows = _common_rounds(rows)
 
     output_dir = args.output or Path("results") / "comparisons" / utc_timestamp()
     output_dir.mkdir(parents=True, exist_ok=False)
@@ -98,14 +107,13 @@ def _parse_series_arg(item: str) -> tuple[str, Path]:
 
 
 def _read_rows(label: str, path: Path) -> list[dict[str, Any]]:
-    """Sweep rows with a per-round LER (recomputed for old CSVs; blank for postselected rows)."""
+    """Sweep rows with a per-round LER (always recomputed; blank for postselected and saturated rows)."""
     rows = []
     for row in read_sweep_csv(path):
         postselected = is_postselected(row)
         per_round, per_round_sigma = (
             (None, None) if postselected else per_round_ler(row["ler"], row["uncertainty"], row["rounds"])
         )
-
         rows.append(
             {
                 "label": label,
@@ -113,12 +121,8 @@ def _read_rows(label: str, path: Path) -> list[dict[str, Any]]:
                 "rounds": row["rounds"],
                 "ler": row["ler"],
                 "uncertainty": row["uncertainty"],
-                "logical_error_per_round": None
-                if postselected
-                else _value_or(row, "logical_error_per_round", per_round),
-                "logical_error_per_round_uncertainty": (
-                    None if postselected else _value_or(row, "logical_error_per_round_uncertainty", per_round_sigma)
-                ),
+                "logical_error_per_round": per_round,
+                "logical_error_per_round_uncertainty": per_round_sigma,
                 "mean_detector_firing_rate": row.get("mean_detector_firing_rate"),
                 "max_detector_firing_rate": row.get("max_detector_firing_rate"),
                 "mean_syndrome_weight": row.get("mean_syndrome_weight"),
@@ -127,10 +131,20 @@ def _read_rows(label: str, path: Path) -> list[dict[str, Any]]:
                 "postselection_fraction": _value_or(row, "postselection_fraction", 1.0),
                 "logical_failures": row["logical_failures"],
                 "shots": row["shots"],
-                "source_csv": str(path),
+                "source_csv": path.as_posix(),
             }
         )
     return rows
+
+
+def _common_rounds(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    per_series: dict[tuple, set[int]] = {}
+    for row in rows:
+        per_series.setdefault((row["label"], row["basis"]), set()).add(row["rounds"])
+    common = set.intersection(*per_series.values())
+    if not common:
+        raise SystemExit("The series share no round values")
+    return [row for row in rows if row["rounds"] in common]
 
 
 def _value_or(row: dict[str, Any], key: str, fallback: Any) -> Any:
@@ -156,15 +170,15 @@ def _write_summary(output_dir: Path, rows: list[dict[str, Any]], fit_rows: list[
         "Binomial maximum-likelihood fit of P(r) = (1 - A(1-2e)^r)/2. "
         "Postselected series are excluded (their kept fraction changes with r).",
         "",
-        "| Label | Basis | Fit points | Error per round | 1-sigma | Amplitude A | Excluded points |",
-        "| --- | --- | ---: | ---: | ---: | ---: | ---: |",
+        "| Label | Basis | Fit points | Error per round | 1-sigma | Amplitude A | Excluded points | Note |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |",
     ]
     for row in fit_rows:
         lines.append(
             f"| {row['label']} | {row['basis']} | {row['fit_points']} | "
             f"{fmt(row['fitted_logical_error_per_round'], 6)} | "
             f"{fmt(row['fitted_logical_error_per_round_uncertainty'], 6)} | "
-            f"{fmt(row['fit_amplitude'], 6)} | {row['excluded_points']} |"
+            f"{fmt(row['fit_amplitude'], 6)} | {row['excluded_points']} | {row['note'] or ''} |"
         )
     lines += [
         "",

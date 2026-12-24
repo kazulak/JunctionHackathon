@@ -15,9 +15,9 @@ LER interval: Wilson score interval (~68%). Per-round LER is blank for postselec
 | 1 | memory_z | 0.014 | 0.009632–0.02031 | 0.014 | 0.063 | 500/500 | 7 | 500 | fixed / out-of-sample |
 | 1 | memory_x | 0.038 | 0.03033–0.04751 | 0.038 | 0.06825 | 500/500 | 19 | 500 | fixed / out-of-sample |
 | 3 | memory_z | 0.446 | 0.4239–0.4683 | 0.2619 | 0.3146 | 500/500 | 223 | 500 | fixed / out-of-sample |
-| 3 | memory_x | 0.472 | 0.4498–0.4944 | 0.3087 | 0.3398 | 500/500 | 236 | 500 | fixed / out-of-sample |
-| 5 | memory_z | 0.514 | 0.4916–0.5363 | 0.4909 | 0.3682 | 500/500 | 257 | 500 | fixed / out-of-sample |
-| 5 | memory_x | 0.494 | 0.4717–0.5163 | 0.2936 | 0.3788 | 500/500 | 247 | 500 | fixed / out-of-sample |
+| 3 | memory_x | 0.472 | 0.4498–0.4944 |  | 0.3398 | 500/500 | 236 | 500 | fixed / out-of-sample |
+| 5 | memory_z | 0.514 | 0.4916–0.5363 |  | 0.3682 | 500/500 | 257 | 500 | fixed / out-of-sample |
+| 5 | memory_x | 0.494 | 0.4717–0.5163 |  | 0.3788 | 500/500 | 247 | 500 | fixed / out-of-sample |
 
 ## Per-round fit
 
@@ -25,5 +25,9 @@ Binomial maximum-likelihood fit of P(r) = (1 - A(1-2e)^r)/2; postselected rows e
 
 | Basis | Fit points | Error per round | 1-sigma | Amplitude A |
 | --- | ---: | ---: | ---: | ---: |
-| memory_x | 3 | 0.2729 | 0.004788 | 2 |
-| memory_z | 3 | 0.2589 | 0.003192 | 2 |
+| memory_x | 3 |  |  |  |
+| memory_z | 3 |  |  |  |
+
+No fit: memory_x saturated: fewer than two round values are distinguishable from LER 0.5; memory_z saturated: amplitude at its bound, the points do not follow an exponential decay.
+
+Per-round values of saturated rows were removed on 2026-12-24 (ERRATA E7); measured counts are unchanged.

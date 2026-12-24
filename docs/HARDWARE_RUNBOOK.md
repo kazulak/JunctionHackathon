@@ -42,7 +42,7 @@ If the calibration file changes, update `calibration_file` in both `hw_d3_norese
 python scripts/select_patch.py configs/hw_d3_noreset_dd_iqm.yaml --calibration configs/calibration/<file>.json
 ```
 
-The October 2026 calibration still ranks the June patch (QB13–QB45) best among 60 native d=3 patches.
+The October 2026 calibration still ranks the June patch (QB13–QB45) best among the native d=3 patches (15 distinct qubit sets with 4 orientations each; 5 sets remain after the config's `exclude_qubits`).
 
 ## Prediction (archived before any new hardware run)
 
@@ -75,7 +75,7 @@ Fresh calibration (readout on the patch worse than on 2026-10-04), predictions p
 | Job | What | Outcome |
 | --- | --- | --- |
 | A | current design, r = 1–13, 1000 shots | **ε = 0.049 (Z), 0.038 (X)**; no saturation to r = 13 |
-| B | A with DD off, r = 1, 5, 9 | ε = 0.078 (Z), 0.050 (X): DD removes about a third of the error, mostly in memory_z (the model predicted memory_x only) |
+| B | A with DD off, r = 1, 5, 9 | ε = 0.078 (Z), 0.050 (X): DD removes about a third of the error in both bases (the model predicted memory_x only) |
 | C | June design on the same qubits, r = 1, 3, 5, 500 shots | LER 0.45–0.51 from r = 3: the June failure, reproduced side by side |
 
 Archive: `baselines/post_hackathon/hw_20261012` (prediction: `hw_20261012_prediction`).
@@ -126,6 +126,6 @@ python scripts/fit_noise_to_hardware.py export-targets --config configs/hw_d3_no
 ## Known limits
 
 - The noise model is still approximate: no leakage, crosstalk, or measurement-induced dephasing.
-- It mis-attributes the DD effect: it predicts DD helps only memory_x (idle dephasing), but on hardware DD helps memory_z more (2026-10-12).
+- It mis-attributes the DD effect: it predicts DD helps only memory_x (idle dephasing), but on hardware DD helps both bases by similar factors (2026-10-12).
 - The two-qubit scale (1.5) was fitted to June r=1 data. A refit on the October r=1 data (2q 1.5, readout ×3) over-predicted higher rounds and was not adopted.
 - A d=5 patch needs routing on Emerald and is above threshold in simulation, so it is not worth credits yet.

@@ -4,18 +4,18 @@
 
 Binomial maximum-likelihood fit of P(r) = (1 - A(1-2e)^r)/2. Postselected series are excluded (their kept fraction changes with r).
 
-| Label | Basis | Fit points | Error per round | 1-sigma | Amplitude A | Excluded points |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| hardware_A | memory_x | 7 | 0.038484 | 0.00175711 | 0.992153 | 0 |
-| hardware_A | memory_z | 7 | 0.0491592 | 0.00226502 | 0.974902 | 0 |
-| hardware_B_dd_off | memory_x | 3 | 0.0503785 | 0.00332322 | 1.02194 | 0 |
-| hardware_B_dd_off | memory_z | 3 | 0.0778893 | 0.0048691 | 1.07316 | 0 |
-| hardware_C_june | memory_x | 3 | 0.272933 | 0.00478793 | 2 | 0 |
-| hardware_C_june | memory_z | 3 | 0.258868 | 0.00319244 | 2 | 0 |
-| model_A | memory_x | 7 | 0.069439 | 0.000613899 | 1.07551 | 0 |
-| model_A | memory_z | 7 | 0.0447377 | 0.000390424 | 1.04768 | 0 |
-| model_B_dd_off | memory_x | 3 | 0.134897 | 0.00232999 | 1.14238 | 0 |
-| model_B_dd_off | memory_z | 3 | 0.0448618 | 0.000628256 | 1.05007 | 0 |
+| Label | Basis | Fit points | Error per round | 1-sigma | Amplitude A | Excluded points | Note |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| hardware_A | memory_x | 7 | 0.038484 | 0.00175711 | 0.992153 | 0 |  |
+| hardware_A | memory_z | 7 | 0.0491592 | 0.00226502 | 0.974902 | 0 |  |
+| hardware_B_dd_off | memory_x | 3 | 0.0503785 | 0.00332322 | 1.02194 | 0 |  |
+| hardware_B_dd_off | memory_z | 3 | 0.0778893 | 0.0048691 | 1.07316 | 0 |  |
+| hardware_C_june | memory_x | 3 |  |  |  | 0 | saturated: fewer than two round values are distinguishable from LER 0.5 |
+| hardware_C_june | memory_z | 3 |  |  |  | 0 | saturated: amplitude at its bound, the points do not follow an exponential decay |
+| model_A | memory_x | 7 | 0.069439 | 0.000613899 | 1.07551 | 0 |  |
+| model_A | memory_z | 7 | 0.0447377 | 0.000390424 | 1.04768 | 0 |  |
+| model_B_dd_off | memory_x | 3 | 0.134897 | 0.00232999 | 1.14238 | 0 |  |
+| model_B_dd_off | memory_z | 3 | 0.0448618 | 0.000628256 | 1.05007 | 0 |  |
 
 ## Sweep Rows
 
@@ -42,11 +42,11 @@ Binomial maximum-likelihood fit of P(r) = (1 - A(1-2e)^r)/2. Postselected series
 | hardware_B_dd_off | memory_z | 5 | 0.27 | 0.2562–0.2843 | 0.0719233 | 0.152 | 1 | 270 | 1000 |
 | hardware_B_dd_off | memory_z | 9 | 0.383 | 0.3678–0.3985 | 0.0745163 | 0.172694 | 1 | 383 | 1000 |
 | hardware_C_june | memory_x | 1 | 0.038 | 0.03033–0.04751 | 0.038 | 0.06825 | 1 | 19 | 500 |
-| hardware_C_june | memory_x | 3 | 0.472 | 0.4498–0.4944 | 0.308707 | 0.339833 | 1 | 236 | 500 |
-| hardware_C_june | memory_x | 5 | 0.494 | 0.4717–0.5163 | 0.293554 | 0.3788 | 1 | 247 | 500 |
+| hardware_C_june | memory_x | 3 | 0.472 | 0.4498–0.4944 |  | 0.339833 | 1 | 236 | 500 |
+| hardware_C_june | memory_x | 5 | 0.494 | 0.4717–0.5163 |  | 0.3788 | 1 | 247 | 500 |
 | hardware_C_june | memory_z | 1 | 0.014 | 0.009632–0.02031 | 0.014 | 0.063 | 1 | 7 | 500 |
 | hardware_C_june | memory_z | 3 | 0.446 | 0.4239–0.4683 | 0.26189 | 0.314583 | 1 | 223 | 500 |
-| hardware_C_june | memory_z | 5 | 0.514 | 0.4916–0.5363 | 0.490897 | 0.3682 | 1 | 257 | 500 |
+| hardware_C_june | memory_z | 5 | 0.514 | 0.4916–0.5363 |  | 0.3682 | 1 | 257 | 500 |
 | model_A | memory_x | 1 | 0.0376 | 0.03628–0.03897 | 0.0376 | 0.107675 | 1 | 752 | 20000 |
 | model_A | memory_x | 3 | 0.15075 | 0.1482–0.1533 | 0.0563653 | 0.195054 | 1 | 3015 | 20000 |
 | model_A | memory_x | 5 | 0.24775 | 0.2447–0.2508 | 0.063944 | 0.217073 | 1 | 4955 | 20000 |
