@@ -6,14 +6,22 @@ share one code path; on IQM all their circuits are submitted as one batch job.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import Any
 
 from qec_pipeline.analysis.metrics import is_postselected, per_round_ler, wilson_interval
 from qec_pipeline.analysis.reports import write_run_artifacts, write_run_summary
-from qec_pipeline.artifacts import prepare_run_directory
+from qec_pipeline.artifacts import (
+    prepare_run_directory,
+    write_circuit,
+    write_json,
+    write_raw_result,
+    write_run_config,
+)
 from qec_pipeline.backends import get_backend_runner
 from qec_pipeline.backends.iqm_hardware import run_iqm_hardware_batch_backend
 from qec_pipeline.circuit_preparation import build_circuit
+from qec_pipeline.config_schema import check_config_keys
 from qec_pipeline.decoders import get_decoder
 from qec_pipeline.syndromes import extract_detection_events
 
@@ -62,8 +70,12 @@ def run_experiments(configs: list[dict[str, Any]], require_single_layout: bool =
     """Run several experiments that share one backend; returns (run_dir, basis_results, notes) per config.
 
     Every circuit is built (and, with `require_single_layout`, checked to use one qubit layout)
-    before anything executes, so a hardware batch fails before spending credits.
+    before anything executes, so a hardware batch fails before spending credits. On hardware the
+    job ID is saved on submission and the raw shots before decoding, so a paid job is never lost
+    (`qec_pipeline/recovery.py`).
     """
+    for config in configs:
+        check_config_keys(config)
     runs = [(prepare_run_directory(config), [], []) for config in configs]  # (run_dir, basis_results, notes)
     jobs = [
         (index, basis, build_circuit(config, basis))
@@ -73,9 +85,27 @@ def run_experiments(configs: list[dict[str, Any]], require_single_layout: bool =
     if require_single_layout:
         check_single_layout([circuit for _index, _basis, circuit in jobs])
 
-    requests = [{"circuit": circuit, "mapping": configs[index]["mapping"]} for index, _basis, circuit in jobs]
-    raws = execute_circuits(configs[0]["backend"], requests)
+    basis_dirs = [runs[index][0] / basis for index, basis, _circuit in jobs]
+    for config, (run_dir, _results, _notes) in zip(configs, runs, strict=True):
+        write_run_config(run_dir, config)
+    for basis_dir, (_index, _basis, circuit) in zip(basis_dirs, jobs, strict=True):
+        basis_dir.mkdir()
+        write_circuit(basis_dir, circuit)
 
+    def on_submit(first: int, raw_infos: list[dict[str, Any]]) -> None:
+        for basis_dir, raw_info in zip(basis_dirs[first:], raw_infos, strict=False):
+            write_json(basis_dir / "submission.json", raw_info)
+
+    requests = [{"circuit": circuit, "mapping": configs[index]["mapping"]} for index, _basis, circuit in jobs]
+    raws = execute_circuits(configs[0]["backend"], requests, on_submit)
+    if configs[0]["backend"]["name"] == "iqm_hardware":
+        for basis_dir, raw in zip(basis_dirs, raws, strict=True):
+            write_raw_result(basis_dir, raw)
+    return decode_runs(configs, runs, jobs, raws)
+
+
+def decode_runs(configs: list[dict[str, Any]], runs: list[tuple], jobs: list[tuple], raws: list[tuple]) -> list[tuple]:
+    """Decode raw results and write every artifact; `jobs` holds (config index, basis, circuit)."""
     for (index, basis, circuit), raw in zip(jobs, raws, strict=True):
         config = configs[index]
         run_dir, basis_results, notes = runs[index]
@@ -84,7 +114,7 @@ def run_experiments(configs: list[dict[str, Any]], require_single_layout: bool =
         _predicted, _failures, ler, uncertainty, _info = decoded
         metrics = build_basis_metrics(basis, int(config["code"].get("rounds", 1)), decoded, syndromes[2])
 
-        (run_dir / basis).mkdir(parents=True, exist_ok=False)
+        (run_dir / basis).mkdir(parents=True, exist_ok=True)
         write_run_artifacts(run_dir / basis, circuit, raw, syndromes, metrics, config["artifacts"])
         basis_results.append((basis, circuit, raw, syndromes, decoded, metrics))
         notes.append(f"{basis}: LER {ler} +/- {uncertainty}")
@@ -94,10 +124,22 @@ def run_experiments(configs: list[dict[str, Any]], require_single_layout: bool =
     return runs
 
 
-def execute_circuits(backend: dict[str, Any], requests: list[dict[str, Any]]) -> list[tuple]:
-    """Run each {"circuit", "mapping"} request; on IQM with `batch_submit` (default) as one job."""
-    if _iqm_batch(backend):
-        return run_iqm_hardware_batch_backend(backend, requests)
+def execute_circuits(
+    backend: dict[str, Any],
+    requests: list[dict[str, Any]],
+    on_submit: Callable[[int, list[dict[str, Any]]], None] | None = None,
+) -> list[tuple]:
+    """Run each {"circuit", "mapping"} request; on IQM with `batch_submit` (default) as one job.
+
+    `on_submit(first_request_index, raw_infos)` is called for every IQM job once it is submitted.
+    """
+    if backend["name"] == "iqm_hardware":
+        size = len(requests) if _iqm_batch(backend) else 1
+        raws = []
+        for first in range(0, len(requests), size):
+            callback = None if on_submit is None else (lambda _id, infos, first=first: on_submit(first, infos))
+            raws += run_iqm_hardware_batch_backend(backend, requests[first : first + size], on_submit=callback)
+        return raws
     runner = get_backend_runner(backend["name"])
     return [runner(backend, request["circuit"], request["mapping"]) for request in requests]
 

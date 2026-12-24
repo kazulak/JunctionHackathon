@@ -10,16 +10,17 @@ from typing import Any
 from qec_pipeline.analysis.metrics import fit_per_round_error
 from qec_pipeline.analysis.plots import plot_vs_rounds
 from qec_pipeline.analysis.tables import SWEEP_COLUMNS, fmt, wilson_text, write_csv
-from qec_pipeline.artifacts import load_basis_run, sweep_basis_dirs, utc_timestamp
+from qec_pipeline.artifacts import load_basis_run, load_circuit, sweep_basis_dirs, utc_timestamp, write_run_config
 from qec_pipeline.circuit_preparation import build_circuit
 from qec_pipeline.codes import build_code_circuit
 from qec_pipeline.decoders import get_decoder
 from qec_pipeline.mapping import select_mapping_from_config
-from qec_pipeline.measurements import measurement_order_from_stim_circuit
 from qec_pipeline.pipeline import basis_list, build_basis_metrics, check_single_layout, run_experiments
 from qec_pipeline.provenance import provenance_line, run_provenance
 from qec_pipeline.stim_utils import stim_to_dense
 from qec_pipeline.syndromes import extract_detection_events
+
+SWEEP_CONFIG = "sweep_config.json"
 
 
 def round_values(start: int, stop: int, points: int) -> list[int]:
@@ -48,14 +49,22 @@ def run_rounds_sweep(base_config: dict[str, Any], rounds: list[int], output_root
     root = output_root or Path(base_config["artifacts"].get("root", "results"))
     sweep_dir = root / f"{base_config['experiment']['name']}_rounds_sweep" / utc_timestamp()
     sweep_dir.mkdir(parents=True, exist_ok=False)
+    write_run_config(sweep_dir, base_config, name=SWEEP_CONFIG)
 
     configs = [_round_config(base_config, value, runs_root=sweep_dir / "runs") for value in rounds]
+    write_sweep_results(sweep_dir, base_config, configs, run_experiments(configs, require_single_layout=True))
+    return sweep_dir
+
+
+def write_sweep_results(
+    sweep_dir: Path, base_config: dict[str, Any], configs: list[dict[str, Any]], results: list[tuple]
+) -> None:
+    """Sweep tables, plots and summary from the finished runs (one config and result per round value)."""
+    rounds = [int(config["code"]["rounds"]) for config in configs]
     rows = []
-    results = run_experiments(configs, require_single_layout=True)
     for config, (run_dir, basis_results, notes) in zip(configs, results, strict=True):
         rows += [_sweep_row(config["code"]["rounds"], result[-1], run_dir, notes) for result in basis_results]
     _write_sweep_outputs(sweep_dir, base_config, rounds, rows)
-    return sweep_dir
 
 
 def preflight_rounds_sweep(base_config: dict[str, Any], rounds: list[int]) -> list[dict[str, Any]]:
@@ -104,9 +113,7 @@ def redecode_sweep(sweep_dir: Path, decoder: dict[str, Any], output_dir: Path) -
     rows = []
     for basis_dir in sweep_basis_dirs(sweep_dir):
         run = load_basis_run(basis_dir)
-        stim_circuit, circuit_info = run["circuit"], run["circuit_info"]
-        detector_model = stim_circuit.detector_error_model(decompose_errors=True, approximate_disjoint_errors=True)
-        circuit = (stim_circuit, detector_model, measurement_order_from_stim_circuit(stim_circuit), circuit_info)
+        circuit, circuit_info = load_circuit(basis_dir), run["circuit_info"]
         syndromes = extract_detection_events(circuit, (run["measurements"], None, {}))
         decoded = get_decoder(decoder["name"])(decoder, circuit, syndromes)
         metrics = build_basis_metrics(basis_dir.name, int(circuit_info["rounds"]), decoded, syndromes[2])

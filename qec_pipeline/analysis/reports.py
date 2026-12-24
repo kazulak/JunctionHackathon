@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 from pathlib import Path
 from typing import Any
 
@@ -8,6 +7,7 @@ import numpy as np
 
 from qec_pipeline.analysis.diagnostics import build_run_diagnostics
 from qec_pipeline.analysis.measurement_diagnostics import build_measurement_diagnostics
+from qec_pipeline.artifacts import write_circuit, write_json
 from qec_pipeline.provenance import provenance_line, run_provenance
 
 
@@ -19,7 +19,7 @@ def write_run_summary(
 ) -> None:
     """Write `summary.md` and `provenance.json` for the whole experiment."""
     provenance = run_provenance()
-    _write_json(run_dir / "provenance.json", provenance)
+    write_json(run_dir / "provenance.json", provenance)
     lines = [
         f"# Run Summary: {config['experiment']['name']}",
         "",
@@ -84,8 +84,7 @@ def write_run_artifacts(
     measurements, counts, raw_info = raw
     detection_events, observable_flips, syndrome_info = syndromes
 
-    (run_dir / "circuit.stim").write_text(str(stim_circuit), encoding="utf-8")
-    _write_json(run_dir / "circuit_metadata.json", circuit_info)
+    write_circuit(run_dir, circuit)
     raw_info_for_json = dict(raw_info)
     qiskit_circuit_text = raw_info_for_json.pop("qiskit_circuit_text", None)
     transpiled_circuit_text = raw_info_for_json.pop("transpiled_circuit_text", None)
@@ -93,19 +92,19 @@ def write_run_artifacts(
         raw_info_for_json["measurement_one_rate"] = measurements.mean(axis=0)
         raw_info_for_json["mean_measurement_one_rate"] = float(measurements.mean())
 
-    _write_json(run_dir / "raw_metadata.json", raw_info_for_json)
-    _write_json(run_dir / "syndrome_metadata.json", syndrome_info)
-    _write_json(run_dir / "metrics.json", metrics)
-    _write_json(
+    write_json(run_dir / "raw_metadata.json", raw_info_for_json)
+    write_json(run_dir / "syndrome_metadata.json", syndrome_info)
+    write_json(run_dir / "metrics.json", metrics)
+    write_json(
         run_dir / "diagnostics.json",
         build_run_diagnostics(circuit_info, raw_info_for_json, syndrome_info, metrics),
     )
-    _write_json(
+    write_json(
         run_dir / "measurement_diagnostics.json",
         build_measurement_diagnostics(stim_circuit, measurements, raw_info_for_json),
     )
     if counts is not None:
-        _write_json(run_dir / "counts.json", counts)
+        write_json(run_dir / "counts.json", counts)
     if qiskit_circuit_text is not None:
         (run_dir / "qiskit_circuit.txt").write_text(qiskit_circuit_text, encoding="utf-8")
     if transpiled_circuit_text is not None:
@@ -127,10 +126,6 @@ def write_run_artifacts(
         )
 
 
-def _write_json(path: Path, data: object) -> None:
-    path.write_text(json.dumps(_jsonable(data), indent=2, sort_keys=True) + "\n", encoding="utf-8")
-
-
 def _write_table_head(path: Path, table: object, max_rows: int) -> None:
     rows = _rows(table)[:max_rows]
     text = "\n".join(",".join("1" if bool(value) else "0" for value in row) for row in rows)
@@ -141,15 +136,3 @@ def _rows(table: object) -> list[list[object]]:
     if hasattr(table, "tolist"):
         return table.tolist()
     return list(table)
-
-
-def _jsonable(value: object) -> object:
-    if isinstance(value, dict):
-        return {str(key): _jsonable(item) for key, item in value.items()}
-    if isinstance(value, (list, tuple)):
-        return [_jsonable(item) for item in value]
-    if hasattr(value, "tolist"):
-        return value.tolist()
-    if hasattr(value, "item"):
-        return value.item()
-    return value

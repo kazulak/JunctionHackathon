@@ -2,10 +2,12 @@ from __future__ import annotations
 
 import json
 import os
+from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from qec_pipeline.config_schema import check_backend_options
 from qec_pipeline.mapping.calibration import label_sort_key
 
 
@@ -32,36 +34,46 @@ def run_iqm_hardware_backend(
 def run_iqm_hardware_batch_backend(
     backend: dict[str, Any],
     requests: list[dict[str, Any]],
+    on_submit: Callable[[str, list[dict[str, Any]]], None] | None = None,
 ) -> list[tuple]:
-    """Submit several IQM circuits in one batch job and return raw tuples."""
+    """Submit several IQM circuits in one batch job and return raw tuples.
+
+    `on_submit(job_id, raw_infos)` is called right after submission, before waiting for
+    results, so the caller can store what is needed to fetch a paid job again.
+    """
     iqm_backend, prepared, compile_options = prepare_iqm_batch(backend, requests)
-    transpiled_circuits = [item["transpiled_circuit"] for item in prepared]
+    raw_infos = [_raw_info(backend, item, index, len(prepared)) for index, item in enumerate(prepared)]
     job = iqm_backend.run(
-        transpiled_circuits,
+        [item["transpiled_circuit"] for item in prepared],
         shots=int(backend["shots"]),
         circuit_compilation_options=compile_options,
     )
-    result = job.result()
-    batch_size = len(prepared)
+    job_id = str(job.job_id())
+    print(f"IQM job submitted: {job_id}", flush=True)
+    raw_infos = [{**info, "job_id": job_id} for info in raw_infos]
+    if on_submit is not None:
+        on_submit(job_id, raw_infos)
+    return collect_iqm_results(job, raw_infos)
 
-    raws = []
-    for index, item in enumerate(prepared):
-        counts = result.get_counts(index)
-        memory = _memory_or_none(result, index)
-        calibration_set_id = getattr(result.results[index], "calibration_set_id", None)
-        raws.append(
-            _raw_tuple(
-                backend,
-                item,
-                counts,
-                job,
-                index,
-                batch_size,
-                memory=memory,
-                calibration_set_id=calibration_set_id,
-            )
-        )
-    return raws
+
+def retrieve_iqm_results(backend: dict[str, Any], job_id: str, raw_infos: list[dict[str, Any]]) -> list[tuple]:
+    """Fetch the results of an already submitted job (no new job, no credits)."""
+    return collect_iqm_results(connect_iqm_backend(backend.get("options") or {}).retrieve_job(job_id), raw_infos)
+
+
+def collect_iqm_results(job: Any, raw_infos: list[dict[str, Any]]) -> list[tuple]:
+    """Wait for `job` and return one (measurements, counts, raw_info) tuple per circuit."""
+    job_id = raw_infos[0]["job_id"] if raw_infos else str(job.job_id())
+    try:
+        result = job.result()
+    except Exception as exc:
+        raise RuntimeError(
+            f"IQM job {job_id} was submitted, but its results were not retrieved ({type(exc).__name__}: {exc}). "
+            "Do not resubmit; fetch it with `python scripts/recover_iqm_job.py <run or sweep folder>`."
+        ) from exc
+    if not getattr(result, "success", True):
+        raise RuntimeError(f"IQM job {job_id} did not complete successfully; check it in the Resonance dashboard.")
+    return [_raw_tuple(info, result, int(info["batch_index"])) for info in raw_infos]
 
 
 def prepare_iqm_batch(
@@ -74,16 +86,8 @@ def prepare_iqm_batch(
     fails here. Used both by the real submission and by preflight checks.
     """
     options = backend.get("options", {}) or {}
-    _validate_backend_options(options)
-    load_dotenv()
-
-    from iqm.qiskit_iqm import IQMProvider
-
-    provider = IQMProvider(
-        options.get("server_url", os.environ.get("IQM_SERVER_URL", "https://resonance.meetiqm.com")),
-        **_provider_args(options),
-    )
-    iqm_backend = provider.get_backend()
+    check_backend_options(options)
+    iqm_backend = connect_iqm_backend(options)
     prepared = [
         prepare_iqm_request(backend, request["circuit"], request.get("mapping"), iqm_backend)
         for request in requests
@@ -96,6 +100,19 @@ def prepare_iqm_batch(
     )
     _check_calibration_is_current(run_request.calibration_set_id, requests, options)
     return iqm_backend, prepared, compile_options
+
+
+def connect_iqm_backend(options: dict[str, Any]) -> Any:
+    """Live IQM backend for these options; the token comes from `.env` or the environment."""
+    load_dotenv()
+
+    from iqm.qiskit_iqm import IQMProvider
+
+    provider = IQMProvider(
+        options.get("server_url", os.environ.get("IQM_SERVER_URL", "https://resonance.meetiqm.com")),
+        **_provider_args(options),
+    )
+    return provider.get_backend()
 
 
 def _check_calibration_is_current(
@@ -145,19 +162,6 @@ def circuit_compilation_options(options: dict[str, Any]) -> Any:
     if options.get("max_circuit_duration_over_t2") is not None:
         kwargs["max_circuit_duration_over_t2"] = float(options["max_circuit_duration_over_t2"])
     return CircuitCompilationOptions(**kwargs)
-
-
-def _validate_backend_options(options: dict[str, Any]) -> None:
-    """Reject options that would be silently ignored or that moved, before any IQM connection."""
-    for moved in ("omit_repeated_resets", "mid_circuit_reset"):
-        if moved in options:
-            raise ValueError(
-                f"backend.options.{moved} is no longer supported: the reset strategy changes the "
-                "circuit and its detector error model, so set `code.mid_circuit_reset` "
-                "(reset | feedforward | none) instead."
-            )
-    if "dd_sequence" in options:
-        raise ValueError("backend.options.dd_sequence is not supported; IQM's standard DD strategy is used.")
 
 
 def _memory_or_none(result: Any, index: int) -> list[str] | None:
@@ -219,40 +223,43 @@ def prepare_iqm_request(
     }
 
 
-def _raw_tuple(
-    backend: dict[str, Any],
-    item: dict[str, Any],
-    counts: dict[str, int],
-    job: Any,
-    batch_index: int,
-    batch_size: int,
-    memory: list[str] | None = None,
-    calibration_set_id: Any = None,
-) -> tuple:
+def _raw_tuple(raw_info: dict[str, Any], result: Any, index: int) -> tuple:
     from qec_pipeline.measurements import counts_to_measurement_array, memory_to_measurement_array
 
-    stim_circuit = item["stim_circuit"]
-    circuit_info = item["circuit_info"]
     # Records are decoded against the same Stim circuit that encodes the reset
     # strategy, so raw records are used directly (no software virtualization).
+    counts = result.get_counts(index)
+    memory = _memory_or_none(result, index)
+    num_measurements = int(raw_info["num_measurements"])
     if memory is not None:
-        measurements = memory_to_measurement_array(memory, stim_circuit.num_measurements)
+        measurements = memory_to_measurement_array(memory, num_measurements)
     else:
         measurements = counts_to_measurement_array(
             counts,
-            num_measurements=stim_circuit.num_measurements,
-            total_shots=int(backend["shots"]),
+            num_measurements=num_measurements,
+            total_shots=int(raw_info["shots"]),
         )
+    calibration_set_id = getattr(result.results[index], "calibration_set_id", None)
+    info = {
+        **raw_info,
+        "shot_order_preserved": memory is not None,
+        "calibration_set_id": str(calibration_set_id) if calibration_set_id else None,
+    }
+    return measurements, counts, info
 
+
+def _raw_info(backend: dict[str, Any], item: dict[str, Any], batch_index: int, batch_size: int) -> dict[str, Any]:
+    """Everything known about one circuit of a batch before it runs."""
+    circuit_info = item["circuit_info"]
     qiskit_ops = dict(item["qiskit_circuit"].count_ops())
     transpiled_ops = dict(item["transpiled_circuit"].count_ops())
     qiskit_depth = item["qiskit_circuit"].depth()
     transpiled_depth = item["transpiled_circuit"].depth()
-    raw_info = {
+    return {
         "backend": backend["name"],
         "quantum_computer": backend.get("options", {}).get("quantum_computer", "emerald"),
         "shots": int(backend["shots"]),
-        "job_id": job.job_id(),
+        "num_measurements": item["stim_circuit"].num_measurements,
         "batch_index": batch_index,
         "batch_size": batch_size,
         "qiskit_depth": qiskit_depth,
@@ -262,8 +269,6 @@ def _raw_tuple(
         "transpilation_metrics": _transpilation_metrics(
             qiskit_ops, transpiled_ops, qiskit_depth, transpiled_depth, item["mapping_info"]
         ),
-        "shot_order_preserved": memory is not None,
-        "calibration_set_id": str(calibration_set_id) if calibration_set_id else None,
         "calibration_file_age": item.get("calibration_file_age"),
         "physical_loci": item.get("physical_loci"),
         "omit_initial_resets": item["omit_initial_resets"],
@@ -279,8 +284,6 @@ def _raw_tuple(
         "qiskit_circuit_text": str(item["qiskit_circuit"]),
         "transpiled_circuit_text": TRANSPILED_DRAWING_HEADER + str(item["transpiled_circuit"]),
     }
-
-    return measurements, counts, raw_info
 
 
 def _compilation_options_record(options: dict[str, Any]) -> dict[str, Any]:

@@ -98,6 +98,15 @@ Archive: `baselines/post_hackathon/hw_20261012` (prediction: `hw_20261012_predic
 
 Always run `--preflight` (free) first, and `scripts/fetch_calibration.py` after IQM recalibrates.
 
+## If a run is interrupted (free)
+
+A submitted job is paid for even if the connection drops, so do not resubmit it. The job ID is printed and saved
+in `submission.json` on submission, and the raw shots are saved before decoding. To finish the run:
+
+```bash
+python scripts/recover_iqm_job.py results/<sweep>/<ts>
+```
+
 ## After each run (free)
 
 ```bash

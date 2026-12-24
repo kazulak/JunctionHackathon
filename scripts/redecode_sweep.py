@@ -19,6 +19,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from qec_pipeline.artifacts import utc_timestamp
 from qec_pipeline.config import apply_overrides, load_experiment_config
+from qec_pipeline.config_schema import check_decoder_options
 from qec_pipeline.sweeps import redecode_sweep
 
 
@@ -42,6 +43,7 @@ def main() -> int:
         args.option.append(f"folds={args.folds}")
     decoder["options"] = decoder.get("options") or {}
     apply_overrides(decoder["options"], args.option, rename=False)
+    check_decoder_options(decoder)
 
     output = (
         args.output or args.sweep_dir.parent / f"{args.sweep_dir.name}_redecoded_{decoder['name']}_{utc_timestamp()}"
