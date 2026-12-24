@@ -18,7 +18,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from qec_pipeline.backends.iqm_hardware import load_dotenv
+from qec_pipeline.backends.iqm_hardware import connect_iqm_backend, load_dotenv
 
 
 def main() -> int:
@@ -28,11 +28,8 @@ def main() -> int:
     args = parser.parse_args()
 
     load_dotenv()
-    from iqm.iqm_client import IQMClient
-
     computer = args.quantum_computer or os.environ.get("IQM_QUANTUM_COMPUTER", "emerald")
-    client = IQMClient(os.environ.get("IQM_SERVER_URL", "https://resonance.meetiqm.com"), quantum_computer=computer)
-    metric_set = client.get_quality_metric_set()
+    metric_set = connect_iqm_backend({"quantum_computer": computer}).client.get_quality_metric_set()
     data = metric_set.model_dump(mode="json")
     data["fetched_for_quantum_computer"] = computer
     data["calibration_set_id"] = str(data.get("describes_id"))
