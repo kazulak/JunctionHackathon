@@ -126,6 +126,5 @@ python scripts/fit_noise_to_hardware.py export-targets --config configs/hw_d3_no
 ## Known limits
 
 - The noise model is still approximate: no leakage, crosstalk, or measurement-induced dephasing.
-- It mis-attributes the DD effect: it predicts DD helps only memory_x (idle dephasing), but on hardware DD helps both bases by similar factors (2026-10-12).
-- The two-qubit scale (1.5) was fitted to June r=1 data. A refit on the October r=1 data (2q 1.5, readout ×3) over-predicted higher rounds and was not adopted.
+- Its settings come from the October shots at all rounds (`baselines/post_hackathon/noise_fit_shots_20261225/`). It still predicts r = 1 too low, the 2026-10-12 memory_x run too high, and the harm of switching DD off too large.
 - A d=5 patch needs routing on Emerald and is above threshold in simulation, so it is not worth credits yet.

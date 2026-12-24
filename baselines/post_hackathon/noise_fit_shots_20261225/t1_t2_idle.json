@@ -1,0 +1,474 @@
+{
+  "config": {
+    "logical": [
+      {
+        "basis": "memory_z",
+        "hardware_correlated": 0.0355,
+        "hardware_mwpm": 0.0355,
+        "model_correlated": 0.01205,
+        "model_mwpm": 0.01205,
+        "rounds": 1,
+        "run": "hw_d3_noreset_dd_20261004",
+        "shots": 2000
+      },
+      {
+        "basis": "memory_x",
+        "hardware_correlated": 0.0395,
+        "hardware_mwpm": 0.0395,
+        "model_correlated": 0.0227,
+        "model_mwpm": 0.0227,
+        "rounds": 1,
+        "run": "hw_d3_noreset_dd_20261004",
+        "shots": 2000
+      },
+      {
+        "basis": "memory_z",
+        "hardware_correlated": 0.0835,
+        "hardware_mwpm": 0.0905,
+        "model_correlated": 0.058,
+        "model_mwpm": 0.0592,
+        "rounds": 3,
+        "run": "hw_d3_noreset_dd_20261004",
+        "shots": 2000
+      },
+      {
+        "basis": "memory_x",
+        "hardware_correlated": 0.106,
+        "hardware_mwpm": 0.114,
+        "model_correlated": 0.0989,
+        "model_mwpm": 0.104,
+        "rounds": 3,
+        "run": "hw_d3_noreset_dd_20261004",
+        "shots": 2000
+      },
+      {
+        "basis": "memory_z",
+        "hardware_correlated": 0.1455,
+        "hardware_mwpm": 0.1545,
+        "model_correlated": 0.1043,
+        "model_mwpm": 0.1096,
+        "rounds": 5,
+        "run": "hw_d3_noreset_dd_20261004",
+        "shots": 2000
+      },
+      {
+        "basis": "memory_x",
+        "hardware_correlated": 0.145,
+        "hardware_mwpm": 0.1605,
+        "model_correlated": 0.16435,
+        "model_mwpm": 0.17375,
+        "rounds": 5,
+        "run": "hw_d3_noreset_dd_20261004",
+        "shots": 2000
+      },
+      {
+        "basis": "memory_z",
+        "hardware_correlated": 0.188,
+        "hardware_mwpm": 0.1975,
+        "model_correlated": 0.14535,
+        "model_mwpm": 0.1536,
+        "rounds": 7,
+        "run": "hw_d3_noreset_dd_20261004",
+        "shots": 2000
+      },
+      {
+        "basis": "memory_x",
+        "hardware_correlated": 0.2025,
+        "hardware_mwpm": 0.229,
+        "model_correlated": 0.22015,
+        "model_mwpm": 0.23175,
+        "rounds": 7,
+        "run": "hw_d3_noreset_dd_20261004",
+        "shots": 2000
+      },
+      {
+        "basis": "memory_z",
+        "hardware_correlated": 0.061,
+        "hardware_mwpm": 0.061,
+        "model_correlated": 0.0189,
+        "model_mwpm": 0.0189,
+        "rounds": 1,
+        "run": "A_current_design",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_x",
+        "hardware_correlated": 0.041,
+        "hardware_mwpm": 0.041,
+        "model_correlated": 0.03445,
+        "model_mwpm": 0.03445,
+        "rounds": 1,
+        "run": "A_current_design",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_z",
+        "hardware_correlated": 0.129,
+        "hardware_mwpm": 0.143,
+        "model_correlated": 0.0711,
+        "model_mwpm": 0.07445,
+        "rounds": 3,
+        "run": "A_current_design",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_x",
+        "hardware_correlated": 0.113,
+        "hardware_mwpm": 0.121,
+        "model_correlated": 0.1241,
+        "model_mwpm": 0.12585,
+        "rounds": 3,
+        "run": "A_current_design",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_z",
+        "hardware_correlated": 0.176,
+        "hardware_mwpm": 0.195,
+        "model_correlated": 0.1232,
+        "model_mwpm": 0.12995,
+        "rounds": 5,
+        "run": "A_current_design",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_x",
+        "hardware_correlated": 0.129,
+        "hardware_mwpm": 0.14,
+        "model_correlated": 0.1959,
+        "model_mwpm": 0.2018,
+        "rounds": 5,
+        "run": "A_current_design",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_z",
+        "hardware_correlated": 0.225,
+        "hardware_mwpm": 0.281,
+        "model_correlated": 0.16735,
+        "model_mwpm": 0.1773,
+        "rounds": 7,
+        "run": "A_current_design",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_x",
+        "hardware_correlated": 0.187,
+        "hardware_mwpm": 0.202,
+        "model_correlated": 0.2566,
+        "model_mwpm": 0.2614,
+        "rounds": 7,
+        "run": "A_current_design",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_z",
+        "hardware_correlated": 0.264,
+        "hardware_mwpm": 0.304,
+        "model_correlated": 0.20305,
+        "model_mwpm": 0.21795,
+        "rounds": 9,
+        "run": "A_current_design",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_x",
+        "hardware_correlated": 0.236,
+        "hardware_mwpm": 0.242,
+        "model_correlated": 0.3036,
+        "model_mwpm": 0.31435,
+        "rounds": 9,
+        "run": "A_current_design",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_z",
+        "hardware_correlated": 0.318,
+        "hardware_mwpm": 0.336,
+        "model_correlated": 0.23895,
+        "model_mwpm": 0.2534,
+        "rounds": 11,
+        "run": "A_current_design",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_x",
+        "hardware_correlated": 0.267,
+        "hardware_mwpm": 0.287,
+        "model_correlated": 0.33975,
+        "model_mwpm": 0.34995,
+        "rounds": 11,
+        "run": "A_current_design",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_z",
+        "hardware_correlated": 0.345,
+        "hardware_mwpm": 0.375,
+        "model_correlated": 0.2643,
+        "model_mwpm": 0.2798,
+        "rounds": 13,
+        "run": "A_current_design",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_x",
+        "hardware_correlated": 0.299,
+        "hardware_mwpm": 0.323,
+        "model_correlated": 0.37255,
+        "model_mwpm": 0.3778,
+        "rounds": 13,
+        "run": "A_current_design",
+        "shots": 1000
+      }
+    ],
+    "mismatch_fit": 22.5154389350778,
+    "mismatch_test": 8.505437027370682,
+    "scales": {
+      "idle": 1.0,
+      "measurement": 1.0,
+      "one_qubit": 1.0,
+      "qnd": 1.0,
+      "two_qubit": 1.0
+    }
+  },
+  "fit": "baselines/post_hackathon/hw_d3_noreset_dd_20261004",
+  "fitted": {
+    "logical": [
+      {
+        "basis": "memory_z",
+        "hardware_correlated": 0.0355,
+        "hardware_mwpm": 0.0355,
+        "model_correlated": 0.015,
+        "model_mwpm": 0.015,
+        "rounds": 1,
+        "run": "hw_d3_noreset_dd_20261004",
+        "shots": 2000
+      },
+      {
+        "basis": "memory_x",
+        "hardware_correlated": 0.041,
+        "hardware_mwpm": 0.041,
+        "model_correlated": 0.02675,
+        "model_mwpm": 0.02675,
+        "rounds": 1,
+        "run": "hw_d3_noreset_dd_20261004",
+        "shots": 2000
+      },
+      {
+        "basis": "memory_z",
+        "hardware_correlated": 0.0865,
+        "hardware_mwpm": 0.089,
+        "model_correlated": 0.06685,
+        "model_mwpm": 0.07095,
+        "rounds": 3,
+        "run": "hw_d3_noreset_dd_20261004",
+        "shots": 2000
+      },
+      {
+        "basis": "memory_x",
+        "hardware_correlated": 0.111,
+        "hardware_mwpm": 0.1135,
+        "model_correlated": 0.1171,
+        "model_mwpm": 0.1213,
+        "rounds": 3,
+        "run": "hw_d3_noreset_dd_20261004",
+        "shots": 2000
+      },
+      {
+        "basis": "memory_z",
+        "hardware_correlated": 0.15,
+        "hardware_mwpm": 0.151,
+        "model_correlated": 0.1119,
+        "model_mwpm": 0.11965,
+        "rounds": 5,
+        "run": "hw_d3_noreset_dd_20261004",
+        "shots": 2000
+      },
+      {
+        "basis": "memory_x",
+        "hardware_correlated": 0.1455,
+        "hardware_mwpm": 0.157,
+        "model_correlated": 0.19015,
+        "model_mwpm": 0.19825,
+        "rounds": 5,
+        "run": "hw_d3_noreset_dd_20261004",
+        "shots": 2000
+      },
+      {
+        "basis": "memory_z",
+        "hardware_correlated": 0.2025,
+        "hardware_mwpm": 0.2175,
+        "model_correlated": 0.1555,
+        "model_mwpm": 0.16785,
+        "rounds": 7,
+        "run": "hw_d3_noreset_dd_20261004",
+        "shots": 2000
+      },
+      {
+        "basis": "memory_x",
+        "hardware_correlated": 0.1955,
+        "hardware_mwpm": 0.2175,
+        "model_correlated": 0.25025,
+        "model_mwpm": 0.2619,
+        "rounds": 7,
+        "run": "hw_d3_noreset_dd_20261004",
+        "shots": 2000
+      },
+      {
+        "basis": "memory_z",
+        "hardware_correlated": 0.061,
+        "hardware_mwpm": 0.061,
+        "model_correlated": 0.02045,
+        "model_mwpm": 0.02045,
+        "rounds": 1,
+        "run": "A_current_design",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_x",
+        "hardware_correlated": 0.041,
+        "hardware_mwpm": 0.041,
+        "model_correlated": 0.04415,
+        "model_mwpm": 0.04415,
+        "rounds": 1,
+        "run": "A_current_design",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_z",
+        "hardware_correlated": 0.128,
+        "hardware_mwpm": 0.136,
+        "model_correlated": 0.0809,
+        "model_mwpm": 0.08695,
+        "rounds": 3,
+        "run": "A_current_design",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_x",
+        "hardware_correlated": 0.106,
+        "hardware_mwpm": 0.113,
+        "model_correlated": 0.1485,
+        "model_mwpm": 0.1535,
+        "rounds": 3,
+        "run": "A_current_design",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_z",
+        "hardware_correlated": 0.176,
+        "hardware_mwpm": 0.191,
+        "model_correlated": 0.1341,
+        "model_mwpm": 0.1455,
+        "rounds": 5,
+        "run": "A_current_design",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_x",
+        "hardware_correlated": 0.119,
+        "hardware_mwpm": 0.131,
+        "model_correlated": 0.23125,
+        "model_mwpm": 0.24065,
+        "rounds": 5,
+        "run": "A_current_design",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_z",
+        "hardware_correlated": 0.208,
+        "hardware_mwpm": 0.243,
+        "model_correlated": 0.1783,
+        "model_mwpm": 0.19145,
+        "rounds": 7,
+        "run": "A_current_design",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_x",
+        "hardware_correlated": 0.197,
+        "hardware_mwpm": 0.197,
+        "model_correlated": 0.2892,
+        "model_mwpm": 0.2982,
+        "rounds": 7,
+        "run": "A_current_design",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_z",
+        "hardware_correlated": 0.239,
+        "hardware_mwpm": 0.28,
+        "model_correlated": 0.21935,
+        "model_mwpm": 0.23375,
+        "rounds": 9,
+        "run": "A_current_design",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_x",
+        "hardware_correlated": 0.234,
+        "hardware_mwpm": 0.243,
+        "model_correlated": 0.34395,
+        "model_mwpm": 0.3553,
+        "rounds": 9,
+        "run": "A_current_design",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_z",
+        "hardware_correlated": 0.313,
+        "hardware_mwpm": 0.328,
+        "model_correlated": 0.25445,
+        "model_mwpm": 0.27205,
+        "rounds": 11,
+        "run": "A_current_design",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_x",
+        "hardware_correlated": 0.26,
+        "hardware_mwpm": 0.268,
+        "model_correlated": 0.38325,
+        "model_mwpm": 0.3928,
+        "rounds": 11,
+        "run": "A_current_design",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_z",
+        "hardware_correlated": 0.344,
+        "hardware_mwpm": 0.364,
+        "model_correlated": 0.28295,
+        "model_mwpm": 0.3011,
+        "rounds": 13,
+        "run": "A_current_design",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_x",
+        "hardware_correlated": 0.295,
+        "hardware_mwpm": 0.3,
+        "model_correlated": 0.4106,
+        "model_mwpm": 0.4176,
+        "rounds": 13,
+        "run": "A_current_design",
+        "shots": 1000
+      }
+    ],
+    "mismatch_fit": 16.432308967765934,
+    "mismatch_test": 5.073501402719443,
+    "scales": {
+      "idle": 1.4810093621214449,
+      "measurement": 0.7516478344125508,
+      "one_qubit": 1.0,
+      "qnd": 0.003343117451049893,
+      "two_qubit": 0.6840754686049882
+    }
+  },
+  "fixed": {
+    "one_qubit": 1.0
+  },
+  "idle_model": "pauli_twirl",
+  "test": "baselines/post_hackathon/hw_20261012/A_current_design"
+}

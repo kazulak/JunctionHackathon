@@ -79,9 +79,11 @@ class _IqmNoiseBuilder:
     - gates: DEPOLARIZE1/2 after H/X/Z and CX/CZ; randomized-benchmarking
       infidelities are converted to Pauli probabilities for IQM observation sets;
     - readout: symmetric flip before M/MX/MR/MRX with the mean assignment error;
-    - idle: per round, a Pauli-twirled T1/T2 channel for `round_duration_s`,
-      spread evenly over the TICKs of one round;
-    - QND: a flip after a measurement only when the qubit is reused without a
+    - idle: per round, an idle channel for `round_duration_s`, spread evenly over the
+      TICKs of one round. `idle_model: pauli_twirl` (default) is the Pauli-twirled T1/T2
+      channel; `depolarize` makes X, Y and Z errors equally likely with decay time T2,
+      which matches the October 2026 hardware runs much better;
+    - QND: a flip after a measurement (state-averaged) only when the qubit is reused without a
       reset (never in reset-based memory circuits);
     - reset: IQM dumps carry no reset error (recorded in metadata).
     """
@@ -298,16 +300,19 @@ class _IqmNoiseBuilder:
         if label is None:
             return 0.0, 0.0, 0.0
         scale = self.error_scales["idle"]
-        if self.idle_model == "pauli_twirl":
-            times = self.hardware["qubits"][label].get("calibration", {}) or {}
-            t1 = times.get("t1_time")
-            if self.idle_t2 == "echo":
-                t2 = times.get("t2_echo_time") or times.get("t2_time")
-            else:
-                t2 = times.get("t2_time") or times.get("t2_echo_time")
-            if t1 and t2:
-                px, py, pz = _pauli_twirl_idle(self.round_duration_s, t1, t2)
-                return scale * px, scale * py, scale * pz
+        times = self.hardware["qubits"][label].get("calibration", {}) or {}
+        t1 = times.get("t1_time")
+        if self.idle_t2 == "echo":
+            t2 = times.get("t2_echo_time") or times.get("t2_time")
+        else:
+            t2 = times.get("t2_time") or times.get("t2_echo_time")
+        if self.idle_model == "pauli_twirl" and t1 and t2:
+            px, py, pz = _pauli_twirl_idle(self.round_duration_s, t1, t2)
+            return scale * px, scale * py, scale * pz
+        if self.idle_model == "depolarize" and t2:
+            # All three Bloch components decay with T2: X, Y and Z errors are equally likely.
+            probability = 0.25 * (1.0 - float(np.exp(-self.round_duration_s / t2)))
+            return scale * probability, scale * probability, scale * probability
         # Fallback: depolarizing idle with the per-round idle error from the calibration.
         probability = self._qubit_error(stim_qubit, "idle")
         return probability / 3.0, probability / 3.0, probability / 3.0

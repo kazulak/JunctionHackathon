@@ -80,14 +80,21 @@ def pymatching_noise_sweep(
 
 
 def detector_model_with_uniform_noise(stim_circuit: stim.Circuit, probability: float) -> stim.DetectorErrorModel:
-    """Detector error model after setting every one-parameter noise channel to `probability`."""
+    """Detector error model after setting the total error probability of every noise channel to `probability`.
+
+    That includes classical readout flips `M(p)` and the idle channel PAULI_CHANNEL_1.
+    """
     rewritten = stim.Circuit()
     for instruction in stim_circuit.flattened():
         args = instruction.gate_args_copy()
         if instruction.name in _SINGLE_PROBABILITY_NOISE and args:
             args = [float(probability)]
+        elif instruction.name == "PAULI_CHANNEL_1":
+            args = [float(probability) / 3.0] * 3
         rewritten.append(instruction.name, instruction.targets_copy(), args)
     return rewritten.detector_error_model(decompose_errors=True, approximate_disjoint_errors=True)
 
 
-_SINGLE_PROBABILITY_NOISE = frozenset({"X_ERROR", "Y_ERROR", "Z_ERROR", "DEPOLARIZE1", "DEPOLARIZE2"})
+_SINGLE_PROBABILITY_NOISE = frozenset(
+    {"X_ERROR", "Y_ERROR", "Z_ERROR", "DEPOLARIZE1", "DEPOLARIZE2", "M", "MX", "MR", "MRX"}
+)

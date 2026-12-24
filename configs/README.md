@@ -46,7 +46,8 @@ noise:                            # simulator: injected noise; hardware: decoder
   model: iqm_calibration          # or no_noise | simple_depolarizing (parameters: {one_qubit_error: ..., ...})
   calibration_file: configs/calibration/emerald_2026-10-04T05_09_03Z.json
   options:
-    two_qubit_scale: 1.5          # fitted to r = 1 hardware
+    qnd_scale: 0.0                # no separate readout-induced flips (fitted to hardware shots)
+    idle_model: depolarize        # X, Y, Z idle errors equally likely; default pauli_twirl (T1/T2)
     round_duration_s: 1.29e-6     # per reset strategy, from scripts/pulla_schedule_report.py
     idle_t2: echo                 # echo with DD, ramsey without
     # full list: docs/CALIBRATED_SIMULATION.md

@@ -84,3 +84,15 @@ Found in a review on 2026-12-24. Both affect post-hackathon analysis only; no me
 - **DD on and off were fitted over different rounds** (r = 1–13 vs r = 1, 5, 9). This gave "+58% memory_z, +31% memory_x" and the conclusion that DD helps mostly memory_z. On the shared rounds the increases are 62 ± 15% and 52 ± 15%: DD clearly helps both, and the data do not show which it helps more.
 
 Status: **fixed on `main`**. `scripts/compare_sweeps.py --common-rounds` compares sweeps on shared rounds only.
+
+## E8. Noise model of the no-reset design: QND error and idle errors (post-hackathon)
+
+Found on 2026-12-24 by fitting the model to the raw October shots. Affects the simulator predictions for `configs/hw_d3_noreset_dd_*.yaml` and the priors used to decode those runs, not any measured count.
+
+- **QND error was overstated.** It used the worse of the two prepared states and also contained the readout error, which the model applies separately. The shots show almost no such error.
+- **Idle errors were modelled as mostly dephasing.** That made memory_x too pessimistic and memory_z too optimistic, and a `two_qubit_scale` of 1.5 partly hid it.
+- **"Uniform" decoder candidates were not uniform.** `uniform_p` in `pymatching_auto` and the noise sweep left readout flips and idle channels at their calibrated values.
+
+With the corrections, the average deviation between predicted and measured LER on the 2026-10-12 run is 0.013 (memory_z) and 0.031 (memory_x), before 0.062 and 0.053 for the T1/T2 idle model with unscaled calibration values. memory_x of that run is still predicted too high.
+
+Status: **fixed on `main`**. The archived predictions and decoded results keep the model that was in use when they were made.
