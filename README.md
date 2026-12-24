@@ -82,7 +82,7 @@ main.py          run one config
 configs/         experiment YAMLs; IQM calibration dumps in configs/calibration/
 qec_pipeline/    pipeline implementation
 scripts/         sweeps, hardware tools, analysis, archiving
-tests/           regression tests (python -m unittest discover -s tests)
+tests/           regression tests (python -m pytest -n auto)
 docs/            pipeline, simulator noise model, hardware runbook
 baselines/       archived result summaries, split hackathon / post-hackathon
 results/         generated outputs (ignored)

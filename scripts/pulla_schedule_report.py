@@ -1,6 +1,6 @@
 """Compile pipeline circuits against the live IQM calibration WITHOUT running them.
 
-Uses IQM Pulla (pulse-level compiler) through the Resonance API with the token in `.env`.
+Uses IQM Pulla (pulse-level compiler, package `iqm-pulla`) through the Resonance API with the token in `.env`.
 Nothing is executed on the QPU, so no credits are spent. Reports, per circuit:
 
 - the compiled schedule duration and the per-shot time (schedule + end delay),
@@ -19,7 +19,6 @@ from __future__ import annotations
 
 import argparse
 import copy
-import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -28,7 +27,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from qec_pipeline.backends.iqm_hardware import load_dotenv, prepare_iqm_request
+from qec_pipeline.backends.iqm_hardware import connect_iqm_backend, prepare_iqm_request
 from qec_pipeline.circuit_preparation import build_circuit
 from qec_pipeline.config import apply_overrides, load_experiment_config
 
@@ -88,15 +87,9 @@ def schedule_report(
     active_reset_cycles: int | None = None,
     dynamical_decoupling: bool = False,
 ) -> dict[str, Any]:
-    load_dotenv()
-    from iqm.pulla.pulla import Pulla
-    from iqm.pulla.utils_qiskit import qiskit_to_pulla
-    from iqm.qiskit_iqm import IQMProvider
+    from iqm.qiskit_iqm.pulse_level_utils import qiskit_to_iqm
 
-    server_url = os.environ.get("IQM_SERVER_URL", "https://resonance.meetiqm.com")
-    computer = config["backend"].get("options", {}).get("quantum_computer") or os.environ.get("IQM_QUANTUM_COMPUTER")
-    pulla = Pulla(server_url, quantum_computer=computer)
-    backend = IQMProvider(server_url, quantum_computer=computer).get_backend()
+    backend = connect_iqm_backend(config["backend"].get("options") or {})
 
     transpiled = []
     for value in rounds:
@@ -106,7 +99,7 @@ def schedule_report(
         request = prepare_iqm_request(run_config["backend"], circuit, run_config["mapping"], backend)
         transpiled.append(request["transpiled_circuit"])
 
-    circuits, compiler = qiskit_to_pulla(pulla, backend, transpiled)
+    circuits, compiler = qiskit_to_iqm(backend, transpiled)
     settings = compiler.get_settings(circuits=circuits)
     if active_reset_cycles is not None:
         settings.stages.timebox_stage.prepend_reset.active_reset_cycles = active_reset_cycles
@@ -136,7 +129,7 @@ def schedule_report(
                 "ops": ops,
             }
         )
-    return {"chip": pulla.get_chip_label(), "end_delay_us": end_delay * 1e6, "rows": rows}
+    return {"chip": backend.client.get_chip_label(), "end_delay_us": end_delay * 1e6, "rows": rows}
 
 
 if __name__ == "__main__":

@@ -3,20 +3,19 @@
 # Core: Stim circuit generation, local sampling, syndromes, decoding.
 stim==1.16.0
 numpy==2.4.6
-PyYAML==6.0.3
+PyYAML==6.0.5
 PyMatching==2.4.0
 
-# Qiskit/IQM path. Aer is not used by the current pipeline.
+# Qiskit/IQM path. iqm-client pins the Qiskit version it supports; iqm-pulla has the
+# pulse compiler behind scripts/pulla_schedule_report.py.
 qiskit==2.1.2
-iqm-client[qiskit]==34.0.3
-iqm-qubit-selector==1.0.3
+iqm-client[qiskit]==37.1.1
+iqm-pulla==17.0.1
 
 # Analysis and plotting.
 networkx==3.6.1
 scipy==1.17.1
-pandas==3.0.3
-matplotlib==3.10.9
-pylatexenc==2.10
-tqdm==4.68.1
+matplotlib==3.11.2
+pylatexenc==2.11
 
 # Dev tools: requirements-dev.txt

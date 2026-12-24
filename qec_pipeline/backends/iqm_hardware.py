@@ -82,7 +82,7 @@ def prepare_iqm_batch(
 ) -> tuple[Any, list[dict[str, Any]], Any]:
     """Connect, convert, transpile, and validate a batch WITHOUT submitting it.
 
-    Also builds the IQM run request, so anything the server-side client would reject
+    Also builds the IQM job definition, so anything the server-side client would reject
     fails here. Used both by the real submission and by preflight checks.
     """
     options = backend.get("options", {}) or {}
@@ -93,12 +93,12 @@ def prepare_iqm_batch(
         for request in requests
     ]
     compile_options = circuit_compilation_options(options)
-    run_request = iqm_backend.create_run_request(
+    job_definition = iqm_backend.create_circuit_job_definition(
         [item["transpiled_circuit"] for item in prepared],
         shots=int(backend["shots"]),
         circuit_compilation_options=compile_options,
     )
-    _check_calibration_is_current(run_request.calibration_set_id, requests, options)
+    _check_calibration_is_current(job_definition.calibration_set_id, requests, options)
     return iqm_backend, prepared, compile_options
 
 
