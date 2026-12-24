@@ -119,7 +119,7 @@ def _parse_iqm_observation_set(calibration: dict[str, Any]) -> dict[str, Any]:
 
     qubits = {}
     for label in sorted(qubit_labels, key=index_from_label):
-        qnd_error = 1.0 - min(qnd_values[label]) if label in qnd_values else 0.0
+        measurement_error = _readout_error(assignment_errors.get(label, []), readout_infidelities.get(label, []))
         idle_time = t2_echo_times.get(label) or t2_times.get(label)
         idle_error = 1.0 - np.exp(-DEFAULT_ROUND_SECONDS / idle_time) if idle_time else 0.0
         qubits[label] = {
@@ -127,17 +127,14 @@ def _parse_iqm_observation_set(calibration: dict[str, Any]) -> dict[str, Any]:
             "index": index_from_label(label),
             "errors": {
                 "one_qubit": min(one_qubit_errors.get(label, [0.0])),
-                "measurement": _readout_error(
-                    assignment_errors.get(label, []),
-                    readout_infidelities.get(label, []),
-                ),
+                "measurement": measurement_error,
                 "measurement_terminal": _readout_error(
                     terminal_assignment_errors.get(label, []) or assignment_errors.get(label, []),
                     terminal_readout_infidelities.get(label, []) or readout_infidelities.get(label, []),
                 ),
                 "reset": 0.0,
                 "idle": idle_error,
-                "qnd": qnd_error,
+                "qnd": _qnd_error(qnd_values.get(label, []), measurement_error),
             },
             "calibration": {
                 "t1_time": t1_times.get(label),
@@ -179,6 +176,17 @@ def _readout_error(assignment_errors: list[float], infidelities: list[float]) ->
     if infidelities:
         return float(np.mean(infidelities))
     return 0.0
+
+
+def _qnd_error(qndness: list[float], measurement_error: float) -> float:
+    """Probability that a readout flips the qubit, averaged over the two prepared states.
+
+    QNDness is the chance that a second readout repeats the first, so it also contains the
+    second readout's own assignment error, which the noise model already applies separately.
+    """
+    if not qndness:
+        return 0.0
+    return max(0.0, 1.0 - float(np.mean(qndness)) - measurement_error)
 
 
 def filter_hardware_qubits(hardware: dict[str, Any], exclude_qubits: list[str]) -> dict[str, Any]:

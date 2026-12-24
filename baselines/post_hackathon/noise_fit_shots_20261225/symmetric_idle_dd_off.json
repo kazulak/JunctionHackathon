@@ -1,0 +1,152 @@
+{
+  "config": {
+    "logical": [
+      {
+        "basis": "memory_z",
+        "hardware_correlated": 0.047,
+        "hardware_mwpm": 0.047,
+        "model_correlated": 0.07,
+        "model_mwpm": 0.07,
+        "rounds": 1,
+        "run": "B_dd_off",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_x",
+        "hardware_correlated": 0.04,
+        "hardware_mwpm": 0.04,
+        "model_correlated": 0.07395,
+        "model_mwpm": 0.07395,
+        "rounds": 1,
+        "run": "B_dd_off",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_z",
+        "hardware_correlated": 0.248,
+        "hardware_mwpm": 0.272,
+        "model_correlated": 0.33925,
+        "model_mwpm": 0.34955,
+        "rounds": 5,
+        "run": "B_dd_off",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_x",
+        "hardware_correlated": 0.188,
+        "hardware_mwpm": 0.19,
+        "model_correlated": 0.3432,
+        "model_mwpm": 0.34755,
+        "rounds": 5,
+        "run": "B_dd_off",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_z",
+        "hardware_correlated": 0.382,
+        "hardware_mwpm": 0.395,
+        "model_correlated": 0.4404,
+        "model_mwpm": 0.4465,
+        "rounds": 9,
+        "run": "B_dd_off",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_x",
+        "hardware_correlated": 0.283,
+        "hardware_mwpm": 0.288,
+        "model_correlated": 0.44315,
+        "model_mwpm": 0.44255,
+        "rounds": 9,
+        "run": "B_dd_off",
+        "shots": 1000
+      }
+    ],
+    "mismatch_fit": 17.726678823448104,
+    "scales": {
+      "idle": 1.0,
+      "measurement": 1.0,
+      "one_qubit": 1.0,
+      "qnd": 0.0,
+      "two_qubit": 1.0
+    }
+  },
+  "fit": "baselines/post_hackathon/hw_20261012/B_dd_off",
+  "fitted": {
+    "logical": [
+      {
+        "basis": "memory_z",
+        "hardware_correlated": 0.047,
+        "hardware_mwpm": 0.047,
+        "model_correlated": 0.0237,
+        "model_mwpm": 0.0237,
+        "rounds": 1,
+        "run": "B_dd_off",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_x",
+        "hardware_correlated": 0.038,
+        "hardware_mwpm": 0.038,
+        "model_correlated": 0.02605,
+        "model_mwpm": 0.02605,
+        "rounds": 1,
+        "run": "B_dd_off",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_z",
+        "hardware_correlated": 0.247,
+        "hardware_mwpm": 0.263,
+        "model_correlated": 0.15315,
+        "model_mwpm": 0.16465,
+        "rounds": 5,
+        "run": "B_dd_off",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_x",
+        "hardware_correlated": 0.185,
+        "hardware_mwpm": 0.191,
+        "model_correlated": 0.16895,
+        "model_mwpm": 0.1791,
+        "rounds": 5,
+        "run": "B_dd_off",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_z",
+        "hardware_correlated": 0.38,
+        "hardware_mwpm": 0.391,
+        "model_correlated": 0.2539,
+        "model_mwpm": 0.2736,
+        "rounds": 9,
+        "run": "B_dd_off",
+        "shots": 1000
+      },
+      {
+        "basis": "memory_x",
+        "hardware_correlated": 0.296,
+        "hardware_mwpm": 0.293,
+        "model_correlated": 0.2653,
+        "model_mwpm": 0.27845,
+        "rounds": 9,
+        "run": "B_dd_off",
+        "shots": 1000
+      }
+    ],
+    "mismatch_fit": 5.12640326341049,
+    "scales": {
+      "idle": 0.4985548558321923,
+      "measurement": 0.6884659035188271,
+      "one_qubit": 1.0,
+      "qnd": 0.25663324517456876,
+      "two_qubit": 0.5013438247612861
+    }
+  },
+  "fixed": {
+    "one_qubit": 1.0
+  },
+  "idle_model": "depolarize",
+  "test": null
+}

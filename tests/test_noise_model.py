@@ -23,6 +23,7 @@ from qec_pipeline.decoders.pymatching_decoder import (
     decode_with_pymatching,
 )
 from qec_pipeline.mapping import parse_hardware_calibration
+from qec_pipeline.mapping.calibration import _qnd_error
 from qec_pipeline.noise.iqm_calibration import _IqmNoiseBuilder
 from qec_pipeline.syndromes import extract_detection_events
 from tests.helpers import NO_NOISE, grid_calibration, yaml_dump
@@ -165,19 +166,25 @@ class NoiseModelTests(unittest.TestCase):
     def test_qnd_flip_only_when_measured_qubit_is_reused_without_reset(self) -> None:
         reused = self._noisy("M 0\nH 0\nM 0")
         # Readout is a classical flip on each measurement, M(0.02); the non-QND flip
-        # (0.1) acts on the qubit after the first M only, because it is reused.
+        # acts on the qubit after the first M only, because it is reused. QNDness includes the
+        # second readout's own error, so the flip is 0.1 - 0.02.
         readout = [args[0] for args in self._args(reused, "M")]
         self.assertEqual(len(readout), 2)
         for actual in readout:
             self.assertAlmostEqual(actual, 0.02)
         qnd = [args[0] for args in self._args(reused, "X_ERROR")]
         self.assertEqual(len(qnd), 1)
-        self.assertAlmostEqual(qnd[0], 0.1)
+        self.assertAlmostEqual(qnd[0], 0.08)
 
         # MR resets the qubit, so the post-measurement state never matters.
         reset_mode = self._noisy("MR 0\nH 0\nM 0")
         self.assertEqual(self._args(reset_mode, "X_ERROR"), [])
         self.assertAlmostEqual(self._args(reset_mode, "MR")[0][0], 0.02)
+
+    def test_qnd_error_is_averaged_over_both_states_without_the_readout_error(self) -> None:
+        self.assertAlmostEqual(_qnd_error([0.96, 0.88], 0.03), 0.05)
+        self.assertEqual(_qnd_error([0.99, 0.99], 0.03), 0.0)
+        self.assertEqual(_qnd_error([], 0.03), 0.0)
 
     def test_terminal_and_mid_circuit_readout_use_their_own_calibration(self) -> None:
         calibration = {
