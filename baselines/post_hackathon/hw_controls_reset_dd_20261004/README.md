@@ -12,6 +12,8 @@
 | B | passive (wait) | on | **0.027** | 0.045 | 0.122 | 1.01 s / 1000 shots |
 | C | passive (wait) | off | **0.027** | 0.042 | 0.117 | 1.05 s / 1000 shots |
 
+Raw shots: `A_active_reset/`, `B_passive_dd/`, `C_passive_no_dd/`.
+
 ## Conclusions
 
 1. **IQM's active reset between shots (`active_reset_cycles`) leaves qubits excited.** That means ~6–8% initialization error per qubit without DD and more with DD; the combination may place DD pulses inside the reset's feedback wait. The hardware config now uses passive reset.

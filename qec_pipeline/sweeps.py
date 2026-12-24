@@ -10,7 +10,7 @@ from typing import Any
 from qec_pipeline.analysis.metrics import fit_per_round_error
 from qec_pipeline.analysis.plots import plot_vs_rounds
 from qec_pipeline.analysis.tables import SWEEP_COLUMNS, fmt, wilson_text, write_csv
-from qec_pipeline.artifacts import load_basis_run, load_circuit, sweep_basis_dirs, utc_timestamp, write_run_config
+from qec_pipeline.artifacts import circuit_tuple, load_sweep_runs, utc_timestamp, write_run_config
 from qec_pipeline.circuit_preparation import build_circuit
 from qec_pipeline.codes import build_code_circuit
 from qec_pipeline.decoders import get_decoder
@@ -106,18 +106,19 @@ def preflight_rounds_sweep(base_config: dict[str, Any], rounds: list[int]) -> li
 def redecode_sweep(sweep_dir: Path, decoder: dict[str, Any], output_dir: Path) -> Path:
     """Decode the saved raw measurements of a finished sweep with another decoder.
 
-    Needs runs saved with `artifacts.save_raw_measurements: true`. The detector error
-    model is rebuilt from each run's saved (noisy) `circuit.stim`, so hardware data can
+    `sweep_dir` is a sweep in results/ (saved with `artifacts.save_raw_measurements: true`) or an
+    archived hardware run in baselines/ that contains `raw_shots.npz`. The detector error
+    model is rebuilt from each run's saved (noisy) circuit, so hardware data can
     be re-analysed offline without spending credits.
     """
     rows = []
-    for basis_dir in sweep_basis_dirs(sweep_dir):
-        run = load_basis_run(basis_dir)
-        circuit, circuit_info = load_circuit(basis_dir), run["circuit_info"]
+    for run in load_sweep_runs(sweep_dir):
+        circuit, rounds = circuit_tuple(run["circuit"], run["circuit_info"]), int(run["circuit_info"]["rounds"])
         syndromes = extract_detection_events(circuit, (run["measurements"], None, {}))
         decoded = get_decoder(decoder["name"])(decoder, circuit, syndromes)
-        metrics = build_basis_metrics(basis_dir.name, int(circuit_info["rounds"]), decoded, syndromes[2])
-        rows.append(_sweep_row(int(circuit_info["rounds"]), metrics, basis_dir.parent, [f"redecoded from {basis_dir}"]))
+        metrics = build_basis_metrics(run["basis"], rounds, decoded, syndromes[2])
+        source = Path(run["source"])
+        rows.append(_sweep_row(rounds, metrics, source.parent, [f"redecoded from {source.as_posix()}"]))
 
     if not rows:
         raise ValueError(f"No runs with raw measurements found under {sweep_dir}")

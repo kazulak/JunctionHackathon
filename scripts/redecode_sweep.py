@@ -2,6 +2,7 @@
 
 python scripts/redecode_sweep.py results/<sweep>/<timestamp> --decoder pymatching_pij
 python scripts/redecode_sweep.py results/<sweep>/<timestamp> --decoder pymatching --option enable_correlations=true
+python scripts/redecode_sweep.py baselines/post_hackathon/<hardware run> --decoder pymatching --output <dir>
 python scripts/redecode_sweep.py results/<sweep>/<timestamp> --decoder-from configs/sweep_d3_decoder_kfold_sim.yaml
 """
 
