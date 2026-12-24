@@ -6,6 +6,8 @@ from typing import Any
 
 import yaml
 
+from qec_pipeline.config_schema import check_config_keys
+
 
 def load_experiment_config(path: Path) -> dict[str, Any]:
     """Load a YAML config as a normal dictionary."""
@@ -43,15 +45,15 @@ def _validate_minimum_config(config: dict[str, Any]) -> None:
     for section in required_sections:
         if section not in config:
             raise ValueError(f"Missing config section: {section}")
-    if "reset_mode" in config["code"]:
-        raise ValueError("code.reset_mode was removed; use code.mid_circuit_reset (reset | feedforward | none)")
+    check_config_keys(config)
 
 
 def apply_overrides(config: dict[str, Any], items: list[str], rename: bool = True) -> dict[str, Any]:
     """Apply command-line overrides `dotted.key=value` (value parsed as YAML) in place.
 
     With `rename`, each override is appended to `experiment.name` (`__key=value`, made
-    filesystem-safe) so results of different variants never share a folder.
+    filesystem-safe) so results of different variants never share a folder. Overriding a full
+    config with a key the pipeline does not know is an error.
     """
     for item in items:
         if "=" not in item:
@@ -65,4 +67,6 @@ def apply_overrides(config: dict[str, Any], items: list[str], rename: bool = Tru
         if rename and parents[:1] != ["experiment"]:
             label = re.sub(r"[^A-Za-z0-9._=-]+", "_", f"{leaf}={raw_value}").strip("_")[:48]
             config["experiment"]["name"] = f"{config['experiment']['name']}__{label}"
+    if "experiment" in config:  # a full config, not a bare options dict
+        check_config_keys(config)
     return config

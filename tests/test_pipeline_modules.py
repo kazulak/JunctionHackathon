@@ -644,7 +644,7 @@ class ReportingAndPipelineTests(unittest.TestCase):
             prepare_circuit_for_execution(config, circuit)
 
     def test_iqm_pipeline_batches_both_bases_before_decoding(self) -> None:
-        def fake_batch(_backend: dict, requests: list[dict]) -> list[tuple]:
+        def fake_batch(_backend: dict, requests: list[dict], on_submit=None) -> list[tuple]:
             raws = []
             for request in requests:
                 stim_circuit = request["circuit"][0]

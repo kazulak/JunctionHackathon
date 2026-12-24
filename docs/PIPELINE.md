@@ -17,8 +17,10 @@ config YAML
 
 ```text
 qec_pipeline/config.py                  YAML loading, validation, command-line overrides (--set)
+qec_pipeline/config_schema.py           every known config key; unknown keys are errors
 qec_pipeline/pipeline.py                run_experiments: build -> execute -> decode -> artifacts (single runs and sweeps)
 qec_pipeline/sweeps.py                  LER-vs-rounds sweeps, IQM preflight, re-decoding saved runs
+qec_pipeline/recovery.py                finish an interrupted IQM run from its job ID or saved raw shots
 qec_pipeline/circuit_preparation.py     code circuit + hardware mapping + calibration noise for one basis
 qec_pipeline/codes/                     surface-code builders (rotated, unrotated, IQM), mid-circuit reset strategies
 qec_pipeline/noise/iqm_calibration.py   calibration-informed Stim noise (docs/CALIBRATED_SIMULATION.md)
@@ -39,7 +41,9 @@ A single run writes `results/<experiment>/<timestamp>/`; a sweep writes `results
 with `sweep_results.csv/json`, `summary.md`, a plot, and one run folder per round count. Per basis:
 
 ```text
-circuit.stim, circuit_metadata.json       circuit and its parameters
+circuit.stim, circuit_metadata.json       circuit and its parameters (written before the run)
+submission.json                           hardware only: job ID, written on submission
+raw_measurements.npz                      raw shots; on hardware always written, before decoding
 raw_metadata.json                         backend info; on IQM: job ID, calibration set, physical qubits
 syndrome_metadata.json, metrics.json      detector statistics and LER
 diagnostics.json, measurement_diagnostics.json
@@ -68,4 +72,4 @@ Each component is a function registered by name in its package `__init__.py` and
 | Decoder | `decode(decoder, circuit, syndromes) -> (predicted, failures, ler, uncertainty, info)` | `qec_pipeline/decoders/__init__.py` | `decoder.name` | `observable_rate`, `pymatching`, `pymatching_calibrated`, `pymatching_auto`, `pymatching_pij` |
 | Backend | `run(backend, circuit) -> (measurements, counts, raw_info)` | `qec_pipeline/backends/__init__.py` | `backend.name` | `simulator`, `iqm_hardware` |
 
-Add a test in `tests/` for every new component.
+Add a test in `tests/` for every new component, and list its options in `qec_pipeline/config_schema.py`.
