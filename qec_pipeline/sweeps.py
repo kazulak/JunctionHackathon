@@ -224,7 +224,8 @@ def _write_sweep_outputs(sweep_dir: Path, base_config: dict[str, Any], rounds: l
         "",
         "## Results",
         "",
-        "LER interval: Wilson score interval (~68%). Per-round LER is blank for postselected rows.",
+        "LER interval: Wilson score interval (~68%). Per-round LER is blank for postselected and saturated rows "
+        "(saturated = within 2 sigma of 0.5).",
         "",
         "| Rounds | Basis | LER | 68% interval | Per-round LER | Mean detector rate | Kept/original "
         "| Failures | Shots | Selection |",
@@ -244,12 +245,13 @@ def _write_sweep_outputs(sweep_dir: Path, base_config: dict[str, Any], rounds: l
         "",
         "Binomial maximum-likelihood fit of P(r) = (1 - A(1-2e)^r)/2; postselected rows excluded.",
         "",
-        "| Basis | Fit points | Error per round | 1-sigma | Amplitude A |",
-        "| --- | ---: | ---: | ---: | ---: |",
+        "| Basis | Fit points | Error per round | 1-sigma | Amplitude A | Note |",
+        "| --- | ---: | ---: | ---: | ---: | --- |",
     ]
     for basis, fit in fits.items():
         lines.append(
             f"| {basis} | {fit['fit_points']} | {fmt(fit['fitted_logical_error_per_round'])} | "
-            f"{fmt(fit['fitted_logical_error_per_round_uncertainty'])} | {fmt(fit['fit_amplitude'])} |"
+            f"{fmt(fit['fitted_logical_error_per_round_uncertainty'])} | {fmt(fit['fit_amplitude'])} | "
+            f"{fit['note'] or ''} |"
         )
     (sweep_dir / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

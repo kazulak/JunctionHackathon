@@ -1,0 +1,5 @@
+label,basis,fit_points,fitted_logical_error_per_round,fitted_logical_error_per_round_uncertainty,fit_amplitude,fit_method,note,excluded_points
+dd_off,memory_x,3,0.050378548217964496,0.0033232166404464753,1.0219403862391196,binomial_mle,,0
+dd_off,memory_z,3,0.07788928091448938,0.004869099443824838,1.0731643996978226,binomial_mle,,0
+dd_on,memory_x,3,0.03323596754953221,0.002577254150891536,0.9830007485133019,binomial_mle,,0
+dd_on,memory_z,3,0.04810294137306974,0.0034649065858184235,0.9724268138715981,binomial_mle,,0

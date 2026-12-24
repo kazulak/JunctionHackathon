@@ -16,7 +16,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 61,
       "shots": 1000,
-      "source_csv": "results\\hw_d3_noreset_dd_iqm__shots=1000_rounds_sweep\\20261012T071921_905006Z\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012/A_current_design/sweep_results.csv"
     },
     {
       "label": "hardware_A",
@@ -34,7 +34,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 41,
       "shots": 1000,
-      "source_csv": "results\\hw_d3_noreset_dd_iqm__shots=1000_rounds_sweep\\20261012T071921_905006Z\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012/A_current_design/sweep_results.csv"
     },
     {
       "label": "hardware_A",
@@ -52,7 +52,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 141,
       "shots": 1000,
-      "source_csv": "results\\hw_d3_noreset_dd_iqm__shots=1000_rounds_sweep\\20261012T071921_905006Z\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012/A_current_design/sweep_results.csv"
     },
     {
       "label": "hardware_A",
@@ -70,7 +70,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 123,
       "shots": 1000,
-      "source_csv": "results\\hw_d3_noreset_dd_iqm__shots=1000_rounds_sweep\\20261012T071921_905006Z\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012/A_current_design/sweep_results.csv"
     },
     {
       "label": "hardware_A",
@@ -88,7 +88,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 203,
       "shots": 1000,
-      "source_csv": "results\\hw_d3_noreset_dd_iqm__shots=1000_rounds_sweep\\20261012T071921_905006Z\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012/A_current_design/sweep_results.csv"
     },
     {
       "label": "hardware_A",
@@ -106,7 +106,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 153,
       "shots": 1000,
-      "source_csv": "results\\hw_d3_noreset_dd_iqm__shots=1000_rounds_sweep\\20261012T071921_905006Z\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012/A_current_design/sweep_results.csv"
     },
     {
       "label": "hardware_A",
@@ -124,7 +124,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 278,
       "shots": 1000,
-      "source_csv": "results\\hw_d3_noreset_dd_iqm__shots=1000_rounds_sweep\\20261012T071921_905006Z\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012/A_current_design/sweep_results.csv"
     },
     {
       "label": "hardware_A",
@@ -142,7 +142,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 215,
       "shots": 1000,
-      "source_csv": "results\\hw_d3_noreset_dd_iqm__shots=1000_rounds_sweep\\20261012T071921_905006Z\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012/A_current_design/sweep_results.csv"
     },
     {
       "label": "hardware_A",
@@ -160,7 +160,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 308,
       "shots": 1000,
-      "source_csv": "results\\hw_d3_noreset_dd_iqm__shots=1000_rounds_sweep\\20261012T071921_905006Z\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012/A_current_design/sweep_results.csv"
     },
     {
       "label": "hardware_A",
@@ -178,7 +178,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 234,
       "shots": 1000,
-      "source_csv": "results\\hw_d3_noreset_dd_iqm__shots=1000_rounds_sweep\\20261012T071921_905006Z\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012/A_current_design/sweep_results.csv"
     },
     {
       "label": "hardware_A",
@@ -196,7 +196,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 334,
       "shots": 1000,
-      "source_csv": "results\\hw_d3_noreset_dd_iqm__shots=1000_rounds_sweep\\20261012T071921_905006Z\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012/A_current_design/sweep_results.csv"
     },
     {
       "label": "hardware_A",
@@ -214,7 +214,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 319,
       "shots": 1000,
-      "source_csv": "results\\hw_d3_noreset_dd_iqm__shots=1000_rounds_sweep\\20261012T071921_905006Z\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012/A_current_design/sweep_results.csv"
     },
     {
       "label": "hardware_A",
@@ -232,7 +232,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 376,
       "shots": 1000,
-      "source_csv": "results\\hw_d3_noreset_dd_iqm__shots=1000_rounds_sweep\\20261012T071921_905006Z\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012/A_current_design/sweep_results.csv"
     },
     {
       "label": "hardware_A",
@@ -250,7 +250,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 331,
       "shots": 1000,
-      "source_csv": "results\\hw_d3_noreset_dd_iqm__shots=1000_rounds_sweep\\20261012T071921_905006Z\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012/A_current_design/sweep_results.csv"
     },
     {
       "label": "hardware_B_dd_off",
@@ -268,7 +268,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 47,
       "shots": 1000,
-      "source_csv": "results\\hw_d3_noreset_dd_iqm__shots=1000__dynamical_decoupling=false__idle_t2=ramsey_rounds_sweep\\20261012T072021_158704Z\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012/B_dd_off/sweep_results.csv"
     },
     {
       "label": "hardware_B_dd_off",
@@ -286,7 +286,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 40,
       "shots": 1000,
-      "source_csv": "results\\hw_d3_noreset_dd_iqm__shots=1000__dynamical_decoupling=false__idle_t2=ramsey_rounds_sweep\\20261012T072021_158704Z\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012/B_dd_off/sweep_results.csv"
     },
     {
       "label": "hardware_B_dd_off",
@@ -304,7 +304,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 270,
       "shots": 1000,
-      "source_csv": "results\\hw_d3_noreset_dd_iqm__shots=1000__dynamical_decoupling=false__idle_t2=ramsey_rounds_sweep\\20261012T072021_158704Z\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012/B_dd_off/sweep_results.csv"
     },
     {
       "label": "hardware_B_dd_off",
@@ -322,7 +322,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 206,
       "shots": 1000,
-      "source_csv": "results\\hw_d3_noreset_dd_iqm__shots=1000__dynamical_decoupling=false__idle_t2=ramsey_rounds_sweep\\20261012T072021_158704Z\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012/B_dd_off/sweep_results.csv"
     },
     {
       "label": "hardware_B_dd_off",
@@ -340,7 +340,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 383,
       "shots": 1000,
-      "source_csv": "results\\hw_d3_noreset_dd_iqm__shots=1000__dynamical_decoupling=false__idle_t2=ramsey_rounds_sweep\\20261012T072021_158704Z\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012/B_dd_off/sweep_results.csv"
     },
     {
       "label": "hardware_B_dd_off",
@@ -358,7 +358,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 297,
       "shots": 1000,
-      "source_csv": "results\\hw_d3_noreset_dd_iqm__shots=1000__dynamical_decoupling=false__idle_t2=ramsey_rounds_sweep\\20261012T072021_158704Z\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012/B_dd_off/sweep_results.csv"
     },
     {
       "label": "hardware_C_june",
@@ -376,7 +376,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 7,
       "shots": 500,
-      "source_csv": "results\\hw_d3_noreset_dd_iqm__shots=500__mid_circuit_reset=reset__group_measurements=false__dynamical_decoupling=false__round_duration_s=7.65e-6__idle_t2=ramsey_rounds_sweep\\20261012T072115_973008Z\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012/C_june_design/sweep_results.csv"
     },
     {
       "label": "hardware_C_june",
@@ -394,7 +394,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 19,
       "shots": 500,
-      "source_csv": "results\\hw_d3_noreset_dd_iqm__shots=500__mid_circuit_reset=reset__group_measurements=false__dynamical_decoupling=false__round_duration_s=7.65e-6__idle_t2=ramsey_rounds_sweep\\20261012T072115_973008Z\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012/C_june_design/sweep_results.csv"
     },
     {
       "label": "hardware_C_june",
@@ -412,7 +412,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 223,
       "shots": 500,
-      "source_csv": "results\\hw_d3_noreset_dd_iqm__shots=500__mid_circuit_reset=reset__group_measurements=false__dynamical_decoupling=false__round_duration_s=7.65e-6__idle_t2=ramsey_rounds_sweep\\20261012T072115_973008Z\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012/C_june_design/sweep_results.csv"
     },
     {
       "label": "hardware_C_june",
@@ -420,8 +420,8 @@
       "rounds": 3,
       "ler": 0.472,
       "uncertainty": 0.022325590697672478,
-      "logical_error_per_round": 0.30870688172276106,
-      "logical_error_per_round_uncertainty": 0.05084204597546529,
+      "logical_error_per_round": null,
+      "logical_error_per_round_uncertainty": null,
       "mean_detector_firing_rate": 0.3398333333333334,
       "max_detector_firing_rate": 0.596,
       "mean_syndrome_weight": 8.156,
@@ -430,7 +430,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 236,
       "shots": 500,
-      "source_csv": "results\\hw_d3_noreset_dd_iqm__shots=500__mid_circuit_reset=reset__group_measurements=false__dynamical_decoupling=false__round_duration_s=7.65e-6__idle_t2=ramsey_rounds_sweep\\20261012T072115_973008Z\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012/C_june_design/sweep_results.csv"
     },
     {
       "label": "hardware_C_june",
@@ -438,8 +438,8 @@
       "rounds": 5,
       "ler": 0.514,
       "uncertainty": 0.022351912669836556,
-      "logical_error_per_round": 0.49089717893529705,
-      "logical_error_per_round_uncertainty": 40693.09118943667,
+      "logical_error_per_round": null,
+      "logical_error_per_round_uncertainty": null,
       "mean_detector_firing_rate": 0.3682,
       "max_detector_firing_rate": 0.656,
       "mean_syndrome_weight": 14.728,
@@ -448,7 +448,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 257,
       "shots": 500,
-      "source_csv": "results\\hw_d3_noreset_dd_iqm__shots=500__mid_circuit_reset=reset__group_measurements=false__dynamical_decoupling=false__round_duration_s=7.65e-6__idle_t2=ramsey_rounds_sweep\\20261012T072115_973008Z\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012/C_june_design/sweep_results.csv"
     },
     {
       "label": "hardware_C_june",
@@ -456,8 +456,8 @@
       "rounds": 5,
       "ler": 0.494,
       "uncertainty": 0.02235906974809104,
-      "logical_error_per_round": 0.2935541041333316,
-      "logical_error_per_round_uncertainty": 0.1538646061629992,
+      "logical_error_per_round": null,
+      "logical_error_per_round_uncertainty": null,
       "mean_detector_firing_rate": 0.37879999999999997,
       "max_detector_firing_rate": 0.592,
       "mean_syndrome_weight": 15.152,
@@ -466,7 +466,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 247,
       "shots": 500,
-      "source_csv": "results\\hw_d3_noreset_dd_iqm__shots=500__mid_circuit_reset=reset__group_measurements=false__dynamical_decoupling=false__round_duration_s=7.65e-6__idle_t2=ramsey_rounds_sweep\\20261012T072115_973008Z\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012/C_june_design/sweep_results.csv"
     },
     {
       "label": "model_A",
@@ -484,7 +484,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 471,
       "shots": 20000,
-      "source_csv": "baselines\\post_hackathon\\hw_20261012_prediction\\A_current_design\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012_prediction/A_current_design/sweep_results.csv"
     },
     {
       "label": "model_A",
@@ -502,7 +502,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 752,
       "shots": 20000,
-      "source_csv": "baselines\\post_hackathon\\hw_20261012_prediction\\A_current_design\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012_prediction/A_current_design/sweep_results.csv"
     },
     {
       "label": "model_A",
@@ -520,7 +520,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 2030,
       "shots": 20000,
-      "source_csv": "baselines\\post_hackathon\\hw_20261012_prediction\\A_current_design\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012_prediction/A_current_design/sweep_results.csv"
     },
     {
       "label": "model_A",
@@ -538,7 +538,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 3015,
       "shots": 20000,
-      "source_csv": "baselines\\post_hackathon\\hw_20261012_prediction\\A_current_design\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012_prediction/A_current_design/sweep_results.csv"
     },
     {
       "label": "model_A",
@@ -556,7 +556,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 3421,
       "shots": 20000,
-      "source_csv": "baselines\\post_hackathon\\hw_20261012_prediction\\A_current_design\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012_prediction/A_current_design/sweep_results.csv"
     },
     {
       "label": "model_A",
@@ -574,7 +574,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 4955,
       "shots": 20000,
-      "source_csv": "baselines\\post_hackathon\\hw_20261012_prediction\\A_current_design\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012_prediction/A_current_design/sweep_results.csv"
     },
     {
       "label": "model_A",
@@ -592,7 +592,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 4573,
       "shots": 20000,
-      "source_csv": "baselines\\post_hackathon\\hw_20261012_prediction\\A_current_design\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012_prediction/A_current_design/sweep_results.csv"
     },
     {
       "label": "model_A",
@@ -610,7 +610,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 6268,
       "shots": 20000,
-      "source_csv": "baselines\\post_hackathon\\hw_20261012_prediction\\A_current_design\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012_prediction/A_current_design/sweep_results.csv"
     },
     {
       "label": "model_A",
@@ -628,7 +628,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 5542,
       "shots": 20000,
-      "source_csv": "baselines\\post_hackathon\\hw_20261012_prediction\\A_current_design\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012_prediction/A_current_design/sweep_results.csv"
     },
     {
       "label": "model_A",
@@ -646,7 +646,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 7298,
       "shots": 20000,
-      "source_csv": "baselines\\post_hackathon\\hw_20261012_prediction\\A_current_design\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012_prediction/A_current_design/sweep_results.csv"
     },
     {
       "label": "model_A",
@@ -664,7 +664,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 6292,
       "shots": 20000,
-      "source_csv": "baselines\\post_hackathon\\hw_20261012_prediction\\A_current_design\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012_prediction/A_current_design/sweep_results.csv"
     },
     {
       "label": "model_A",
@@ -682,7 +682,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 7875,
       "shots": 20000,
-      "source_csv": "baselines\\post_hackathon\\hw_20261012_prediction\\A_current_design\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012_prediction/A_current_design/sweep_results.csv"
     },
     {
       "label": "model_A",
@@ -700,7 +700,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 6897,
       "shots": 20000,
-      "source_csv": "baselines\\post_hackathon\\hw_20261012_prediction\\A_current_design\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012_prediction/A_current_design/sweep_results.csv"
     },
     {
       "label": "model_A",
@@ -718,7 +718,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 8420,
       "shots": 20000,
-      "source_csv": "baselines\\post_hackathon\\hw_20261012_prediction\\A_current_design\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012_prediction/A_current_design/sweep_results.csv"
     },
     {
       "label": "model_B_dd_off",
@@ -736,7 +736,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 443,
       "shots": 20000,
-      "source_csv": "baselines\\post_hackathon\\hw_20261012_prediction\\B_dd_off\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012_prediction/B_dd_off/sweep_results.csv"
     },
     {
       "label": "model_B_dd_off",
@@ -754,7 +754,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 1660,
       "shots": 20000,
-      "source_csv": "baselines\\post_hackathon\\hw_20261012_prediction\\B_dd_off\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012_prediction/B_dd_off/sweep_results.csv"
     },
     {
       "label": "model_B_dd_off",
@@ -772,7 +772,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 3408,
       "shots": 20000,
-      "source_csv": "baselines\\post_hackathon\\hw_20261012_prediction\\B_dd_off\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012_prediction/B_dd_off/sweep_results.csv"
     },
     {
       "label": "model_B_dd_off",
@@ -790,7 +790,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 7590,
       "shots": 20000,
-      "source_csv": "baselines\\post_hackathon\\hw_20261012_prediction\\B_dd_off\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012_prediction/B_dd_off/sweep_results.csv"
     },
     {
       "label": "model_B_dd_off",
@@ -808,7 +808,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 5524,
       "shots": 20000,
-      "source_csv": "baselines\\post_hackathon\\hw_20261012_prediction\\B_dd_off\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012_prediction/B_dd_off/sweep_results.csv"
     },
     {
       "label": "model_B_dd_off",
@@ -826,7 +826,7 @@
       "postselection_fraction": 1.0,
       "logical_failures": 9397,
       "shots": 20000,
-      "source_csv": "baselines\\post_hackathon\\hw_20261012_prediction\\B_dd_off\\sweep_results.csv"
+      "source_csv": "baselines/post_hackathon/hw_20261012_prediction/B_dd_off/sweep_results.csv"
     }
   ],
   "fits": [
@@ -878,22 +878,22 @@
       "label": "hardware_C_june",
       "basis": "memory_x",
       "fit_points": 3,
-      "fitted_logical_error_per_round": 0.27293315747092833,
-      "fitted_logical_error_per_round_uncertainty": 0.0047879277425490864,
-      "fit_amplitude": 2.0,
+      "fitted_logical_error_per_round": null,
+      "fitted_logical_error_per_round_uncertainty": null,
+      "fit_amplitude": null,
       "fit_method": "binomial_mle",
-      "note": null,
+      "note": "saturated: fewer than two round values are distinguishable from LER 0.5",
       "excluded_points": 0
     },
     {
       "label": "hardware_C_june",
       "basis": "memory_z",
       "fit_points": 3,
-      "fitted_logical_error_per_round": 0.25886773817094805,
-      "fitted_logical_error_per_round_uncertainty": 0.0031924353318800334,
-      "fit_amplitude": 2.0,
+      "fitted_logical_error_per_round": null,
+      "fitted_logical_error_per_round_uncertainty": null,
+      "fit_amplitude": null,
       "fit_method": "binomial_mle",
-      "note": null,
+      "note": "saturated: amplitude at its bound, the points do not follow an exponential decay",
       "excluded_points": 0
     },
     {

@@ -41,7 +41,7 @@ Error per round (binomial maximum-likelihood fit, ±1σ):
 
 1. **The fix is the circuit, shown on the same day and qubits.** From r = 3 the June design's uncorrected logical observable flips with probability 0.49–0.51 (`C_diagnosis/`) and decoding does not help (LER 0.45–0.51): the logical information is lost, as in June. The June circuit here is gate-for-gate the hackathon-tag circuit (same dependency graph, measurement order and qubits; checked against commit `16e86b1`). The current design keeps a working memory out to 13 rounds.
 2. **The result reproduces.** memory_x is unchanged from 2026-10-04 (0.038 vs 0.040). memory_z is worse (0.049 vs 0.033); today's calibration has higher readout error on the patch (mean 1.5% vs 1.1%, QB13 3.0% vs 0.7%) and slightly higher CZ error (mean 0.51% vs 0.49%, worst coupler 2.0% vs 1.6%).
-3. **DD matters, but not the way the model says.** Without DD the error per round rises by 58% (memory_z) and 31% (memory_x). The simulator attributes DD only to dephasing of idle data qubits, so it predicted no change for memory_z and a doubling for memory_x. The hardware shows the opposite emphasis. The model is missing an error source that DD suppresses (candidates: coherent ZZ crosstalk during readout, measurement-induced errors on neighbours).
+3. **DD helps both bases; the model expected only memory_x.** On the rounds both jobs share (r = 1, 5, 9; `dd_matched_rounds/`), turning DD off raises the error per round from 0.048 to 0.078 for memory_z (+62 ± 15%) and from 0.033 to 0.050 for memory_x (+52 ± 15%). The simulator attributes DD only to dephasing of idle data qubits, so it predicted no change for memory_z and a doubling for memory_x. The model is missing an error source that DD suppresses (candidates: coherent ZZ crosstalk during readout, measurement-induced errors on neighbours). Whether DD helps one basis more than the other is not resolved by these data (0.5σ in relative terms, 1.7σ in absolute terms). *Corrected 2026-12-24: this used to compare a fit over r = 1–13 with one over r = 1, 5, 9 and concluded that DD helps mostly memory_z (ERRATA E7).*
 4. **Correlated matching helps on hardware again** (−19% memory_z, −12% memory_x), consistent with 2026-10-04.
 
 ## Cost
@@ -54,3 +54,4 @@ Error per round (binomial maximum-likelihood fit, ±1σ):
 - `*_diagnosis/`: round-by-round ancilla and detector rates, raw observable flip
 - `*_redecoded_correlated/`: the same data decoded with correlated matching
 - `comparison/`: hardware vs pre-registered predictions
+- `dd_matched_rounds/`: DD on vs off, fitted on the same rounds

@@ -62,6 +62,8 @@ Submission archive `gate_crushers_submission_20260607_085338.zip` was created 20
 | `745cc76` | 2026-06-08 16:50 | 2026-06-08 14:50:17 | Research roadmap, postselection experiments |
 | `5c58858` | 2026-06-08 22:50 | 2026-06-08 20:53:39 | Decoder experiments, second IQM runs |
 | PRs #1–#8 | 2026-10-04 | — | Audit follow-up: CI, provenance, simulator/decoder/statistics fixes, hardware-path hardening, mid-circuit diagnosis |
+| PRs #9–#16 | 2026-10-04 – 2026-10-12 | — | Hardware-correct circuit design, October hardware runs, cleanup, results page |
+| PR #17 onward | from 2026-12-24 | — | Review follow-up: job recovery, strict configs, corrected statistics, new experiments |
 
 ## IQM hardware jobs
 
@@ -73,6 +75,9 @@ IQM job IDs are UUIDv7 values, which embed their submit time.
 | `019ea0bf-be09-7130-b3a5-ac13e7da9c4a` | 2026-06-07 06:23:01 | Hackathon (repetition code, Garnet) | submission zip only (`judge_results/tables/swap_depth_summary.csv`) |
 | `019ea8f5-df66-7b92-bf18-4080bea4abc3` | 2026-06-08 20:39:06 | Post-hackathon | `baselines/post_hackathon/iqm_baseline_replication_20260608` |
 | `019ea8f7-5112-7b60-a001-7003aba9fb4d` | 2026-06-08 20:40:40 | Post-hackathon | `baselines/post_hackathon/iqm_best_combined_reported_20260608` |
+
+Every job from October 2026 onward is listed with its cost and outcome in
+[`baselines/post_hackathon/hardware_jobs.csv`](baselines/post_hackathon/hardware_jobs.csv).
 
 ## Results
 

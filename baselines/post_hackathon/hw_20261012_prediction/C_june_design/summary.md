@@ -17,7 +17,7 @@ LER interval: Wilson score interval (~68%). Per-round LER is blank for postselec
 | 3 | memory_z | 0.3308 | 0.3275–0.3341 | 0.1516 | 0.3147 | 20000/20000 | 6616 | 20000 | fixed / out-of-sample |
 | 3 | memory_x | 0.4923 | 0.4887–0.4958 | 0.3753 | 0.3653 | 20000/20000 | 9845 | 20000 | fixed / out-of-sample |
 | 5 | memory_z | 0.4289 | 0.4254–0.4324 | 0.1615 | 0.3385 | 20000/20000 | 8577 | 20000 | fixed / out-of-sample |
-| 5 | memory_x | 0.4983 | 0.4948–0.5018 | 0.3396 | 0.369 | 20000/20000 | 9966 | 20000 | fixed / out-of-sample |
+| 5 | memory_x | 0.4983 | 0.4948–0.5018 |  | 0.369 | 20000/20000 | 9966 | 20000 | fixed / out-of-sample |
 
 ## Per-round fit
 
@@ -27,3 +27,5 @@ Binomial maximum-likelihood fit of P(r) = (1 - A(1-2e)^r)/2; postselected rows e
 | --- | ---: | ---: | ---: | ---: |
 | memory_x | 3 | 0.3843 | 0.02601 | 1.272 |
 | memory_z | 3 | 0.1684 | 0.002643 | 1.147 |
+
+Per-round values of saturated rows were removed on 2026-12-24 (ERRATA E7); measured counts are unchanged.

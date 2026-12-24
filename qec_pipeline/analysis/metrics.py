@@ -40,15 +40,22 @@ def wilson_interval(failures: int, shots: int, z: float = 1.0) -> tuple[float, f
     return max(0.0, center - half_width), min(1.0, center + half_width)
 
 
-def per_round_ler(total_ler: float, total_uncertainty: float, rounds: int) -> tuple[float, float]:
+def is_saturated(ler: float, sigma: float) -> bool:
+    """True when an LER is within 2 sigma of 0.5 (or above): indistinguishable from a coin flip."""
+    return float(ler) + 2.0 * float(sigma) >= 0.5
+
+
+def per_round_ler(total_ler: float, total_uncertainty: float, rounds: int) -> tuple[float | None, float | None]:
     """Convert a total memory-failure probability to a per-round probability.
 
-    Uses P(r) = (1 - (1 - 2e)^r) / 2 and first-order error propagation.
+    Uses P(r) = (1 - (1 - 2e)^r) / 2 and first-order error propagation. Saturated results give
+    (None, None): the conversion diverges at 0.5, so any number there would be meaningless.
     """
     if rounds <= 1:
         return float(total_ler), float(total_uncertainty)
-    clamped = min(max(float(total_ler), 0.0), 0.499999999)
-    survival = 1.0 - 2.0 * clamped
+    if is_saturated(total_ler, total_uncertainty):
+        return None, None
+    survival = 1.0 - 2.0 * max(float(total_ler), 0.0)
     per_round = (1.0 - survival ** (1.0 / rounds)) / 2.0
     derivative = (1.0 / rounds) * survival ** ((1.0 / rounds) - 1.0)
     return float(per_round), float(abs(derivative) * total_uncertainty)
@@ -69,6 +76,8 @@ def fit_per_round_error(rows: list[dict[str, Any]]) -> dict[str, Any]:
     state-preparation, final-readout, and first-round boundary effects, as in Google's
     surface-code analysis.
     Postselected rows are excluded because their kept fraction changes with r.
+    No fit is reported for saturated data: fewer than two round values distinguishable from
+    0.5, or an amplitude at its bound (the points do not follow an exponential decay).
 
     Returns the fitted error per round, its 1-sigma uncertainty (inverse Hessian),
     the amplitude, and which rows were excluded and why.
@@ -97,6 +106,15 @@ def fit_per_round_error(rows: list[dict[str, Any]]) -> dict[str, Any]:
         result["note"] = "need at least two distinct round values"
         return result
 
+    informative = {
+        int(row["rounds"])
+        for row in used
+        if not is_saturated(rate := row["logical_failures"] / row["shots"], binomial_standard_error(rate, row["shots"]))
+    }
+    if len(informative) < 2:
+        result["note"] = "saturated: fewer than two round values are distinguishable from LER 0.5"
+        return result
+
     rounds = np.array([float(row["rounds"]) for row in used])
     failures = np.array([float(row["logical_failures"]) for row in used])
     shots = np.array([float(row["shots"]) for row in used])
@@ -115,6 +133,9 @@ def fit_per_round_error(rows: list[dict[str, Any]]) -> dict[str, Any]:
         bounds=[_EPS_BOUNDS, _AMPLITUDE_BOUNDS],
     )
     error, amplitude = (float(value) for value in optimum.x)
+    if amplitude >= _AMPLITUDE_BOUNDS[1] - 1e-9:
+        result["note"] = "saturated: amplitude at its bound, the points do not follow an exponential decay"
+        return result
     result["fitted_logical_error_per_round"] = error
     result["fit_amplitude"] = amplitude
     result["fitted_logical_error_per_round_uncertainty"] = _error_uncertainty(
@@ -146,9 +167,6 @@ def _error_uncertainty(function, params: np.ndarray) -> float | None:
                 - function(params - shift_i + shift_j)
                 + function(params - shift_i - shift_j)
             ) / (4.0 * steps[i] * steps[j])
-    if params[1] >= _AMPLITUDE_BOUNDS[1] - 1e-9:
-        # Amplitude pinned at its bound: treat it as fixed and use the 1-D curvature.
-        return float(1.0 / sqrt(hessian[0, 0])) if hessian[0, 0] > 0 else None
     try:
         covariance = np.linalg.inv(hessian)
     except np.linalg.LinAlgError:
