@@ -33,7 +33,7 @@ backend:
     dynamical_decoupling: true
 noise:
   model: iqm_calibration
-  calibration_file: configs/calibration/emerald_2026-12-24T05_16_32Z.json
+  calibration_file: configs/calibration/emerald_2026-12-25T05_16_33Z.json
   options:
     apply_idle: true
     route_error_multiplier: 1.0
@@ -47,7 +47,7 @@ decoder:
     enable_correlations: true
 mapping:
   strategy: calibration_best_chain
-  calibration_file: configs/calibration/emerald_2026-12-24T05_16_32Z.json
+  calibration_file: configs/calibration/emerald_2026-12-25T05_16_33Z.json
   weights:
     one_qubit: 1.0
     two_qubit: 1.0

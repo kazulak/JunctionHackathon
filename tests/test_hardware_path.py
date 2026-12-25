@@ -14,13 +14,15 @@ from qec_pipeline.backends.iqm_hardware import (
     _check_layout_matches_mapping,
     circuit_compilation_options,
     physical_loci,
+    prepare_iqm_request,
     run_iqm_hardware_batch_backend,
 )
+from qec_pipeline.codes import build_code_circuit
 from qec_pipeline.measurements import (
     memory_to_measurement_array,
 )
 from qec_pipeline.sweeps import pin_sweep_mapping, run_rounds_sweep
-from tests.helpers import grid_calibration, yaml_dump
+from tests.helpers import NO_NOISE, grid_calibration, yaml_dump
 
 
 class HardwarePathTests(unittest.TestCase):
@@ -115,6 +117,45 @@ class HardwarePathTests(unittest.TestCase):
         wrong = {"dense_to_hardware": {"0": "QB1", "1": "QB2"}}
         with self.assertRaises(RuntimeError):
             _check_layout_matches_mapping(loci, wrong)
+
+    def test_layout_follows_qubit_names_when_a_qubit_is_missing(self) -> None:
+        """On 2026-12-25 QB16 was missing from the calibration, which shifted every later index by one."""
+        try:
+            from iqm.qiskit_iqm.fake_backends.iqm_fake_backend import IQMErrorProfile, IQMFakeBackend
+            from iqm.station_control.interface.models import StaticQuantumArchitecture
+        except ImportError:
+            self.skipTest("IQM qiskit packages are not installed")
+
+        qubits = [f"QB{number}" for number in (1, 3, 4, 5, 6, 7, 8, 9)]  # a line without QB2
+        pairs = list(zip(qubits, qubits[1:], strict=False))
+        architecture = StaticQuantumArchitecture(
+            dut_label="M000_W0_A00_Z00", qubits=qubits, computational_resonators=[], connectivity=pairs
+        )
+        profile = IQMErrorProfile(
+            t1s=dict.fromkeys(qubits, 3e4),
+            t2s=dict.fromkeys(qubits, 2e4),
+            single_qubit_gate_depolarizing_error_parameters={"prx": dict.fromkeys(qubits, 1e-3)},
+            two_qubit_gate_depolarizing_error_parameters={"cz": dict.fromkeys(pairs, 1e-2)},
+            single_qubit_gate_durations={"prx": 40.0},
+            two_qubit_gate_durations={"cz": 80.0},
+            readout_errors={name: {"0": 0.02, "1": 0.02} for name in qubits},
+            name="line",
+        )
+        code = {"family": "repetition_code", "distance": 3, "rounds": 2, "mid_circuit_reset": "none"}
+        circuit = build_code_circuit(code, NO_NOISE, "memory_z")
+        chain = ["QB3", "QB4", "QB5", "QB6", "QB7"]
+        circuit[3]["mapping"] = {
+            "dense_to_hardware": {str(dense): name for dense, name in enumerate(chain)},
+            "initial_layout": [int(name[2:]) - 1 for name in chain],  # wrong here by one
+        }
+        prepared = prepare_iqm_request(
+            {"options": {"omit_initial_resets": True}},
+            circuit,
+            None,
+            IQMFakeBackend(architecture, profile, name="line"),
+        )
+        self.assertEqual(prepared["physical_loci"]["physical_qubits"], chain)
+        self.assertEqual(prepared["mapping_info"]["initial_layout"], [1, 2, 3, 4, 5])
 
 
 class IqmClientApiTests(unittest.TestCase):
