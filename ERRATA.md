@@ -96,3 +96,12 @@ Found on 2026-12-24 by fitting the model to the raw October shots. Affects the s
 With the corrections, the average deviation between predicted and measured LER on the 2026-10-12 run is 0.013 (memory_z) and 0.031 (memory_x), before 0.062 and 0.053 for the T1/T2 idle model with unscaled calibration values. memory_x of that run is still predicted too high.
 
 Status: **fixed on `main`**. The archived predictions and decoded results keep the model that was in use when they were made.
+
+## E9. Final readout used the wrong calibration values (post-hackathon)
+
+Found on 2026-12-25. Affects simulator predictions and decoder priors, not any measured count.
+
+- **Final readouts were modelled with `measure_fidelity` errors.** IQM's compiler uses the ordinary `measure` operation for every readout of our circuits, which has a higher error (mean 1.4 % instead of 0.9 % on the repetition-code chain).
+- **Effect:** the predicted memory_z LER of the merged-readout surface code rises from 0.026 to 0.037 at r = 1 (hardware 0.030) and from 0.254 to 0.261 at r = 9 (hardware 0.283). The good agreement at r = 1 was therefore partly luck; another error in the model probably cancelled this one.
+
+Status: **fixed on `main`**. `noise.options.terminal_readout: measure_fidelity` restores the old behaviour. Archived predictions keep the model that was in use when they were made.

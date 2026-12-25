@@ -127,6 +127,9 @@ class _IqmNoiseBuilder:
         self.idle_t2 = str(options.get("idle_t2", "ramsey"))
         if self.idle_t2 not in {"ramsey", "echo"}:
             raise ValueError("noise.options.idle_t2 must be 'ramsey' or 'echo'")
+        self.terminal_readout = str(options.get("terminal_readout", "measure"))
+        if self.terminal_readout not in {"measure", "measure_fidelity"}:
+            raise ValueError("noise.options.terminal_readout must be 'measure' or 'measure_fidelity'")
         default_idle_model = "pauli_twirl" if self.from_iqm_observations else "depolarize"
         self.idle_model = str(options.get("idle_model", default_idle_model))
         self.error_scales = {
@@ -186,6 +189,7 @@ class _IqmNoiseBuilder:
             "idle_tick_fraction": self.idle_tick_fraction,
             "idle_model": self.idle_model,
             "idle_t2": self.idle_t2,
+            "terminal_readout": self.terminal_readout,
             "round_duration_s": self.round_duration_s,
             "rb_to_pauli": self.rb_to_pauli,
             "reset_error_available": not self.from_iqm_observations,
@@ -238,13 +242,15 @@ class _IqmNoiseBuilder:
         A classification error flips only the recorded bit, not the qubit. With
         unconditional reset this is equivalent to a flip before the measurement, but
         with feed-forward or no reset the two differ (Gehér et al., arXiv:2408.00758).
-        Mid-circuit readouts use the `measure` calibration; final readouts of qubits
-        that are not used again use `measure_fidelity` (`measurement_terminal`).
+        Every readout uses the `measure` calibration, as IQM compiles our circuits. With
+        `terminal_readout: measure_fidelity`, final readouts of qubits that are not used
+        again use the separately calibrated high-fidelity readout instead.
         The converter merges these consecutive per-qubit measurements back into one
         multiplexed readout block.
         """
         for stim_qubit in stim_qubits:
-            kind = "measurement" if stim_qubit in used_later else "measurement_terminal"
+            separate = self.terminal_readout == "measure_fidelity" and stim_qubit not in used_later
+            kind = "measurement_terminal" if separate else "measurement"
             probability = self._qubit_error(stim_qubit, kind)
             circuit.append(name, [stim_qubit], [probability] if probability else [])
             if probability:

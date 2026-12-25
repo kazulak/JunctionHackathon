@@ -204,17 +204,19 @@ class NoiseModelTests(unittest.TestCase):
         hardware = parse_hardware_calibration(calibration)
         self.assertAlmostEqual(hardware["qubits"]["QB1"]["errors"]["measurement"], 0.02)
         self.assertAlmostEqual(hardware["qubits"]["QB1"]["errors"]["measurement_terminal"], 0.005)
-        builder = _IqmNoiseBuilder(
-            hardware=hardware,
-            mapping_info={"stim_to_hardware": {"0": "QB1", "1": "QB2"}},
-            rounds=1,
-            num_ticks=1,
-            options={},
-        )
-        noisy = builder.noisy_copy(stim.Circuit("M 0\nH 0\nM 0"))
-        readout = [args[0] for args in self._args(noisy, "M")]
-        self.assertAlmostEqual(readout[0], 0.02)  # mid-circuit
-        self.assertAlmostEqual(readout[1], 0.005)  # terminal
+        # IQM compiles every readout of our circuits to `measure`; `measure_fidelity` is opt-in.
+        for options, terminal in (({}, 0.02), ({"terminal_readout": "measure_fidelity"}, 0.005)):
+            builder = _IqmNoiseBuilder(
+                hardware=hardware,
+                mapping_info={"stim_to_hardware": {"0": "QB1", "1": "QB2"}},
+                rounds=1,
+                num_ticks=1,
+                options=options,
+            )
+            noisy = builder.noisy_copy(stim.Circuit("M 0\nH 0\nM 0"))
+            readout = [args[0] for args in self._args(noisy, "M")]
+            self.assertAlmostEqual(readout[0], 0.02)  # mid-circuit
+            self.assertAlmostEqual(readout[1], terminal)
 
     def test_fit_recovers_known_two_qubit_scale(self) -> None:
         repo_root = Path(__file__).resolve().parents[1]

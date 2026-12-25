@@ -42,9 +42,23 @@ Error per round from the LER after 17 rounds. Distances 3, 5 and 7 are averages 
 | 9 | 3.1e-4 ± 1.1e-4 | 3.5e-4 ± 1.2e-4 | 2.0 ± 0.8 / 1.8 ± 0.7 | 5.4 / 6.6 |
 
 5. **More qubits give fewer errors** at every step and in both bases: about 18 (Z) and 14 (X) times fewer from distance 3 to 9.
-6. **The gain per step is about half the prediction or less.** The noise model has only independent errors. Correlated errors, leakage and single bad qubits would all reduce the gain; the detector rate also rises from r = 9 to r = 17 more than predicted, which is typical of leakage. These data do not separate the causes.
+6. **The gain per step is about half the prediction or less.** The noise model has only independent errors; see the next section for what is missing.
 
 A repetition code corrects one type of error only. This is not evidence that a larger *surface* code would beat d = 3 on this chip.
+
+## Why the gain is smaller than predicted
+
+Analysis of the raw shots, no new hardware time ([`error_memory/`](error_memory/), `scripts/analyze_error_memory.py`).
+
+![Memory of errors and error against distance](error_memory/error_memory.png)
+
+7. **Errors on the chip have a memory.** After one detection, the same check is more likely to fire for at least 10–14 rounds. In the simulator this ends after two rounds. The same is seen in every surface-code run with 5 or more rounds since October (24 circuits on three dates, each at 4σ or more), so it is not specific to the repetition code.
+8. **Wrong error rates are not enough to explain it.** With all rates refitted to these shots, and ancillas allowed to flip more often from 1 than from 0, the predicted drop from distance 3 to 9 is still about 106 times. Hardware gives 18 (Z) and 14 (X).
+9. **Temporary bad states explain a large part.** A model in which a qubit can go bad for several rounds describes unseen shots better at all seven ancilla pairs. Its best version, where a bad ancilla also disturbs its data qubits, predicts a drop of 36 times. It was fitted to ancilla records and neighbouring data parities, not to logical outcomes.
+10. **Part of the gap is still open.** At distance 9 that model expects 7.7 failures in 3000 shots; the hardware had 17 (probability 0.003). Hardware errors also stay correlated longer, and between qubits further apart, than in the model.
+11. **Resetting ancillas removes only part of the memory:** the covariance is 92 without and 67 with feed-forward reset (x 10⁻⁴, mean of both bases, same job). So it is not only ancillas left in state 1.
+
+The physical cause is not identified. Leakage out of the qubit states would act this way, but the records contain only 0 and 1 and cannot show a third state directly.
 
 ## Deviation from the plan
 
@@ -54,4 +68,5 @@ The predictions listed fitted errors per round. With 8–9 failures at distance 
 
 - `surface_{separate,merged,feedforward}/`, `repetition_d9/`: results and raw shots; `*_plain_matching/`: the same shots without correlated matching; `*_diagnosis/`: round-by-round diagnosis
 - `surface_comparison/`: the three designs against their predictions
+- `error_memory/`: how long errors persist, fitted models and their predicted error against distance
 - `repetition_distances/`: LER for every distance and round count

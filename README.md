@@ -54,6 +54,8 @@ The current design stays below random out to 13 rounds (LER 0.38 / 0.33).
 - A **repetition code** on 17 qubits gets better with distance: 0.55 % → 0.03 % bit-flip error per round from distance 3 to 9,
   and nearly the same for phase flips. That is about 14–18 times lower; the simulator predicted about 200 times. It corrects one
   error type only, so it is not a full quantum memory.
+- **Why less than predicted:** errors on the chip persist for 10 rounds or more, which the simulator leaves out. Allowing
+  qubits to go bad for several rounds brings the prediction down to about 36 times. The rest, and the physical cause, are open.
 
 ## Setup
 
