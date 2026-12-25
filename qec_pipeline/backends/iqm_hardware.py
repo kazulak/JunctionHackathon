@@ -203,7 +203,12 @@ def prepare_iqm_request(
     }
     transpile_kwargs.update(_optional_transpile_kwargs(options))
     if mapping_info is not None:
-        transpile_kwargs["initial_layout"] = mapping_info["initial_layout"]
+        # The backend numbers only the qubits in today's calibration, so look them up by name:
+        # with QB16 missing, QB17 has index 15, not 16.
+        names = mapping_info["dense_to_hardware"]
+        layout = [iqm_backend.qubit_name_to_index(names[str(dense)]) for dense in range(len(names))]
+        mapping_info = {**mapping_info, "initial_layout": layout}
+        transpile_kwargs["initial_layout"] = layout
     transpiled_circuit = transpile(qiskit_circuit, **transpile_kwargs)
     loci = physical_loci(transpiled_circuit, iqm_backend)
     _check_layout_matches_mapping(loci, mapping_info)

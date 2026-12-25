@@ -30,4 +30,6 @@ Quantity: covariance of one check's detections three or more rounds apart, now 3
 - A drop of more than half would mean that most of the "bad states" are cleared by a reset, which speaks against leakage.
 - No drop would mean that the state of the ancilla plays no role.
 
+**Note added on 2026-12-25 after 13:00 UTC, before the job was submitted.** Emerald was recalibrated at 05:16 UTC. With that calibration the job runs on another chain (QB3, 4, 10, 18–21, 29, 37, 43–45, 49–53; 8 of the 17 qubits of the first run). The covariance depends on the qubits, so the values 36 and 26 x 10⁻⁴ no longer apply. What counts is the **relative drop** between the two circuits of the new job: 28 % predicted, with "more than half" and "none" read as above. The decoder and the criteria of section 1 are unchanged. The LER is not expected to equal the December values.
+
 A prediction that comes true does not prove leakage; it only excludes causes that a reset would clear.
