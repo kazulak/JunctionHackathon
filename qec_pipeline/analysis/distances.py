@@ -27,11 +27,7 @@ def distance_rows(
             raise ValueError(f"distance analysis needs a repetition_code run, got {info.get('code_family')}")
         full = int(info["distance"])
         for distance in distances or range(3, full + 1, 2):
-            failures = []
-            for start in range(full - distance + 1):
-                circuit = circuit_tuple(window_circuit(run["circuit"], full, start, distance), info)
-                syndromes = extract_detection_events(circuit, (run["measurements"], None, {}))
-                failures.append(np.asarray(get_decoder(decoder["name"])(decoder, circuit, syndromes)[1], dtype=float))
+            failures = window_failures(run, decoder, distance)
             per_shot = np.mean(failures, axis=0)
             rows.append(
                 {
@@ -46,6 +42,16 @@ def distance_rows(
                 }
             )
     return rows
+
+
+def window_failures(run: dict[str, Any], decoder: dict[str, Any], distance: int) -> np.ndarray:
+    """Logical failures (0 or 1) per window of the given distance and shot."""
+    info, failures = run["circuit_info"], []
+    for start in range(int(info["distance"]) - distance + 1):
+        circuit = circuit_tuple(window_circuit(run["circuit"], int(info["distance"]), start, distance), info)
+        syndromes = extract_detection_events(circuit, (run["measurements"], None, {}))
+        failures.append(np.asarray(get_decoder(decoder["name"])(decoder, circuit, syndromes)[1], dtype=float))
+    return np.array(failures)
 
 
 def suppression_table(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:

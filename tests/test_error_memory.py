@@ -21,10 +21,10 @@ from tests.helpers import NO_NOISE
 DISTANCE, ROUNDS = 4, 12
 
 
-def rates(**changed: float) -> dict[str, np.ndarray]:
+def rates(distance: int = DISTANCE, **changed: float) -> dict[str, np.ndarray]:
     """Rates of a uniform chain without bad states, except for the ones given."""
     fit = PairModel("none").parameters(PairModel("none").start)
-    return chain_rates([fit] * (DISTANCE - 2)) | {key: np.array(value) for key, value in changed.items()}
+    return chain_rates([fit] * (distance - 2)) | {key: np.array(value) for key, value in changed.items()}
 
 
 def circuit() -> stim.Circuit:

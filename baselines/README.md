@@ -28,6 +28,7 @@ Timeline: [PROVENANCE.md](../PROVENANCE.md). Known issues: [ERRATA.md](../ERRATA
 | `hw_d3_noreset_dd_20261004/` | IQM job `01a10703…`, 13:03 | **Main result**: 0.033 (memory_z) / 0.040 (memory_x) error per round. Includes round diagnosis, p_ij re-decode and model comparison. |
 | `hw_20261012_prediction/` | 2026-10-12 07:05 | Simulator predictions for the three jobs below, pushed before submission. |
 | `hw_20261225/` | IQM jobs `01a2aa9a…`/`01a2aaa0…`, 2026-12-25 00:34–00:40 | One merged final readout halves the LER at r = 1; feed-forward reset is worse; repetition-code error falls from distance 3 to 9, less than predicted because errors persist over many rounds. |
+| `repetition_memory_prediction_20261225/` | not run yet | Predictions for a test of the memory-aware decoder and of ancilla reset on fresh shots. |
 | `hw_20261225_prediction/` | 2026-12-25 | Predictions for merged final readout, feed-forward reset and the repetition code, pushed before submission. |
 | `noise_fit_shots_20261225/` | 2026-12-25 | Noise settings for the current design, from the raw October shots at all rounds. |
 | `hw_20261012/` | IQM jobs `01a12efb…`/`01a12efc…`, 2026-10-12 07:19–07:21 | Reproduction to 13 rounds (0.049 / 0.038 per round), DD off (0.078 / 0.050), and the June design on the same qubits (random from r = 3). |

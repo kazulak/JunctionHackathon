@@ -60,6 +60,20 @@ Analysis of the raw shots, no new hardware time ([`error_memory/`](error_memory/
 
 The physical cause is not identified. Leakage out of the qubit states would act this way, but the records contain only 0 and 1 and cannot show a third state directly.
 
+## A decoder that uses the memory
+
+`scripts/decode_with_memory.py` estimates for every shot which qubits are probably in a bad state and makes the matching trust them less ([`memory_aware_decoder/`](memory_aware_decoder/)). Same shots, 17 rounds, both bases (3000 shots); each half is decoded with rates fitted to the other half, and logical outcomes are never used for fitting:
+
+| Decoder | LER d = 3 | d = 5 | d = 7 | d = 9 |
+| --- | ---: | ---: | ---: | ---: |
+| Current (calibration rates) | 0.0833 | 0.0259 | 0.0108 | 0.0057 |
+| Refitted rates | 0.0759 | 0.0258 | 0.0114 | 0.0040 |
+| **Memory-aware** | 0.0751 (−10 %, 4.9σ) | **0.0207 (−20 %, 3.9σ)** | 0.0083 (−23 %, 2.1σ) | 0.0037 (−35 %, 1.6σ) |
+| Control: estimates of another shot | 0.0803 | 0.0297 | 0.0140 | 0.0040 |
+
+12. **Knowing which qubits are bad helps at distances 5 and 7.** With the estimates of another shot the gain becomes a loss. At distance 3 the better rates explain nearly all of the gain, and at distance 9 there are too few failures (17 and 11) to tell.
+13. The bad-state model was developed on these same shots, so the gain needs a test on fresh ones. Predictions: [`../repetition_memory_prediction_20261225`](../repetition_memory_prediction_20261225/).
+
 ## Deviation from the plan
 
 The predictions listed fitted errors per round. With 8–9 failures at distance 9 that fit is unstable (no uncertainty for one point), so hardware and prediction are both compared at r = 17 instead. `../hw_20261225_prediction/repetition_distances/distances.csv` has the predicted LER for every distance and round count.
@@ -68,5 +82,6 @@ The predictions listed fitted errors per round. With 8–9 failures at distance 
 
 - `surface_{separate,merged,feedforward}/`, `repetition_d9/`: results and raw shots; `*_plain_matching/`: the same shots without correlated matching; `*_diagnosis/`: round-by-round diagnosis
 - `surface_comparison/`: the three designs against their predictions
+- `memory_aware_decoder/`: decoders compared on the same shots, for 9 and 17 rounds
 - `error_memory/`: how long errors persist, fitted models and their predicted error against distance
 - `repetition_distances/`: LER for every distance and round count
