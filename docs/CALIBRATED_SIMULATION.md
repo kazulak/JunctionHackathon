@@ -18,7 +18,7 @@ IQM calibration dump (configs/calibration/*.json)
 | --- | --- | --- |
 | One-qubit gates (H/X/Z) | `rb.prx` (or `rb.clifford`) fidelity, converted ×1.5 to a Pauli probability | `DEPOLARIZE1` after the gate |
 | Two-qubit gates (CX/CZ) | `irb.cz` (or `rb.clifford` two-qubit) fidelity, converted ×1.25 | `DEPOLARIZE2` after the gate |
-| Readout | mean of `ssro` `error_0_to_1` and `error_1_to_0`; mid-circuit readouts use `ssro.measure.*`, final readouts `ssro.measure_fidelity.*` | *classical* flip of the recorded bit, Stim `M(p)` (matters for feed-forward and no-reset circuits) |
+| Readout | mean of `ssro` `error_0_to_1` and `error_1_to_0`; all readouts use `ssro.measure.*`, as IQM compiles them (`terminal_readout: measure_fidelity` uses `ssro.measure_fidelity.*` for final readouts) | *classical* flip of the recorded bit, Stim `M(p)` (matters for feed-forward and no-reset circuits) |
 | Idle | T1 and T2 (`idle_t2: ramsey` without DD, `echo` with DD), Pauli-twirled for `round_duration_s` | `PAULI_CHANNEL_1` at every TICK, 1/ticks-per-round of a round each |
 | Non-QND readout (off in the hardware configs, see below) | `1 − mean(qndness_0, qndness_1) − readout error` | flip **after** a measurement, only if the qubit is reused without reset (never in reset-based memory circuits) |
 | Reset | not in IQM dumps | none (recorded as `reset_error_available: false`) |
@@ -84,5 +84,6 @@ python scripts/sweep_rounds.py configs/sim_iqm_emerald_surface_d5_calibrated.yam
 
 - One scale per error type cannot reproduce the individual detector rates, which vary strongly between detectors.
 - The model has no leakage, crosstalk, drift, measurement-induced dephasing, or pulse-level timing.
+- **Errors have no memory in the model, but on hardware they persist for 10 rounds or more** (`baselines/post_hackathon/hw_20261225/error_memory`). Predictions for many rounds or larger distances are therefore too optimistic: for the repetition code the predicted drop from distance 3 to 9 was over 10 times too large. `scripts/analyze_error_memory.py` measures the effect on any archived run.
 - Before the first October run the earlier model predicted 0.039 / 0.059 error per round; hardware gave 0.033 / 0.040 (`baselines/post_hackathon/hw_d3_noreset_dd_20261004/model_comparison`).
 - Dynamical decoupling: on hardware, turning DD off raised the error per round of both bases, memory_z by 62 ± 15% and memory_x by 52 ± 15% (`baselines/post_hackathon/hw_20261012/dd_matched_rounds`). The T1/T2 idle model predicted an effect for memory_x only; the symmetric model predicts one for both, but too large.
