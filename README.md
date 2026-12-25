@@ -57,7 +57,8 @@ The current design stays below random out to 13 rounds (LER 0.38 / 0.33).
 - **Why less than predicted:** errors on the chip persist for 10 rounds or more, which the simulator leaves out. Allowing
   qubits to go bad for several rounds brings the prediction down to about 36 times. The rest, and the physical cause, are open.
 - **A decoder that uses this** (`scripts/decode_with_memory.py`) lowers the logical error of the same shots by 20 % at
-  distance 5 (3.9σ) and 23 % at distance 7 (2.1σ). A test on fresh shots is still to come.
+  distance 5 (3.9σ) and 23 % at distance 7 (2.1σ). On fresh shots from another chain, with the criteria fixed in
+  advance, it was 13 % (4.6σ) and 21 % (3.2σ) ([results](baselines/post_hackathon/hw_20261225_fresh/README.md)).
 
 ## Setup
 

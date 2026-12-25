@@ -1,0 +1,85 @@
+{
+  "base_experiment": "hw_repetition_d9_iqm__shots=3000__none",
+  "config_path": "configs\\hw_repetition_d9_iqm.yaml",
+  "provenance": {
+    "recorded_utc": "2026-12-25T13:14:08+00:00",
+    "git_commit": "c69846e9273847d994ea45af350d6df8c492c324",
+    "git_branch": "main",
+    "git_dirty": false,
+    "python": "3.11.0",
+    "packages": {
+      "stim": "1.16.0",
+      "PyMatching": "2.4.0",
+      "numpy": "2.4.6",
+      "qiskit": "2.1.2",
+      "iqm-client": "37.1.1"
+    }
+  },
+  "rounds": [
+    17
+  ],
+  "rows": [
+    {
+      "rounds": 17,
+      "basis": "memory_z",
+      "ler": 0.005666666666666667,
+      "uncertainty": 0.0013704689654221234,
+      "ler_ci_low": 0.004451283397414966,
+      "ler_ci_high": 0.007211495676227154,
+      "logical_error_per_round": 0.00033512425776982546,
+      "logical_error_per_round_uncertainty": 8.14852888004714e-05,
+      "logical_failures": 17,
+      "shots": 3000,
+      "mean_detector_firing_rate": 0.08732407407407408,
+      "max_detector_firing_rate": 0.136,
+      "mean_syndrome_weight": 12.574666666666667,
+      "original_shots": 3000,
+      "kept_shots": 3000,
+      "postselection_fraction": 1.0,
+      "selection_is_in_sample": false,
+      "run_dir": "results\\hw_repetition_d9_iqm__shots=3000__none_rounds_sweep\\20261225T131338_105446Z\\runs\\hw_repetition_d9_iqm__shots=3000__none_rounds_17\\20261225T131338_118548Z",
+      "notes": "memory_z: LER 0.005666666666666667 +/- 0.0013704689654221234; memory_x: LER 0.005 +/- 0.0012877629181387905"
+    },
+    {
+      "rounds": 17,
+      "basis": "memory_x",
+      "ler": 0.005,
+      "uncertainty": 0.0012877629181387905,
+      "ler_ci_low": 0.003866874296515664,
+      "ler_ci_high": 0.006463015740138784,
+      "logical_error_per_round": 0.0002955107523103795,
+      "logical_error_per_round_uncertainty": 7.64706965277075e-05,
+      "logical_failures": 15,
+      "shots": 3000,
+      "mean_detector_firing_rate": 0.08808564814814816,
+      "max_detector_firing_rate": 0.14033333333333334,
+      "mean_syndrome_weight": 12.684333333333333,
+      "original_shots": 3000,
+      "kept_shots": 3000,
+      "postselection_fraction": 1.0,
+      "selection_is_in_sample": false,
+      "run_dir": "results\\hw_repetition_d9_iqm__shots=3000__none_rounds_sweep\\20261225T131338_105446Z\\runs\\hw_repetition_d9_iqm__shots=3000__none_rounds_17\\20261225T131338_118548Z",
+      "notes": "memory_z: LER 0.005666666666666667 +/- 0.0013704689654221234; memory_x: LER 0.005 +/- 0.0012877629181387905"
+    }
+  ],
+  "per_round_fits": {
+    "memory_x": {
+      "fit_points": 1,
+      "fitted_logical_error_per_round": null,
+      "fitted_logical_error_per_round_uncertainty": null,
+      "fit_amplitude": null,
+      "fit_method": "binomial_mle",
+      "note": "need at least two distinct round values",
+      "excluded_points": []
+    },
+    "memory_z": {
+      "fit_points": 1,
+      "fitted_logical_error_per_round": null,
+      "fitted_logical_error_per_round_uncertainty": null,
+      "fit_amplitude": null,
+      "fit_method": "binomial_mle",
+      "note": "need at least two distinct round values",
+      "excluded_points": []
+    }
+  }
+}

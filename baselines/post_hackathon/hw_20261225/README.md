@@ -72,7 +72,7 @@ The physical cause is not identified. Leakage out of the qubit states would act 
 | Control: estimates of another shot | 0.0803 | 0.0297 | 0.0140 | 0.0040 |
 
 12. **Knowing which qubits are bad helps at distances 5 and 7.** With the estimates of another shot the gain becomes a loss. At distance 3 the better rates explain nearly all of the gain, and at distance 9 there are too few failures (17 and 11) to tell.
-13. The bad-state model was developed on these same shots, so the gain needs a test on fresh ones. Predictions: [`../repetition_memory_prediction_20261225`](../repetition_memory_prediction_20261225/).
+13. The bad-state model was developed on these same shots, so the gain needed a test on fresh ones. It passed: [`../hw_20261225_fresh`](../hw_20261225_fresh/). Predictions: [`../repetition_memory_prediction_20261225`](../repetition_memory_prediction_20261225/).
 
 ## Deviation from the plan
 

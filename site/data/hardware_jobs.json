@@ -70,5 +70,14 @@
   "qpu_s": 2.97,
   "outcome": "Error falls at every step from distance 3 to 9",
   "archive": "hw_20261225/repetition_d9"
+ },
+ {
+  "date": "2026-12-25",
+  "job": "01a2ad56-11ce",
+  "what": "Repetition code, distance 9, 17 rounds, without and with ancilla reset",
+  "shots": 12000,
+  "qpu_s": 10.77,
+  "outcome": "Memory-aware decoder passes on fresh shots; resets remove a fifth of the error memory",
+  "archive": "hw_20261225_fresh"
  }
 ]

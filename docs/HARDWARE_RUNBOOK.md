@@ -94,7 +94,7 @@ Archive: `baselines/post_hackathon/hw_20261012` (prediction: `hw_20261012_predic
 | Experiment | Command | Shots | ~QPU s | Question |
 | --- | --- | --- | ---: | --- |
 | Does DD help one basis more? | DD on and off at r = 1, 5, 9 (two jobs: DD is a job-wide setting) | 12 × 4000 | 25–40 | On 2026-10-12 the Z/X difference was 1.7σ; this would give about 3σ if it is real |
-| Do ancilla resets shorten the memory of errors, and does the memory-aware decoder work on fresh shots? | command and predictions in `baselines/post_hackathon/repetition_memory_prediction_20261225/` | 4 × 3000 | 6–10 | Errors persist for 10+ rounds and limit the gain from distance (2026-12-25). Reset clears an ancilla left in 1, but not leakage |
+| Does the memory-aware decoder also work on another device or day? | `configs/hw_repetition_d9_iqm.yaml --rounds 17 17 1 --set backend.shots=3000`, then `scripts/decode_with_memory.py` | 2 × 3000 | about 5 | It passed on fresh shots of the same day (`hw_20261225_fresh/`). Ancilla resets removed only about a fifth of the memory and made the code worse |
 
 Answered on 2026-12-25 (`baselines/post_hackathon/hw_20261225/`): one merged final readout halves the LER at r = 1 and is
 now the default in the hardware configs; feed-forward reset is worse than no reset.
