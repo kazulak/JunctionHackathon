@@ -7,3 +7,4 @@ date,job,job_id,what,shots,qpu_execution_s,outcome,archive
 2026-10-12,01a12efc-c1dd,01a12efc-c1dd-7015-8b73-960dffb5d51b,"June design, same qubits",3000,2.07,"Random from 3 rounds, as in June",hw_20261012/C_june_design
 2026-12-25,01a2aa9a-c09d,01a2aa9a-c09d-7355-852f-9cada63acd92,"Separate vs merged final readout vs feed-forward reset, 1 and 9 rounds",24000,11.76,Merged readout halves the error at 1 round; feed-forward reset is worse,hw_20261225
 2026-12-25,01a2aaa0-808f,01a2aaa0-808f-75a9-b27d-aabdc5229b35,"Repetition code, distance 9, 1 to 17 rounds",9000,2.97,Error falls at every step from distance 3 to 9,hw_20261225/repetition_d9
+2026-12-25,01a2ad56-11ce,01a2ad56-11ce-7061-9e2d-ac99008ae7d2,"Repetition code, distance 9, 17 rounds, without and with ancilla reset",12000,10.77,Memory-aware decoder passes on fresh shots; resets remove a fifth of the error memory,hw_20261225_fresh

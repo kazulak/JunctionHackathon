@@ -26,6 +26,8 @@ REPRODUCED = [
     ("hw_20261225/surface_merged", CORRELATED, "hw_20261225/surface_merged"),
     ("hw_20261225/surface_feedforward", CORRELATED, "hw_20261225/surface_feedforward"),
     ("hw_20261225/repetition_d9", CORRELATED, "hw_20261225/repetition_d9"),
+    ("hw_20261225_fresh/none", CORRELATED, "hw_20261225_fresh/none"),
+    ("hw_20261225_fresh/feedforward", CORRELATED, "hw_20261225_fresh/feedforward"),
 ]
 
 
