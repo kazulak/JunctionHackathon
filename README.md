@@ -9,6 +9,7 @@ Surface-code memory experiments on IQM superconducting hardware: Stim circuits, 
 > | --- | --- |
 > | Hackathon submission (frozen) | tag `junction-quantum-hackathon-final-2026` and its [release](https://github.com/kazulak/JunctionHackathon/releases/tag/junction-quantum-hackathon-final-2026) (code + submitted zip and slides) |
 > | Post-hackathon development | `main` (from 2026-06-08 onward) |
+> | **Final report** (short) | [docs/FINAL_REPORT.md](docs/FINAL_REPORT.md) |
 > | Results page | <https://kazulak.github.io/JunctionHackathon/> |
 > | Timeline and verification | [PROVENANCE.md](PROVENANCE.md) |
 > | Known issues in submitted and archived numbers | [ERRATA.md](ERRATA.md) |
@@ -97,7 +98,7 @@ configs/         experiment YAMLs; IQM calibration dumps in configs/calibration/
 qec_pipeline/    pipeline implementation
 scripts/         sweeps, hardware tools, analysis, archiving
 tests/           regression tests (python -m pytest -n auto)
-docs/            pipeline, simulator noise model, hardware runbook
+docs/            final report, pipeline, simulator noise model, hardware runbook
 baselines/       archived result summaries, split hackathon / post-hackathon
 results/         generated outputs (ignored)
 ```
