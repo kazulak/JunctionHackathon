@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Surface code on IQM Emerald</title>
-<meta name="description" content="Junction Quantum Hack 2026 follow-up: why the June d=3 surface-code memory failed on IQM Emerald, and the October 2026 hardware results after the fix.">
+<meta name="description" content="Junction Quantum Hack 2026 follow-up: why the June d=3 surface-code memory failed on IQM Emerald, and the hardware results since October 2026 after the fix.">
 <style>
   /* Layout: one reading column; the finding first, then one card per question, each citing its data. */
   :root {
@@ -191,8 +191,32 @@
     </ul>
   </section>
 
+  <section class="section" id="december">
+    <h2>December: three designs in one job, and a longer code</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>One final readout instead of two</h3>
+        <p class="note">Logical error after 1 and 9 rounds, averaged over memory Z and X, ±1σ. All circuits ran in one job on Dec 25. Reading the last ancillas together with the data qubits saves them a wait of 1.2&nbsp;µs and cuts the error after one round from
+          <span data-src="designs" data-field="eps" data-where="key=separate|hardware|1" data-fmt="pct1">—</span> to
+          <span data-src="designs" data-field="eps" data-where="key=merged|hardware|1" data-fmt="pct1">—</span>. The simulator's prediction left that wait out, so it misses the error of the two-readout circuit after one round. After 9 rounds the gain is too small to see. Resetting ancillas with a conditional pulse makes each round longer and the memory worse; after one round that circuit is identical to the first one, a check that the job was stable.</p>
+        <ul class="legend" id="legend-designs"></ul>
+        <div><div class="panel-title">After 1 round</div><div class="chart short" id="chart-designs-1"></div></div>
+        <div><div class="panel-title">After 9 rounds</div><div class="chart short" id="chart-designs-9"></div></div>
+        <p class="source">Data: <a href="data/designs.json">designs.json</a>, from <a href="https://github.com/kazulak/JunctionHackathon/tree/main/baselines/post_hackathon/hw_20261225">hw_20261225</a></p>
+      </div>
+      <div class="card">
+        <h3>Repetition code: more qubits, fewer errors</h3>
+        <p class="note">Logical error per round against code distance on a chain of 17 qubits, logarithmic scale, ±1σ. Measured after 17 rounds; distances 3 to 7 are sections of the same chain. Every step up in distance lowers the error, from <span data-src="repetition" data-field="eps" data-where="key=hardware|memory_z|3" data-fmt="pct2">—</span> to <span data-src="repetition" data-field="eps" data-where="key=hardware|memory_z|9" data-fmt="pct2">—</span> for bit flips, but by less than the simulator predicted: its noise model has no correlated errors or leakage. A repetition code corrects only bit flips or only phase flips, so this is not a full quantum memory.</p>
+        <ul class="legend" id="legend-rep"></ul>
+        <div><div class="panel-title">Bit-flip code</div><div class="chart" id="chart-rep-z"></div></div>
+        <div><div class="panel-title">Phase-flip code</div><div class="chart" id="chart-rep-x"></div></div>
+        <p class="source">Data: <a href="data/repetition.json">repetition.json</a>, from <a href="https://github.com/kazulak/JunctionHackathon/tree/main/baselines/post_hackathon/hw_20261225">hw_20261225</a></p>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="runs">
-    <h2>Hardware runs in October</h2>
+    <h2>Hardware runs since October</h2>
     <div class="card">
       <p class="note">QPU execution time per job, from IQM's job records. In these runs IQM Resonance charged about one credit per second of execution. Total:
         <span data-src="totals" data-field="qpu_s" data-fmt="s1">—</span>&nbsp;s over
@@ -220,8 +244,8 @@
 <script>
 (() => {
   const COL = { current: 'var(--series-1)', june: 'var(--series-2)', hackathon: 'var(--series-muted)' };
-  const FMT = { pct1: d3.format('.1%'), ler: d3.format('.2f'), us: d3.format('~g'), s1: d3.format('.1f'), int: d3.format(',') };
-  const DATASETS = ['ler_by_round', 'error_per_round', 'raw_observable', 'round_time', 'hardware_jobs'];
+  const FMT = { x1: d3.format('.1f'), pct2: d3.format('.2~%'), pct1: d3.format('.1%'), ler: d3.format('.2f'), us: d3.format('~g'), s1: d3.format('.1f'), int: d3.format(',') };
+  const DATASETS = ['ler_by_round', 'error_per_round', 'raw_observable', 'round_time', 'hardware_jobs', 'designs', 'repetition'];
   const DATA = {};
 
   const matches = (row, where) => where.split('&').every((part) => {
@@ -387,11 +411,11 @@
   }
 
   // Dot plot of error per round for one basis: filled = hardware, hollow = prediction, whiskers = ±1σ.
-  function epsChart(el, rows, basisName) {
+  function epsChart(el, rows, basisName, quantity = 'Logical error per round', unit = ' per round') {
     el.replaceChildren();
     const width = Math.max(240, el.clientWidth);
     const data = [...rows].sort((a, b) => a.order - b.order);
-    const svg = d3.select(el).append('svg').attr('width', '100%').attr('role', 'img').attr('aria-label', `Logical error per round, ${basisName}`);
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('role', 'img').attr('aria-label', `${quantity}, ${basisName}`);
     const textW = measure(svg, data.map((d) => d.label)) + 12;
     const stacked = textW > width * 0.48;
     const band = stacked ? 44 : 30;
@@ -416,15 +440,59 @@
       .style('fill', (d) => (d.kind === 'prediction' ? 'var(--surface)' : COL.current))
       .style('stroke', (d) => (d.kind === 'prediction' ? COL.current : 'var(--surface)')).style('stroke-width', 2);
     row.append('rect').attr('width', width).attr('height', band).style('fill', 'transparent')
-      .on('pointermove', (event, d) => tip.show(event, d.label, [{ text: `${basisName}: ${FMT.pct1(d.eps)} ± ${FMT.pct1(d.sigma)} per round` }]))
+      .on('pointermove', (event, d) => tip.show(event, d.label, [{ text: `${basisName}: ${FMT.pct1(d.eps)} ± ${FMT.pct1(d.sigma)}${unit}` }]))
       .on('pointerleave', () => tip.hide());
+  }
+
+  // Error per round against distance on a log scale: filled = hardware, hollow = prediction, whiskers = ±1σ.
+  function distanceChart(el, rows, name) {
+    el.replaceChildren();
+    const width = Math.max(240, el.clientWidth);
+    const height = 230;
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${width} ${height}`)
+      .attr('role', 'img').attr('aria-label', `Logical error per round against distance, ${name}`);
+    const low = (d) => Math.max(d.eps - d.sigma, d.eps / 3);
+    const yLow = 10 ** Math.floor(Math.log10(d3.min(DATA.repetition, low)));
+    const yHigh = 10 ** Math.ceil(Math.log10(d3.max(DATA.repetition, (d) => d.eps + d.sigma)));
+    const ticks = d3.range(Math.round(Math.log10(yLow)), Math.round(Math.log10(yHigh)) + 1).map((e) => 10 ** e);
+    const label = d3.format('.4~%');
+    const m = { top: 10, right: 12, bottom: 38, left: measure(svg, ticks.map(label)) + 10 };
+    const distances = Array.from(new Set(DATA.repetition.map((d) => d.distance))).sort((a, b) => a - b);
+    const x = d3.scaleLinear([d3.min(distances) - 0.6, d3.max(distances) + 0.6], [m.left, width - m.right]);
+    const y = d3.scaleLog([yLow, yHigh], [height - m.bottom, m.top]);
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', m.left).attr('x2', width - m.right)
+      .attr('y1', (d) => y(d)).attr('y2', (d) => y(d)).style('stroke', 'var(--grid)');
+    svg.append('g').selectAll('text').data(ticks).join('text').attr('class', 'tick').attr('x', m.left - 6)
+      .attr('y', (d) => y(d)).attr('dy', '0.32em').attr('text-anchor', 'end').text(label);
+    svg.append('g').selectAll('text').data(distances).join('text').attr('class', 'tick').attr('x', (d) => x(d))
+      .attr('y', height - 20).attr('text-anchor', 'middle').text((d) => d);
+    svg.append('text').attr('class', 'tick strong').attr('x', (m.left + width - m.right) / 2).attr('y', height - 4)
+      .attr('text-anchor', 'middle').text('distance');
+    const tip = tooltip(el);
+    for (const kind of ['prediction', 'hardware']) {
+      const pts = rows.filter((r) => r.kind === kind).sort((a, b) => a.distance - b.distance);
+      const g = svg.append('g');
+      g.append('path').datum(pts).attr('d', d3.line((d) => x(d.distance), (d) => y(d.eps))).style('fill', 'none')
+        .style('stroke', COL.current).style('stroke-width', kind === 'hardware' ? 2 : 1.5)
+        .style('stroke-dasharray', kind === 'hardware' ? null : '4 4').style('opacity', kind === 'hardware' ? 1 : 0.6);
+      g.selectAll('line').data(pts).join('line').attr('x1', (d) => x(d.distance)).attr('x2', (d) => x(d.distance))
+        .attr('y1', (d) => y(low(d))).attr('y2', (d) => y(d.eps + d.sigma))
+        .style('stroke', COL.current).style('stroke-width', 1.5).style('opacity', 0.6);
+      g.selectAll('circle').data(pts).join('circle').attr('cx', (d) => x(d.distance)).attr('cy', (d) => y(d.eps)).attr('r', 4.5)
+        .style('fill', kind === 'hardware' ? COL.current : 'var(--surface)')
+        .style('stroke', kind === 'hardware' ? 'var(--surface)' : COL.current).style('stroke-width', 2);
+      g.selectAll('rect').data(pts).join('rect').attr('x', (d) => x(d.distance) - 14).attr('y', (d) => y(d.eps) - 14)
+        .attr('width', 28).attr('height', 28).style('fill', 'transparent')
+        .on('pointermove', (event, d) => tip.show(event, `Distance ${d.distance}, ${kind}`, [{ text: `${FMT.pct2(d.eps)} ± ${FMT.pct2(d.sigma)} per round` }]))
+        .on('pointerleave', () => tip.hide());
+    }
   }
 
   function fillJobs() {
     const tbody = document.querySelector('#table-jobs tbody');
     tbody.replaceChildren(...DATA.hardware_jobs.map((r) => {
       const tr = document.createElement('tr');
-      [[d3.utcFormat('%b %-d')(new Date(r.date)), ''], [r.job, 'mono'], [r.what, ''], [FMT.int(r.shots), 'num'],
+      [[d3.utcFormat('%b\u00a0%-d')(new Date(r.date)), ''], [r.job, 'mono'], [r.what, ''], [FMT.int(r.shots), 'num'],
         [`${d3.format('.2f')(r.qpu_s)} s`, 'num'], [r.outcome, '']].forEach(([text, cls]) => {
         const td = document.createElement('td');
         td.textContent = text;
@@ -461,14 +529,22 @@
       epsChart(document.getElementById(`chart-eps-${b}`), DATA.error_per_round.filter((r) => r.basis === basis), `Memory ${b.toUpperCase()}`);
     }
     barChart(document.getElementById('chart-round-time'), DATA.round_time);
+    for (const rounds of [1, 9]) {
+      epsChart(document.getElementById(`chart-designs-${rounds}`), DATA.designs.filter((r) => r.rounds === rounds),
+        `After ${rounds} round${rounds === 1 ? '' : 's'}`, 'Logical error rate', '');
+    }
+    distanceChart(document.getElementById('chart-rep-z'), DATA.repetition.filter((r) => r.basis === 'memory_z'), 'bit-flip code');
+    distanceChart(document.getElementById('chart-rep-x'), DATA.repetition.filter((r) => r.basis === 'memory_x'), 'phase-flip code');
   }
 
   legend('legend-ler', LER_SERIES);
   legend('legend-raw', RAW_SERIES);
-  legend('legend-eps', [
-    { label: 'Hardware', color: COL.current, dot: true },
-    { label: 'Prediction', color: COL.current, dot: true, hollow: true },
-  ]);
+  for (const id of ['legend-eps', 'legend-designs', 'legend-rep']) {
+    legend(id, [
+      { label: 'Hardware', color: COL.current, dot: true },
+      { label: 'Prediction', color: COL.current, dot: true, hollow: true },
+    ]);
+  }
 
   Promise.all(DATASETS.map((name) => fetch(`data/${name}.json`).then((r) => {
     if (!r.ok) throw new Error(`data/${name}.json: ${r.status}`);

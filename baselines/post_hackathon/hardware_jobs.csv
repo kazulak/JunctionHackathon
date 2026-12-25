@@ -5,3 +5,5 @@ date,job,job_id,what,shots,qpu_execution_s,outcome,archive
 2026-10-12,01a12efb-138e,01a12efb-138e-7697-98ca-1fd3a05bb42e,"Current design, odd rounds 1 to 13",14000,11.17,Reproduced; below random through 13 rounds,hw_20261012/A_current_design
 2026-10-12,01a12efb-eece,01a12efb-eece-77aa-b352-1743a1ed5228,Current design without DD,6000,2.83,DD removes about a third of the error,hw_20261012/B_dd_off
 2026-10-12,01a12efc-c1dd,01a12efc-c1dd-7015-8b73-960dffb5d51b,"June design, same qubits",3000,2.07,"Random from 3 rounds, as in June",hw_20261012/C_june_design
+2026-12-25,01a2aa9a-c09d,01a2aa9a-c09d-7355-852f-9cada63acd92,"Separate vs merged final readout vs feed-forward reset, 1 and 9 rounds",24000,11.76,Merged readout halves the error at 1 round; feed-forward reset is worse,hw_20261225
+2026-12-25,01a2aaa0-808f,01a2aaa0-808f-75a9-b27d-aabdc5229b35,"Repetition code, distance 9, 1 to 17 rounds",9000,2.97,Error falls at every step from distance 3 to 9,hw_20261225/repetition_d9

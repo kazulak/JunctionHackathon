@@ -52,5 +52,23 @@
   "qpu_s": 2.07,
   "outcome": "Random from 3 rounds, as in June",
   "archive": "hw_20261012/C_june_design"
+ },
+ {
+  "date": "2026-12-25",
+  "job": "01a2aa9a-c09d",
+  "what": "Separate vs merged final readout vs feed-forward reset, 1 and 9 rounds",
+  "shots": 24000,
+  "qpu_s": 11.76,
+  "outcome": "Merged readout halves the error at 1 round; feed-forward reset is worse",
+  "archive": "hw_20261225"
+ },
+ {
+  "date": "2026-12-25",
+  "job": "01a2aaa0-808f",
+  "what": "Repetition code, distance 9, 1 to 17 rounds",
+  "shots": 9000,
+  "qpu_s": 2.97,
+  "outcome": "Error falls at every step from distance 3 to 9",
+  "archive": "hw_20261225/repetition_d9"
  }
 ]

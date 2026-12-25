@@ -1,0 +1,134 @@
+[
+ {
+  "key": "separate|hardware|1",
+  "design": "separate",
+  "label": "Two final readouts",
+  "kind": "hardware",
+  "rounds": 1,
+  "order": 0,
+  "eps": 0.05375,
+  "sigma": 0.00357,
+  "source": "baselines/post_hackathon/hw_20261225/surface_separate/sweep_results.csv"
+ },
+ {
+  "key": "separate|hardware|9",
+  "design": "separate",
+  "label": "Two final readouts",
+  "kind": "hardware",
+  "rounds": 9,
+  "order": 0,
+  "eps": 0.296,
+  "sigma": 0.00722,
+  "source": "baselines/post_hackathon/hw_20261225/surface_separate/sweep_results.csv"
+ },
+ {
+  "key": "separate|prediction|1",
+  "design": "separate",
+  "label": "Two final readouts, prediction",
+  "kind": "prediction",
+  "rounds": 1,
+  "order": 1,
+  "eps": 0.02641,
+  "sigma": 0.00051,
+  "source": "baselines/post_hackathon/hw_20261225_prediction/surface_separate/sweep_results.csv"
+ },
+ {
+  "key": "separate|prediction|9",
+  "design": "separate",
+  "label": "Two final readouts, prediction",
+  "kind": "prediction",
+  "rounds": 9,
+  "order": 1,
+  "eps": 0.26263,
+  "sigma": 0.00139,
+  "source": "baselines/post_hackathon/hw_20261225_prediction/surface_separate/sweep_results.csv"
+ },
+ {
+  "key": "merged|hardware|1",
+  "design": "merged",
+  "label": "One final readout",
+  "kind": "hardware",
+  "rounds": 1,
+  "order": 2,
+  "eps": 0.02625,
+  "sigma": 0.00253,
+  "source": "baselines/post_hackathon/hw_20261225/surface_merged/sweep_results.csv"
+ },
+ {
+  "key": "merged|hardware|9",
+  "design": "merged",
+  "label": "One final readout",
+  "kind": "hardware",
+  "rounds": 9,
+  "order": 2,
+  "eps": 0.29325,
+  "sigma": 0.0072,
+  "source": "baselines/post_hackathon/hw_20261225/surface_merged/sweep_results.csv"
+ },
+ {
+  "key": "merged|prediction|1",
+  "design": "merged",
+  "label": "One final readout, prediction",
+  "kind": "prediction",
+  "rounds": 1,
+  "order": 3,
+  "eps": 0.02612,
+  "sigma": 0.0005,
+  "source": "baselines/post_hackathon/hw_20261225_prediction/surface_merged/sweep_results.csv"
+ },
+ {
+  "key": "merged|prediction|9",
+  "design": "merged",
+  "label": "One final readout, prediction",
+  "kind": "prediction",
+  "rounds": 9,
+  "order": 3,
+  "eps": 0.26077,
+  "sigma": 0.00139,
+  "source": "baselines/post_hackathon/hw_20261225_prediction/surface_merged/sweep_results.csv"
+ },
+ {
+  "key": "feedforward|hardware|1",
+  "design": "feedforward",
+  "label": "Conditional reset",
+  "kind": "hardware",
+  "rounds": 1,
+  "order": 4,
+  "eps": 0.0525,
+  "sigma": 0.00353,
+  "source": "baselines/post_hackathon/hw_20261225/surface_feedforward/sweep_results.csv"
+ },
+ {
+  "key": "feedforward|hardware|9",
+  "design": "feedforward",
+  "label": "Conditional reset",
+  "kind": "hardware",
+  "rounds": 9,
+  "order": 4,
+  "eps": 0.3505,
+  "sigma": 0.00754,
+  "source": "baselines/post_hackathon/hw_20261225/surface_feedforward/sweep_results.csv"
+ },
+ {
+  "key": "feedforward|prediction|1",
+  "design": "feedforward",
+  "label": "Conditional reset, prediction",
+  "kind": "prediction",
+  "rounds": 1,
+  "order": 5,
+  "eps": 0.03503,
+  "sigma": 0.00058,
+  "source": "baselines/post_hackathon/hw_20261225_prediction/surface_feedforward/sweep_results.csv"
+ },
+ {
+  "key": "feedforward|prediction|9",
+  "design": "feedforward",
+  "label": "Conditional reset, prediction",
+  "kind": "prediction",
+  "rounds": 9,
+  "order": 5,
+  "eps": 0.32388,
+  "sigma": 0.00148,
+  "source": "baselines/post_hackathon/hw_20261225_prediction/surface_feedforward/sweep_results.csv"
+ }
+]

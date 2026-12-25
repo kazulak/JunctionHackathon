@@ -47,6 +47,14 @@ grouped readout and IQM's native dynamical decoupling, which gives a 1.3 µs rou
 
 The current design stays below random out to 13 rounds (LER 0.38 / 0.33).
 
+**December 2026** ([`hw_20261225`](baselines/post_hackathon/hw_20261225/), predictions pushed first):
+
+- Reading the last ancillas together with the data qubits halves the LER after one round (0.054 → 0.026, 6σ). At 9 rounds the gain is too small to see.
+- Feed-forward reset is worse than no reset (LER at 9 rounds 0.35 vs 0.30, 5σ).
+- A **repetition code** on 17 qubits gets better with distance: 0.55 % → 0.03 % bit-flip error per round from distance 3 to 9,
+  and nearly the same for phase flips. That is about 14–18 times lower; the simulator predicted about 200 times. It corrects one
+  error type only, so it is not a full quantum memory.
+
 ## Setup
 
 ```powershell
@@ -71,6 +79,7 @@ Hardware (read the runbook first; the preflight and Pulla report are free):
 python scripts/fetch_calibration.py
 python scripts/sweep_rounds.py configs/hw_d3_noreset_dd_iqm.yaml --rounds 1 7 4 --preflight
 python scripts/sweep_rounds.py configs/hw_d3_noreset_dd_iqm.yaml --rounds 1 7 4
+python scripts/repetition_distances.py baselines/post_hackathon/hw_20261225/repetition_d9 --output results/distances   # free
 ```
 
 All configs: [configs/README.md](configs/README.md). How the pipeline works and how to extend it: [docs/PIPELINE.md](docs/PIPELINE.md).

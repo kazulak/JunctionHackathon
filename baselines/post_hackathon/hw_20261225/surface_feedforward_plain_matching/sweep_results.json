@@ -1,0 +1,128 @@
+{
+  "base_experiment": "redecode_pymatching",
+  "config_path": "baselines\\post_hackathon\\hw_20261225\\surface_feedforward",
+  "provenance": {
+    "recorded_utc": "2026-12-25T00:37:14+00:00",
+    "git_commit": "6ed16da1deb0c0ab27767b0cd604109b9cf526a6",
+    "git_branch": "december-hardware-results",
+    "git_dirty": false,
+    "python": "3.11.0",
+    "packages": {
+      "stim": "1.16.0",
+      "PyMatching": "2.4.0",
+      "numpy": "2.4.6",
+      "qiskit": "2.1.2",
+      "iqm-client": "37.1.1"
+    }
+  },
+  "rounds": [
+    1,
+    9
+  ],
+  "rows": [
+    {
+      "rounds": 1,
+      "basis": "memory_z",
+      "ler": 0.054,
+      "uncertainty": 0.005053909377897471,
+      "ler_ci_low": 0.0491653284037733,
+      "ler_ci_high": 0.05928044870767098,
+      "logical_error_per_round": 0.054,
+      "logical_error_per_round_uncertainty": 0.005053909377897471,
+      "logical_failures": 108,
+      "shots": 2000,
+      "mean_detector_firing_rate": 0.1176875,
+      "max_detector_firing_rate": 0.2255,
+      "mean_syndrome_weight": 0.9415,
+      "original_shots": 2000,
+      "kept_shots": 2000,
+      "postselection_fraction": 1.0,
+      "selection_is_in_sample": false,
+      "run_dir": "baselines\\post_hackathon\\hw_20261225\\surface_feedforward",
+      "notes": "redecoded from baselines/post_hackathon/hw_20261225/surface_feedforward/raw_shots.npz"
+    },
+    {
+      "rounds": 1,
+      "basis": "memory_x",
+      "ler": 0.051,
+      "uncertainty": 0.004919298730510275,
+      "ler_ci_low": 0.046301202233281664,
+      "ler_ci_high": 0.056147573378912234,
+      "logical_error_per_round": 0.051,
+      "logical_error_per_round_uncertainty": 0.004919298730510275,
+      "logical_failures": 102,
+      "shots": 2000,
+      "mean_detector_firing_rate": 0.104625,
+      "max_detector_firing_rate": 0.212,
+      "mean_syndrome_weight": 0.837,
+      "original_shots": 2000,
+      "kept_shots": 2000,
+      "postselection_fraction": 1.0,
+      "selection_is_in_sample": false,
+      "run_dir": "baselines\\post_hackathon\\hw_20261225\\surface_feedforward",
+      "notes": "redecoded from baselines/post_hackathon/hw_20261225/surface_feedforward/raw_shots.npz"
+    },
+    {
+      "rounds": 9,
+      "basis": "memory_z",
+      "ler": 0.353,
+      "uncertainty": 0.010686229456641851,
+      "ler_ci_low": 0.34238965179322234,
+      "ler_ci_high": 0.3637572747435093,
+      "logical_error_per_round": 0.06358719445292782,
+      "logical_error_per_round_uncertainty": 0.0035250244730860424,
+      "logical_failures": 706,
+      "shots": 2000,
+      "mean_detector_firing_rate": 0.2011041666666667,
+      "max_detector_firing_rate": 0.3245,
+      "mean_syndrome_weight": 14.4795,
+      "original_shots": 2000,
+      "kept_shots": 2000,
+      "postselection_fraction": 1.0,
+      "selection_is_in_sample": false,
+      "run_dir": "baselines\\post_hackathon\\hw_20261225\\surface_feedforward",
+      "notes": "redecoded from baselines/post_hackathon/hw_20261225/surface_feedforward/raw_shots.npz"
+    },
+    {
+      "rounds": 9,
+      "basis": "memory_x",
+      "ler": 0.348,
+      "uncertainty": 0.010651197115817544,
+      "ler_ci_low": 0.3374271557677642,
+      "ler_ci_high": 0.35872476827021677,
+      "logical_error_per_round": 0.061962276120217985,
+      "logical_error_per_round_uncertainty": 0.003410545424859368,
+      "logical_failures": 696,
+      "shots": 2000,
+      "mean_detector_firing_rate": 0.1982361111111111,
+      "max_detector_firing_rate": 0.31,
+      "mean_syndrome_weight": 14.273,
+      "original_shots": 2000,
+      "kept_shots": 2000,
+      "postselection_fraction": 1.0,
+      "selection_is_in_sample": false,
+      "run_dir": "baselines\\post_hackathon\\hw_20261225\\surface_feedforward",
+      "notes": "redecoded from baselines/post_hackathon/hw_20261225/surface_feedforward/raw_shots.npz"
+    }
+  ],
+  "per_round_fits": {
+    "memory_x": {
+      "fit_points": 2,
+      "fitted_logical_error_per_round": 0.06331384012167453,
+      "fitted_logical_error_per_round_uncertainty": 0.0038715219681371795,
+      "fit_amplitude": 1.028198269006848,
+      "fit_method": "binomial_mle",
+      "note": null,
+      "excluded_points": []
+    },
+    "memory_z": {
+      "fit_points": 2,
+      "fitted_logical_error_per_round": 0.06477010081844407,
+      "fitted_logical_error_per_round_uncertainty": 0.004002564172757976,
+      "fit_amplitude": 1.0247442023270619,
+      "fit_method": "binomial_mle",
+      "note": null,
+      "excluded_points": []
+    }
+  }
+}

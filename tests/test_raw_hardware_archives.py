@@ -22,6 +22,10 @@ REPRODUCED = [
     ("hw_20261012/B_dd_off", PLAIN, "hw_20261012/B_dd_off"),
     ("hw_20261012/B_dd_off", CORRELATED, "hw_20261012/B_redecoded_correlated"),
     ("hw_20261012/C_june_design", PLAIN, "hw_20261012/C_june_design"),
+    ("hw_20261225/surface_separate", CORRELATED, "hw_20261225/surface_separate"),
+    ("hw_20261225/surface_merged", CORRELATED, "hw_20261225/surface_merged"),
+    ("hw_20261225/surface_feedforward", CORRELATED, "hw_20261225/surface_feedforward"),
+    ("hw_20261225/repetition_d9", CORRELATED, "hw_20261225/repetition_d9"),
 ]
 
 

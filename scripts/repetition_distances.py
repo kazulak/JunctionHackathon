@@ -69,15 +69,15 @@ def main() -> int:
     lines = [
         "# Error versus distance",
         "",
-        "Error per round is a fit over the round counts. Suppression is the ratio to the next smaller distance.",
+        f"From the LER after {table[0]['rounds']} rounds. Suppression is the drop from the next smaller distance.",
         "",
-        "| Basis | Distance | Error per round | Std. error | Suppression | Note |",
-        "| --- | ---: | ---: | ---: | ---: | --- |",
+        "| Basis | Distance | LER | Error per round | Std. error | Suppression | Std. error |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for row in table:
         lines.append(
-            f"| {row['basis']} | {row['distance']} | {fmt(row['error_per_round'])} | {fmt(row['uncertainty'])} | "
-            f"{fmt(row['suppression'])} | {row['note'] or ''} |"
+            f"| {row['basis']} | {row['distance']} | {row['ler']:.4f} | {fmt(row['error_per_round'], 3)} | "
+            f"{fmt(row['uncertainty'], 2)} | {fmt(row['suppression'], 3)} | {fmt(row['suppression_sigma'], 2)} |"
         )
     (args.output / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))

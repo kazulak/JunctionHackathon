@@ -19,6 +19,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from qec_pipeline.analysis.distances import suppression_table
 from qec_pipeline.analysis.metrics import wilson_interval
 
 BASELINES = REPO_ROOT / "baselines"
@@ -50,6 +51,64 @@ RAW_RUNS = [
     ("oct12_june", "June circuit, Oct 12", POST / "hw_20261012/C_diagnosis"),
     ("oct12_current", "Current circuit, Oct 12", POST / "hw_20261012/A_diagnosis"),
 ]
+
+DEC = POST / "hw_20261225"
+DEC_PREDICTION = POST / "hw_20261225_prediction"
+DESIGNS = [
+    ("separate", "Two final readouts"),
+    ("merged", "One final readout"),
+    ("feedforward", "Conditional reset"),
+]
+
+
+def build_designs() -> list[dict]:
+    """December designs run in one job: LER averaged over both bases, measured and predicted."""
+    rows = []
+    for order, (name, label) in enumerate(DESIGNS):
+        for kind, root in (("hardware", DEC), ("prediction", DEC_PREDICTION)):
+            folder = root / f"surface_{name}"
+            table = _csv(folder / "sweep_results.csv")
+            for rounds in sorted({int(row["rounds"]) for row in table}):
+                rates = [(int(r["logical_failures"]), int(r["shots"])) for r in table if int(r["rounds"]) == rounds]
+                lers = [failures / shots for failures, shots in rates]
+                variance = sum(p * (1 - p) / shots for p, (_failures, shots) in zip(lers, rates, strict=True))
+                rows.append(
+                    {
+                        "key": f"{name}|{kind}|{rounds}",
+                        "design": name,
+                        "label": label if kind == "hardware" else f"{label}, prediction",
+                        "kind": kind,
+                        "rounds": rounds,
+                        "order": 2 * order + (kind == "prediction"),
+                        "eps": round(sum(lers) / len(lers), 5),
+                        "sigma": round(variance**0.5 / len(lers), 5),
+                        "source": _rel(folder / "sweep_results.csv"),
+                    }
+                )
+    return rows
+
+
+def build_repetition() -> list[dict]:
+    """Repetition code: error per round against distance, measured and predicted."""
+    rows = []
+    for kind, root in (("hardware", DEC), ("prediction", DEC_PREDICTION)):
+        path = root / "repetition_distances/distances.json"
+        for row in suppression_table(json.loads(path.read_text(encoding="utf-8"))["rows"]):
+            if not row["error_per_round"]:
+                continue
+            rows.append(
+                {
+                    "key": f"{kind}|{row['basis']}|{row['distance']}",
+                    "kind": kind,
+                    "basis": row["basis"],
+                    "distance": row["distance"],
+                    "eps": float(f"{row['error_per_round']:.4g}"),
+                    "sigma": float(f"{row['uncertainty']:.3g}"),
+                    "suppression": row["suppression"] and round(row["suppression"], 2),
+                    "source": _rel(path),
+                }
+            )
+    return rows
 
 
 def build() -> dict[str, list[dict]]:
@@ -139,6 +198,8 @@ def build() -> dict[str, list[dict]]:
         "raw_observable": sorted(raw, key=key),
         "round_time": round_time,
         "hardware_jobs": jobs,
+        "designs": build_designs(),
+        "repetition": build_repetition(),
     }
 
 

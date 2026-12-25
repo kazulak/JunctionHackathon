@@ -1,0 +1,162 @@
+[
+ {
+  "key": "hardware|memory_z|3",
+  "kind": "hardware",
+  "basis": "memory_z",
+  "distance": 3,
+  "eps": 0.005547,
+  "sigma": 0.000236,
+  "suppression": null,
+  "source": "baselines/post_hackathon/hw_20261225/repetition_distances/distances.json"
+ },
+ {
+  "key": "hardware|memory_z|5",
+  "kind": "hardware",
+  "basis": "memory_z",
+  "distance": 5,
+  "eps": 0.001609,
+  "sigma": 0.000141,
+  "suppression": 3.45,
+  "source": "baselines/post_hackathon/hw_20261225/repetition_distances/distances.json"
+ },
+ {
+  "key": "hardware|memory_z|7",
+  "kind": "hardware",
+  "basis": "memory_z",
+  "distance": 7,
+  "eps": 0.0006472,
+  "sigma": 0.000117,
+  "suppression": 2.49,
+  "source": "baselines/post_hackathon/hw_20261225/repetition_distances/distances.json"
+ },
+ {
+  "key": "hardware|memory_z|9",
+  "kind": "hardware",
+  "basis": "memory_z",
+  "distance": 9,
+  "eps": 0.0003153,
+  "sigma": 0.000112,
+  "suppression": 2.05,
+  "source": "baselines/post_hackathon/hw_20261225/repetition_distances/distances.json"
+ },
+ {
+  "key": "hardware|memory_x|3",
+  "kind": "hardware",
+  "basis": "memory_x",
+  "distance": 3,
+  "eps": 0.005115,
+  "sigma": 0.000223,
+  "suppression": null,
+  "source": "baselines/post_hackathon/hw_20261225/repetition_distances/distances.json"
+ },
+ {
+  "key": "hardware|memory_x|5",
+  "kind": "hardware",
+  "basis": "memory_x",
+  "distance": 5,
+  "eps": 0.00151,
+  "sigma": 0.000151,
+  "suppression": 3.39,
+  "source": "baselines/post_hackathon/hw_20261225/repetition_distances/distances.json"
+ },
+ {
+  "key": "hardware|memory_x|7",
+  "kind": "hardware",
+  "basis": "memory_x",
+  "distance": 7,
+  "eps": 0.0006338,
+  "sigma": 0.000123,
+  "suppression": 2.38,
+  "source": "baselines/post_hackathon/hw_20261225/repetition_distances/distances.json"
+ },
+ {
+  "key": "hardware|memory_x|9",
+  "kind": "hardware",
+  "basis": "memory_x",
+  "distance": 9,
+  "eps": 0.0003549,
+  "sigma": 0.000119,
+  "suppression": 1.79,
+  "source": "baselines/post_hackathon/hw_20261225/repetition_distances/distances.json"
+ },
+ {
+  "key": "prediction|memory_z|3",
+  "kind": "prediction",
+  "basis": "memory_z",
+  "distance": 3,
+  "eps": 0.003622,
+  "sigma": 3.14e-05,
+  "suppression": null,
+  "source": "baselines/post_hackathon/hw_20261225_prediction/repetition_distances/distances.json"
+ },
+ {
+  "key": "prediction|memory_z|5",
+  "kind": "prediction",
+  "basis": "memory_z",
+  "distance": 5,
+  "eps": 0.0005907,
+  "sigma": 1.59e-05,
+  "suppression": 6.13,
+  "source": "baselines/post_hackathon/hw_20261225_prediction/repetition_distances/distances.json"
+ },
+ {
+  "key": "prediction|memory_z|7",
+  "kind": "prediction",
+  "basis": "memory_z",
+  "distance": 7,
+  "eps": 0.0001151,
+  "sigma": 8.71e-06,
+  "suppression": 5.13,
+  "source": "baselines/post_hackathon/hw_20261225_prediction/repetition_distances/distances.json"
+ },
+ {
+  "key": "prediction|memory_z|9",
+  "kind": "prediction",
+  "basis": "memory_z",
+  "distance": 9,
+  "eps": 2.118e-05,
+  "sigma": 4.99e-06,
+  "suppression": 5.43,
+  "source": "baselines/post_hackathon/hw_20261225_prediction/repetition_distances/distances.json"
+ },
+ {
+  "key": "prediction|memory_x|3",
+  "kind": "prediction",
+  "basis": "memory_x",
+  "distance": 3,
+  "eps": 0.003681,
+  "sigma": 3.19e-05,
+  "suppression": null,
+  "source": "baselines/post_hackathon/hw_20261225_prediction/repetition_distances/distances.json"
+ },
+ {
+  "key": "prediction|memory_x|5",
+  "kind": "prediction",
+  "basis": "memory_x",
+  "distance": 5,
+  "eps": 0.0005902,
+  "sigma": 1.57e-05,
+  "suppression": 6.24,
+  "source": "baselines/post_hackathon/hw_20261225_prediction/repetition_distances/distances.json"
+ },
+ {
+  "key": "prediction|memory_x|7",
+  "kind": "prediction",
+  "basis": "memory_x",
+  "distance": 7,
+  "eps": 0.0001092,
+  "sigma": 8.39e-06,
+  "suppression": 5.4,
+  "source": "baselines/post_hackathon/hw_20261225_prediction/repetition_distances/distances.json"
+ },
+ {
+  "key": "prediction|memory_x|9",
+  "kind": "prediction",
+  "basis": "memory_x",
+  "distance": 9,
+  "eps": 1.647e-05,
+  "sigma": 4.4e-06,
+  "suppression": 6.63,
+  "source": "baselines/post_hackathon/hw_20261225_prediction/repetition_distances/distances.json"
+ }
+]
