@@ -6,7 +6,7 @@ from typing import Any
 
 import numpy as np
 
-from qec_pipeline.analysis.metrics import fit_per_round_error
+from qec_pipeline.analysis.metrics import per_round_ler
 from qec_pipeline.artifacts import circuit_tuple
 from qec_pipeline.codes.repetition_code import window_circuit
 from qec_pipeline.decoders import get_decoder
@@ -49,24 +49,26 @@ def distance_rows(
 
 
 def suppression_table(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Fitted error per round for each distance and its drop from the next smaller one (Lambda).
+    """Error per round at the largest round count for each distance, and its drop from the next smaller one.
 
-    Each fit counts the mean number of failures per window, as if one window had been run. That
-    overstates the uncertainty for small distances, where many windows are averaged.
+    Taken directly from the LER of the longest circuits: a decay fit over the round counts is not
+    stable for the few failures of the larger distances. The uncertainty of the drop ignores that
+    neighbouring distances share shots, which makes it slightly too large.
     """
     table = []
     for basis in sorted({row["basis"] for row in rows}, reverse=True):
+        longest = max(row["rounds"] for row in rows if row["basis"] == basis)
         previous = None
-        for distance in sorted({row["distance"] for row in rows if row["basis"] == basis}):
-            points = [
-                {"rounds": row["rounds"], "logical_failures": row["ler"] * row["shots"], "shots": row["shots"]}
-                for row in rows
-                if (row["basis"], row["distance"]) == (basis, distance)
-            ]
-            fit = fit_per_round_error(points)
-            error, sigma = fit["fitted_logical_error_per_round"], fit["fitted_logical_error_per_round_uncertainty"]
-            entry = {"basis": basis, "distance": distance, "error_per_round": error, "uncertainty": sigma}
-            entry["suppression"] = previous / error if previous and error else None
-            table.append(entry | {"note": fit.get("note")})
-            previous = error
+        for row in sorted(rows, key=lambda row: row["distance"]):
+            if (row["basis"], row["rounds"]) != (basis, longest):
+                continue
+            error, sigma = per_round_ler(row["ler"], row["uncertainty"], longest)
+            entry = {"basis": basis, "distance": row["distance"], "rounds": longest, "ler": row["ler"]}
+            entry |= {"error_per_round": error, "uncertainty": sigma, "suppression": None, "suppression_sigma": None}
+            if previous and previous[0] and error:
+                ratio = previous[0] / error
+                entry["suppression"] = ratio
+                entry["suppression_sigma"] = ratio * float(np.hypot(previous[1] / previous[0], sigma / error))
+            table.append(entry)
+            previous = (error, sigma)
     return table

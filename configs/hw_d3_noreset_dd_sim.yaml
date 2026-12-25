@@ -2,6 +2,8 @@
 # Design (see docs/HARDWARE_RUNBOOK.md):
 # - code.mid_circuit_reset: none -> one multiplexed readout per round, no reset pulse;
 #   detectors compare ancilla outcomes two rounds apart (Gehér et al., arXiv:2408.00758).
+# - code.final_readout: merged -> the last ancillas are read together with the data qubits; on 2026-12-25
+#   this halved the r = 1 LER (baselines/post_hackathon/hw_20261225).
 # - grouped readout, IQM native dynamical decoupling, passive reset between shots.
 # - calibration fetched 2026-12-24 (scripts/fetch_calibration.py); the patch is kept for comparison with October.
 # - noise: calibration values, symmetric idle errors and no separate QND error, as measured in
@@ -23,6 +25,7 @@ code:
   rounds: 1
   basis: both
   mid_circuit_reset: none
+  final_readout: merged
 backend:
   name: simulator
   shots: 2000
