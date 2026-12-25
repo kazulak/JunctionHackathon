@@ -39,6 +39,12 @@ class SaturationTests(unittest.TestCase):
         fit = fit_per_round_error(rows(points, 100_000))
         self.assertAlmostEqual(fit["fitted_logical_error_per_round"], 0.1, places=2)
 
+    def test_runs_with_very_few_errors_are_fitted_with_unit_amplitude(self) -> None:
+        fit = fit_per_round_error(rows({1: 0.0, 9: 0.001, 17: 0.002}, 10_000))
+        self.assertEqual(fit["fit_amplitude"], 1.0)
+        self.assertAlmostEqual(fit["fitted_logical_error_per_round"], 30 / 270_000, places=5)
+        self.assertAlmostEqual(fit["fitted_logical_error_per_round_uncertainty"], 30**0.5 / 270_000, places=5)
+
     def test_archives_hold_no_per_round_value_for_saturated_rows(self) -> None:
         checked = 0
         for path in (REPO_ROOT / "baselines").rglob("sweep_results.csv"):

@@ -25,10 +25,12 @@ class NoiseFitFromShotsTests(unittest.TestCase):
     def test_fit_recovers_known_scales(self) -> None:
         script = load_script()
         config = load_experiment_config(REPO_ROOT / "configs" / "hw_d3_noreset_dd_iqm.yaml")
+        # Pinned: this calibration has a clear QND error, so that scale can be recovered.
+        calibration = "configs/calibration/emerald_2026-10-12T05_18_50Z.json"
         truth = {"one_qubit": 1.0, "two_qubit": 1.5, "measurement": 2.0, "qnd": 0.5, "idle": 0.8}
         runs = []
         for basis in ("memory_z", "memory_x"):
-            info = {"rounds": 4, "noise_calibration_file": config["noise"]["calibration_file"]}
+            info = {"rounds": 4, "noise_calibration_file": calibration}
             run = {"basis": basis, "circuit_info": info}
             run["circuit"] = script.model_circuit(config, run, truth)[0]
             run["measurements"] = run["circuit"].compile_sampler(seed=5).sample(40000)

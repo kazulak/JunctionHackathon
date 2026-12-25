@@ -82,6 +82,7 @@ def _parse_iqm_observation_set(calibration: dict[str, Any]) -> dict[str, Any]:
     t1_times: dict[str, float] = {}
     t2_times: dict[str, float] = {}
     t2_echo_times: dict[str, float] = {}
+    rrc_qnd_errors: dict[str, float] = {}
     coupler_candidates: dict[tuple[str, str], list[tuple[int, float]]] = {}
 
     for observation in calibration.get("observations", []):
@@ -105,6 +106,8 @@ def _parse_iqm_observation_set(calibration: dict[str, Any]) -> dict[str, Any]:
                 one_qubit_errors.setdefault(label, []).append(1.0 - value)
             elif "qndness" in field and field.endswith(("qndness_0", "qndness_1")):
                 qnd_values.setdefault(label, []).append(value)
+            elif ".rrc.measure." in field and field.endswith(".qndness"):
+                rrc_qnd_errors[label] = 1.0 - value
             elif field.endswith(".t1_time"):
                 t1_times[label] = value
             elif field.endswith(".t2_time"):
@@ -134,7 +137,9 @@ def _parse_iqm_observation_set(calibration: dict[str, Any]) -> dict[str, Any]:
                 ),
                 "reset": 0.0,
                 "idle": idle_error,
-                "qnd": _qnd_error(qnd_values.get(label, []), measurement_error),
+                # Since late 2026 IQM publishes one `rrc` QNDness per qubit instead of one per state. Its
+                # definition is not documented in iqm-client; it is taken as the QND error itself.
+                "qnd": rrc_qnd_errors.get(label, _qnd_error(qnd_values.get(label, []), measurement_error)),
             },
             "calibration": {
                 "t1_time": t1_times.get(label),

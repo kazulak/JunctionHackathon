@@ -1,0 +1,5 @@
+circuit,r1_schedule_us,us_per_round
+surface d3 separate,403.80,1.47
+surface d3 merged,402.58,1.47
+surface d3 feedforward,403.80,1.93
+repetition d9,403.63,1.30

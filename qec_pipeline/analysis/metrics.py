@@ -10,7 +10,8 @@ from math import sqrt
 from typing import Any
 
 import numpy as np
-from scipy.optimize import minimize
+from scipy.optimize import minimize, minimize_scalar
+from scipy.stats import chi2
 
 _EPS_BOUNDS = (1e-9, 0.5 - 1e-9)
 # A > 1 is allowed: the first round has fewer error locations (time boundary), which
@@ -77,7 +78,7 @@ def fit_per_round_error(rows: list[dict[str, Any]]) -> dict[str, Any]:
     surface-code analysis.
     Postselected rows are excluded because their kept fraction changes with r.
     No fit is reported for saturated data: fewer than two round values distinguishable from
-    0.5, or an amplitude at its bound (the points do not follow an exponential decay).
+    0.5, or an amplitude at its bound and points that A = 1 does not describe either.
 
     Returns the fitted error per round, its 1-sigma uncertainty (inverse Hessian),
     the amplitude, and which rows were excluded and why.
@@ -134,14 +135,35 @@ def fit_per_round_error(rows: list[dict[str, Any]]) -> dict[str, Any]:
     )
     error, amplitude = (float(value) for value in optimum.x)
     if amplitude >= _AMPLITUDE_BOUNDS[1] - 1e-9:
-        result["note"] = "saturated: amplitude at its bound, the points do not follow an exponential decay"
-        return result
+        return result | _unit_amplitude_fit(negative_log_likelihood, failures, shots)
     result["fitted_logical_error_per_round"] = error
     result["fit_amplitude"] = amplitude
     result["fitted_logical_error_per_round_uncertainty"] = _error_uncertainty(
         negative_log_likelihood, optimum.x
     )
     return result
+
+
+def _unit_amplitude_fit(negative_log_likelihood, failures: np.ndarray, shots: np.ndarray) -> dict[str, Any]:
+    """Fit with A = 1, for data that leave A undetermined; no fit if that does not describe the points."""
+
+    def along_error(error: float) -> float:
+        return negative_log_likelihood(np.array([error, 1.0]))
+
+    optimum = minimize_scalar(along_error, bounds=_EPS_BOUNDS, method="bounded", options={"xatol": 1e-9})
+    rates = np.clip(failures / shots, 1e-12, 1.0 - 1e-12)
+    best_possible = -(failures * np.log(rates) + (shots - failures) * np.log1p(-rates)).sum()
+    if chi2.sf(2.0 * (optimum.fun - best_possible), df=len(shots) - 1) < 1e-3:
+        return {"note": "saturated: amplitude at its bound, the points do not follow an exponential decay"}
+    error = float(optimum.x)
+    step = max(error * 1e-2, 1e-8)
+    curvature = (along_error(error + step) - 2.0 * optimum.fun + along_error(error - step)) / step**2
+    return {
+        "fitted_logical_error_per_round": error,
+        "fitted_logical_error_per_round_uncertainty": float(1.0 / sqrt(curvature)) if curvature > 0 else None,
+        "fit_amplitude": 1.0,
+        "note": "too few errors to fit the amplitude; fixed to 1",
+    }
 
 
 def _initial_error_guess(rounds: np.ndarray, rates: np.ndarray) -> float:

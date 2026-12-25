@@ -85,6 +85,7 @@ Archive: `baselines/post_hackathon/hw_20261012` (prediction: `hw_20261012_predic
 - Each job carries **~0.6–0.8 s of fixed QPU execution** and ~3 s end to end.
 - With passive reset each shot costs ~0.41 ms of schedule (≈0.5 ms measured), so 16 000 shots ≈ 8 s of execution.
 - **Long circuits can cost more than the schedule shows.** On 2026-10-12 the r = 1–13 sweep (14 circuits, up to 113 measurements each) cost 0.80 ms per shot, nearly twice the Pulla estimate. Budget ~1 ms per shot for circuits beyond ~7 rounds.
+- Compare designs inside one job with `sweep_rounds.py --variant NAME:KEY=VALUE`: no drift between them and one job overhead.
 - Prefer few large jobs. One sweep job (all rounds × both bases) is much cheaper than many small ones.
 - Check the exact credits charged in the Resonance dashboard (Jobs).
 

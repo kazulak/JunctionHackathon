@@ -186,6 +186,12 @@ class NoiseModelTests(unittest.TestCase):
         self.assertEqual(_qnd_error([0.99, 0.99], 0.03), 0.0)
         self.assertEqual(_qnd_error([], 0.03), 0.0)
 
+    def test_new_rrc_qndness_is_read(self) -> None:
+        observation = {"dut_field": "metrics.rrc.measure.constant.QB1.qndness", "value": 0.97}
+        terminal = {"dut_field": "metrics.rrc.measure_fidelity.shelved_constant.QB1.qndness", "value": 0.8}
+        hardware = parse_hardware_calibration({"dut_label": "fake", "observations": [observation, terminal]})
+        self.assertAlmostEqual(hardware["qubits"]["QB1"]["errors"]["qnd"], 0.03)
+
     def test_terminal_and_mid_circuit_readout_use_their_own_calibration(self) -> None:
         calibration = {
             "dut_label": "fake_iqm",

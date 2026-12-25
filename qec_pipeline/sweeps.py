@@ -45,15 +45,34 @@ def run_rounds_sweep(base_config: dict[str, Any], rounds: list[int], output_root
     The qubit layout is selected once and pinned for every round value, so an
     LER-vs-rounds curve never mixes different physical patches.
     """
-    base_config = pin_sweep_mapping(base_config)
-    root = output_root or Path(base_config["artifacts"].get("root", "results"))
-    sweep_dir = root / f"{base_config['experiment']['name']}_rounds_sweep" / utc_timestamp()
-    sweep_dir.mkdir(parents=True, exist_ok=False)
-    write_run_config(sweep_dir, base_config, name=SWEEP_CONFIG)
+    return run_variant_sweeps([base_config], rounds, output_root)[0]
 
-    configs = [_round_config(base_config, value, runs_root=sweep_dir / "runs") for value in rounds]
-    write_sweep_results(sweep_dir, base_config, configs, run_experiments(configs, require_single_layout=True))
-    return sweep_dir
+
+def run_variant_sweeps(
+    base_configs: list[dict[str, Any]], rounds: list[int], output_root: Path | None = None
+) -> list[Path]:
+    """Sweep several variants of one experiment together: one IQM job, one sweep folder each.
+
+    Sharing the job removes drift between the variants and saves the per-job overhead, but they
+    must then use the same backend settings and the same qubits.
+    """
+    if any(config["backend"] != base_configs[0]["backend"] for config in base_configs):
+        raise ValueError("variants run in one job, so they cannot differ in `backend` settings")
+    base_configs = [pin_sweep_mapping(config) for config in base_configs]
+    sweep_dirs, configs = [], []
+    for base_config in base_configs:
+        root = output_root or Path(base_config["artifacts"].get("root", "results"))
+        sweep_dir = root / f"{base_config['experiment']['name']}_rounds_sweep" / utc_timestamp()
+        sweep_dir.mkdir(parents=True, exist_ok=False)
+        write_run_config(sweep_dir, base_config, name=SWEEP_CONFIG)
+        sweep_dirs.append(sweep_dir)
+        configs += [_round_config(base_config, value, runs_root=sweep_dir / "runs") for value in rounds]
+
+    results = run_experiments(configs, require_single_layout=True)
+    for index, (sweep_dir, base_config) in enumerate(zip(sweep_dirs, base_configs, strict=True)):
+        part = slice(index * len(rounds), (index + 1) * len(rounds))
+        write_sweep_results(sweep_dir, base_config, configs[part], results[part])
+    return sweep_dirs
 
 
 def write_sweep_results(
@@ -67,7 +86,7 @@ def write_sweep_results(
     _write_sweep_outputs(sweep_dir, base_config, rounds, rows)
 
 
-def preflight_rounds_sweep(base_config: dict[str, Any], rounds: list[int]) -> list[dict[str, Any]]:
+def preflight_rounds_sweep(base_configs: list[dict[str, Any]], rounds: list[int]) -> list[dict[str, Any]]:
     """Build, transpile, and validate every circuit of an IQM sweep WITHOUT submitting it.
 
     Connects to IQM read-only (backend description + run-request construction); no job is
@@ -75,23 +94,25 @@ def preflight_rounds_sweep(base_config: dict[str, Any], rounds: list[int]) -> li
     """
     from qec_pipeline.backends.iqm_hardware import prepare_iqm_batch
 
-    base_config = pin_sweep_mapping(base_config)
     labels, requests = [], []
-    for value in rounds:
-        config = _round_config(base_config, value)
-        for basis in basis_list(config["code"]["basis"]):
-            labels.append((int(value), basis))
-            requests.append({"circuit": build_circuit(config, basis), "mapping": config["mapping"]})
+    for base_config in map(pin_sweep_mapping, base_configs):
+        for value in rounds:
+            config = _round_config(base_config, value)
+            for basis in basis_list(config["code"]["basis"]):
+                labels.append((base_config["experiment"]["name"], int(value), basis))
+                requests.append({"circuit": build_circuit(config, basis), "mapping": config["mapping"]})
     check_single_layout([request["circuit"] for request in requests])
 
-    _backend, prepared, compile_options = prepare_iqm_batch(base_config["backend"], requests)
+    _backend, prepared, compile_options = prepare_iqm_batch(base_configs[0]["backend"], requests)
     rows = []
-    for (value, basis), item in zip(labels, prepared, strict=True):
+    for (name, value, basis), item in zip(labels, prepared, strict=True):
         ops = dict(item["transpiled_circuit"].count_ops())
         rows.append(
             {
+                "experiment": name,
                 "rounds": value,
                 "basis": basis,
+                "final_readout": item["final_readout"],
                 "mid_circuit_reset": item["mid_circuit_reset"],
                 "physical_qubits": item["physical_loci"]["physical_qubits"],
                 "transpiled_ops": ops,

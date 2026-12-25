@@ -1,0 +1,128 @@
+{
+  "base_experiment": "hw_d3_noreset_dd_iqm__simulated__merged",
+  "config_path": "configs\\hw_d3_noreset_dd_iqm.yaml",
+  "provenance": {
+    "recorded_utc": "2026-12-25T00:24:46+00:00",
+    "git_commit": "a0473a37defd2839b649e8878e000727aa10abf7",
+    "git_branch": "new-experiments",
+    "git_dirty": true,
+    "python": "3.11.0",
+    "packages": {
+      "stim": "1.16.0",
+      "PyMatching": "2.4.0",
+      "numpy": "2.4.6",
+      "qiskit": "2.1.2",
+      "iqm-client": "37.1.1"
+    }
+  },
+  "rounds": [
+    1,
+    9
+  ],
+  "rows": [
+    {
+      "rounds": 1,
+      "basis": "memory_z",
+      "ler": 0.02454,
+      "uncertainty": 0.0006919217932685746,
+      "ler_ci_low": 0.023857528797426496,
+      "ler_ci_high": 0.025241489222213115,
+      "logical_error_per_round": 0.02454,
+      "logical_error_per_round_uncertainty": 0.0006919217932685746,
+      "logical_failures": 1227,
+      "shots": 50000,
+      "mean_detector_firing_rate": 0.0911325,
+      "max_detector_firing_rate": 0.13162,
+      "mean_syndrome_weight": 0.72906,
+      "original_shots": 50000,
+      "kept_shots": 50000,
+      "postselection_fraction": 1.0,
+      "selection_is_in_sample": false,
+      "run_dir": "results/hw_d3_noreset_dd_iqm__simulated__merged_rounds_sweep\\20261225T002426_351445Z\\runs\\hw_d3_noreset_dd_iqm__simulated__merged_rounds_1\\20261225T002426_393782Z",
+      "notes": "memory_z: LER 0.02454 +/- 0.0006919217932685746; memory_x: LER 0.0277 +/- 0.0007339306506748441"
+    },
+    {
+      "rounds": 1,
+      "basis": "memory_x",
+      "ler": 0.0277,
+      "uncertainty": 0.0007339306506748441,
+      "ler_ci_low": 0.026975461716924724,
+      "ler_ci_high": 0.028443429905242835,
+      "logical_error_per_round": 0.0277,
+      "logical_error_per_round_uncertainty": 0.0007339306506748441,
+      "logical_failures": 1385,
+      "shots": 50000,
+      "mean_detector_firing_rate": 0.0941925,
+      "max_detector_firing_rate": 0.1735,
+      "mean_syndrome_weight": 0.75354,
+      "original_shots": 50000,
+      "kept_shots": 50000,
+      "postselection_fraction": 1.0,
+      "selection_is_in_sample": false,
+      "run_dir": "results/hw_d3_noreset_dd_iqm__simulated__merged_rounds_sweep\\20261225T002426_351445Z\\runs\\hw_d3_noreset_dd_iqm__simulated__merged_rounds_1\\20261225T002426_393782Z",
+      "notes": "memory_z: LER 0.02454 +/- 0.0006919217932685746; memory_x: LER 0.0277 +/- 0.0007339306506748441"
+    },
+    {
+      "rounds": 9,
+      "basis": "memory_z",
+      "ler": 0.2542,
+      "uncertainty": 0.0019472152423396854,
+      "ler_ci_low": 0.25225771392585566,
+      "ler_ci_high": 0.2561521178775083,
+      "logical_error_per_round": 0.037933314996089096,
+      "logical_error_per_round_uncertainty": 0.00040671878311951236,
+      "logical_failures": 12710,
+      "shots": 50000,
+      "mean_detector_firing_rate": 0.15118916666666665,
+      "max_detector_firing_rate": 0.24334,
+      "mean_syndrome_weight": 10.88562,
+      "original_shots": 50000,
+      "kept_shots": 50000,
+      "postselection_fraction": 1.0,
+      "selection_is_in_sample": false,
+      "run_dir": "results/hw_d3_noreset_dd_iqm__simulated__merged_rounds_sweep\\20261225T002426_351445Z\\runs\\hw_d3_noreset_dd_iqm__simulated__merged_rounds_9\\20261225T002426_393782Z",
+      "notes": "memory_z: LER 0.2542 +/- 0.0019472152423396854; memory_x: LER 0.26734 +/- 0.001979238865826962"
+    },
+    {
+      "rounds": 9,
+      "basis": "memory_x",
+      "ler": 0.26734,
+      "uncertainty": 0.001979238865826962,
+      "ler_ci_low": 0.2653654285635267,
+      "ler_ci_high": 0.2693238776503491,
+      "logical_error_per_round": 0.04074538548848633,
+      "logical_error_per_round_uncertainty": 0.00043409772121052515,
+      "logical_failures": 13367,
+      "shots": 50000,
+      "mean_detector_firing_rate": 0.15072333333333335,
+      "max_detector_firing_rate": 0.239,
+      "mean_syndrome_weight": 10.85208,
+      "original_shots": 50000,
+      "kept_shots": 50000,
+      "postselection_fraction": 1.0,
+      "selection_is_in_sample": false,
+      "run_dir": "results/hw_d3_noreset_dd_iqm__simulated__merged_rounds_sweep\\20261225T002426_351445Z\\runs\\hw_d3_noreset_dd_iqm__simulated__merged_rounds_9\\20261225T002426_393782Z",
+      "notes": "memory_z: LER 0.2542 +/- 0.0019472152423396854; memory_x: LER 0.26734 +/- 0.001979238865826962"
+    }
+  ],
+  "per_round_fits": {
+    "memory_x": {
+      "fit_points": 2,
+      "fitted_logical_error_per_round": 0.042350506904504974,
+      "fitted_logical_error_per_round_uncertainty": 0.0004947053304570837,
+      "fit_amplitude": 1.0320124639404296,
+      "fit_method": "binomial_mle",
+      "note": null,
+      "excluded_points": []
+    },
+    "memory_z": {
+      "fit_points": 2,
+      "fitted_logical_error_per_round": 0.03958071279776885,
+      "fitted_logical_error_per_round_uncertainty": 0.0004635560623337551,
+      "fit_amplitude": 1.0326671604476252,
+      "fit_method": "binomial_mle",
+      "note": null,
+      "excluded_points": []
+    }
+  }
+}
