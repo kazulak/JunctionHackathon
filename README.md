@@ -56,6 +56,8 @@ The current design stays below random out to 13 rounds (LER 0.38 / 0.33).
   error type only, so it is not a full quantum memory.
 - **Why less than predicted:** errors on the chip persist for 10 rounds or more, which the simulator leaves out. Allowing
   qubits to go bad for several rounds brings the prediction down to about 36 times. The rest, and the physical cause, are open.
+- **A decoder that uses this** (`scripts/decode_with_memory.py`) lowers the logical error of the same shots by 20 % at
+  distance 5 (3.9σ) and 23 % at distance 7 (2.1σ). A test on fresh shots is still to come.
 
 ## Setup
 

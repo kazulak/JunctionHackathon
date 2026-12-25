@@ -187,6 +187,35 @@ class PairModel:
             gradient[index] = sum(changes) / (2 * shift)
         return float(total), gradient
 
+    @classmethod
+    def bad_probabilities(
+        cls, p: dict[str, float], records: np.ndarray, final: np.ndarray
+    ) -> tuple[np.ndarray, np.ndarray]:
+        """Chance per shot, round and qubit that the qubit is bad, and that it has just recovered.
+
+        Uses all rounds of the shot. Last axis: left, shared and right data qubit, ancilla 1, ancilla 2.
+        """
+        step, readout, parities, start = cls.matrices(p)
+        before = [np.tile(start, (len(records), 1))]
+        for observed in records.T:
+            joint = (before[-1] @ step) * readout[observed]
+            before.append(joint / joint.sum(axis=1, keepdims=True))
+        bad = np.zeros((*records.shape, 5))
+        recovered = np.zeros_like(bad)
+        after = parities[final]
+        for round_index in range(records.shape[1] - 1, -1, -1):
+            joint = before[round_index + 1] * after
+            joint /= joint.sum(axis=1, keepdims=True)
+            bad[:, round_index] = joint.reshape(-1, 6, 16).sum(axis=2)[:, 1:]
+            weight = readout[records[:, round_index]] * after
+            weight /= ((before[round_index] @ step) * weight).sum(axis=1, keepdims=True)
+            for qubit in range(5):
+                here = slice(16 * (qubit + 1), 16 * (qubit + 2))
+                arrived = before[round_index][:, here] @ step[here, :16]
+                recovered[:, round_index, qubit] = (arrived * weight[:, :16]).sum(axis=1)
+            after = weight @ step.T
+        return bad, recovered
+
     def fit(self, data: list[tuple[np.ndarray, np.ndarray]], max_iterations: int = 120) -> np.ndarray:
         """Maximum likelihood with a weak pull towards the start values, which keeps unused rates finite."""
 
