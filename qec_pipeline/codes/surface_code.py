@@ -4,9 +4,8 @@ from typing import Any
 
 import stim
 
+from qec_pipeline.codes.circuit_info import circuit_tuple_with_info
 from qec_pipeline.codes.reset_strategies import apply_mid_circuit_reset
-from qec_pipeline.measurements import measurement_order_from_stim_circuit
-from qec_pipeline.stim_utils import count_detector_model_errors, count_flattened_ticks
 
 NO_NOISE = {"model": "no_noise", "parameters": {}}
 
@@ -52,30 +51,17 @@ def _build(
     task = f"surface_code:{variant}_{basis}"
     noise_kwargs = _stim_noise_parameters(stim_noise)
     stim_circuit = stim.Circuit.generated(task, distance=distance, rounds=rounds, **noise_kwargs)
-    mid_circuit_reset = str(code.get("mid_circuit_reset", "reset"))
-    stim_circuit = apply_mid_circuit_reset(stim_circuit, mid_circuit_reset)
-    detector_model = stim_circuit.detector_error_model(decompose_errors=True)
-
-    circuit_info = {
-        "basis": basis,
-        "stim_task": task,
-        "code_family": family,
-        "surface_code_variant": variant,
-        "distance": distance,
-        "rounds": rounds,
-        "mid_circuit_reset": mid_circuit_reset,
-        "num_qubits": stim_circuit.num_qubits,
-        "num_measurements": stim_circuit.num_measurements,
-        "num_detectors": stim_circuit.num_detectors,
-        "num_observables": stim_circuit.num_observables,
-        "num_ticks": count_flattened_ticks(stim_circuit),
-        "noise_model": noise.get("model", "no_noise"),
-        "noise_parameters": dict(noise.get("parameters", {})),
-        "stim_noise_kwargs": noise_kwargs,
-        "detector_model_num_errors": count_detector_model_errors(detector_model),
-    }
-    measurement_order = tuple(measurement_order_from_stim_circuit(stim_circuit))
-    return stim_circuit, detector_model, measurement_order, circuit_info
+    stim_circuit = apply_mid_circuit_reset(stim_circuit, str(code.get("mid_circuit_reset", "reset")))
+    return circuit_tuple_with_info(
+        stim_circuit,
+        code,
+        noise,
+        basis,
+        family,
+        stim_task=task,
+        surface_code_variant=variant,
+        stim_noise_kwargs=noise_kwargs,
+    )
 
 
 def _stim_noise_parameters(noise: dict[str, Any]) -> dict[str, float]:

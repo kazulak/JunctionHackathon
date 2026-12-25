@@ -175,10 +175,59 @@ def select_mapping_from_config(
     selectors = {
         "calibration_best_patch": select_calibration_best_patch,
         "calibration_routed_layout": select_calibration_routed_layout,
+        "calibration_best_chain": select_calibration_best_chain,
     }
     if strategy not in selectors:
         raise NotImplementedError(f"mapping strategy not implemented: {strategy}")
     return selectors[strategy](stim_circuit, stim_to_dense, calibration, **kwargs)
+
+
+def select_calibration_best_chain(
+    stim_circuit: stim.Circuit,
+    stim_to_dense: dict[int, int],
+    calibration: dict[str, Any],
+    weights: dict[str, float] | None = None,
+    options: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Lowest-error chain of coupled qubits for a repetition code, whose Stim qubits 0, 1, 2, ... form a line.
+
+    Beam search: chains grow by one qubit at a time and the `beam_width` cheapest are kept, so
+    the result is a good chain but not guaranteed to be the best one.
+    """
+    weights, options = weights or {}, options or {}
+    interactions, roles, hardware = _problem(stim_circuit, stim_to_dense, calibration, options)
+    line = sorted(stim_to_dense)
+    if set(interactions) != set(zip(line, line[1:], strict=False)):
+        raise ValueError("calibration_best_chain needs a circuit whose qubits interact along a line")
+    graph = build_hardware_graph(hardware)
+    width = int(options.get("beam_width", 5000))
+    two_qubit, worst = float(weights.get("two_qubit", 1.0)), float(weights.get("max_coupler", 0.0))
+
+    # (cost without the worst-coupler term, worst coupler error, chain)
+    beam = [(_node_error(hardware, label, roles[line[0]], weights), 0.0, (label,)) for label in hardware["qubits"]]
+    for previous, stim_qubit in zip(line, line[1:], strict=False):
+        grown = []
+        for cost, max_error, chain in beam:
+            for label in graph.neighbors(chain[-1]):
+                if label in chain:
+                    continue
+                error = hardware["couplers"][sorted_pair(chain[-1], label)]
+                step = _node_error(hardware, label, roles[stim_qubit], weights)
+                step += two_qubit * interactions[previous, stim_qubit] * error
+                grown.append((cost + step, max(max_error, error), (*chain, label)))
+        beam = sorted(grown, key=lambda item: (item[0] + worst * item[1], item[2]))[:width]
+    if not beam:
+        raise ValueError(f"no chain of {len(line)} coupled qubits is available")
+    selected = _score_assignment(
+        dict(zip(line, beam[0][2], strict=True)), stim_to_dense, interactions, roles, hardware, weights
+    )
+    return selected | {
+        "strategy": "calibration_best_chain",
+        "selection": "beam_search",
+        "source_schema": hardware["source_schema"],
+        "num_candidates": len(beam),
+        "excluded_qubits": hardware.get("excluded_qubits", []),
+    }
 
 
 def select_fixed_stim_to_hardware_patch(

@@ -13,6 +13,7 @@ def stim_to_qiskit_minimal(
     stim_circuit: stim.Circuit,
     omit_initial_resets: bool = False,
     group_measurements: bool = True,
+    merge_final_readout: bool = False,
 ) -> tuple:
     """Convert a Stim memory circuit to Qiskit, instruction by instruction.
 
@@ -31,6 +32,10 @@ def stim_to_qiskit_minimal(
     readout window only when no other operation on those qubits sits between them;
     emitting `measure, reset, measure, reset, ...` serializes the readouts.
 
+    `merge_final_readout` reads the last round's ancillas and the data qubits in one block
+    instead of two. Outcomes, their order and the detectors are the same; the data qubits
+    no longer wait for the ancilla readout to finish.
+
     Output:
         (qiskit_circuit, stim_to_dense, measurement_order)
     """
@@ -39,6 +44,7 @@ def stim_to_qiskit_minimal(
         _initial_reset_instruction_indices(flat) if omit_initial_resets else set()
     )
     future_qubits = qubits_used_later(flat, ignored=_STIM_SKIP)
+    final_block = _final_measurements(flat) if merge_final_readout else []
     stim_to_dense = dense_order(stim_circuit)
     qiskit_circuit = QuantumCircuit(len(stim_to_dense), stim_circuit.num_measurements)
 
@@ -52,6 +58,13 @@ def stim_to_qiskit_minimal(
         name = instruction.name
         if name in _STIM_SKIP:
             continue
+
+        if final_block and instruction_index == final_block[0]:
+            measurements = [flat[index] for index in final_block]
+            measurement_index = _final_readout_block(
+                qiskit_circuit, measurements, stim_to_dense, measurement_index, measurement_order
+            )
+            break
 
         if name in {"CX", "CZ"}:
             _two_qubit_or_controlled(qiskit_circuit, instruction, stim_to_dense, measurement_index)
@@ -116,6 +129,49 @@ def stim_to_qiskit_minimal(
         )
 
     return qiskit_circuit, stim_to_dense, measurement_order
+
+
+def _final_measurements(instructions: list[stim.CircuitInstruction]) -> list[int]:
+    """Indices of the measurements that end the circuit, with no operation between or after them."""
+    indices: list[int] = []
+    measured: set[int] = set()
+    for index in range(len(instructions) - 1, -1, -1):
+        if instructions[index].name in _STIM_SKIP:
+            continue
+        targets = set(_qubit_targets(instructions[index]))
+        if instructions[index].name not in {"M", "MX", "MR", "MRX"} or targets & measured:
+            break
+        measured |= targets
+        indices.insert(0, index)
+    return indices
+
+
+def _final_readout_block(
+    qiskit_circuit: QuantumCircuit,
+    instructions: list[stim.CircuitInstruction],
+    stim_to_dense: dict[int, int],
+    measurement_index: int,
+    measurement_order: list[int],
+) -> int:
+    """Measure the qubits of several final instructions together, in record order."""
+    targets = []
+    for instruction in instructions:
+        for qubit in _qubit_targets(instruction):
+            if instruction.name in {"MX", "MRX"}:
+                qiskit_circuit.h(stim_to_dense[qubit])
+            targets.append(qubit)
+    dense_targets = [stim_to_dense[qubit] for qubit in targets]
+    return _measurement_block(
+        qiskit_circuit,
+        targets,
+        dense_targets,
+        basis="z",
+        reset=False,
+        measurement_index=measurement_index,
+        measurement_order=measurement_order,
+        future_qubits=set(),
+        group_measurements=True,
+    )
 
 
 def _two_qubit_or_controlled(

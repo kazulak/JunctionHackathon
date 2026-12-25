@@ -56,7 +56,7 @@ DECODER_OPTIONS = {
 SECTION_KEYS = {
     "": {"experiment", "code", "backend", "noise", "decoder", "mapping", "artifacts", "_config_path"},
     "experiment": {"name", "description", "seed"},
-    "code": {"family", "distance", "rounds", "basis", "mid_circuit_reset"},
+    "code": {"family", "distance", "rounds", "basis", "mid_circuit_reset", "final_readout"},
     "backend": {"name", "shots", "options"},
     "noise": {"model", "parameters", "calibration_file", "options"},
     "noise.parameters": {"one_qubit_error", "two_qubit_error", "reset_error", "measurement_error", "idle_error"},
@@ -89,7 +89,7 @@ SECTION_KEYS = {
         "route_distance",
         "disconnected",
     },
-    "mapping.options": {"exclude_qubits", "allow_routing", "seed", "max_iterations"},
+    "mapping.options": {"exclude_qubits", "allow_routing", "seed", "max_iterations", "beam_width"},
     "mapping.hardware_patch": {"stim_to_hardware"},
     "artifacts": {"root", "save_raw_measurements", "save_syndromes", "save_report"},
 }

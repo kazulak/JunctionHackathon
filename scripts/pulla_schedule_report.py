@@ -112,15 +112,13 @@ def schedule_report(
     channel = next(iter(context["builder"].channels.values()))
     end_delay = float(settings.controllers.options.end_delay.value)
     rows = []
-    metrics_list = context.get("circuit_metrics", [None] * len(rounds))
+    metrics_list = context["spot_contexts"][0]["circuit_metrics"]  # one spot: nothing is swept
     for value, schedule, metrics in zip(rounds, schedules, metrics_list, strict=True):
         seconds = channel.duration_to_seconds(schedule.duration)
-        ops = {}
-        if metrics is not None:
-            ops = {
-                name: {impl: sum(counter.values()) for impl, counter in impls.items()}
-                for name, impls in metrics.gate_loci.items()
-            }
+        ops = {
+            name: {impl: sum(counter.values()) for impl, counter in impls.items()}
+            for name, impls in metrics.gate_loci.items()
+        }
         rows.append(
             {
                 "rounds": int(value),

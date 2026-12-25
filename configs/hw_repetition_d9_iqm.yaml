@@ -1,0 +1,70 @@
+# Distance-9 repetition code on a chain of 17 Emerald qubits (IQM hardware).
+# - memory_z corrects bit flips, memory_x corrects phase flips; neither is a full quantum memory.
+# - Distances 3, 5 and 7 are windows of the same chain and shots: scripts/repetition_distances.py.
+# - Same circuit design, noise settings and decoder as hw_d3_noreset_dd_iqm.yaml.
+#
+# Run:
+#   python scripts/sweep_rounds.py configs/hw_repetition_d9_iqm.yaml --rounds 1 9 3 --simulate 20000   # prediction
+#   python scripts/sweep_rounds.py configs/hw_repetition_d9_iqm.yaml --rounds 1 9 3 --preflight        # free
+#   python scripts/sweep_rounds.py configs/hw_repetition_d9_iqm.yaml --rounds 1 9 3                    # spends credits
+
+experiment:
+  name: hw_repetition_d9_iqm
+  description: Repetition code on a 17-qubit chain, no mid-circuit reset, DD, passive reset between shots.
+  seed: 1
+code:
+  family: repetition_code
+  distance: 9
+  rounds: 1
+  basis: both
+  mid_circuit_reset: none
+backend:
+  name: iqm_hardware
+  shots: 2000
+  options:
+    server_url: https://resonance.meetiqm.com
+    quantum_computer: emerald
+    optimization_level: 3
+    seed_transpiler: 11
+    routing_method: sabre
+    batch_submit: true
+    omit_initial_resets: true
+    group_measurements: true
+    dynamical_decoupling: true
+noise:
+  model: iqm_calibration
+  calibration_file: configs/calibration/emerald_2026-12-24T05_16_32Z.json
+  options:
+    apply_idle: true
+    route_error_multiplier: 1.0
+    qnd_scale: 0.0
+    idle_model: depolarize
+    round_duration_s: 1.30e-06
+    idle_t2: echo
+decoder:
+  name: pymatching_calibrated
+  options:
+    enable_correlations: true
+mapping:
+  strategy: calibration_best_chain
+  calibration_file: configs/calibration/emerald_2026-12-24T05_16_32Z.json
+  weights:
+    one_qubit: 1.0
+    two_qubit: 1.0
+    measurement: 1.0
+    reset: 1.0
+    idle: 1.0
+    qnd: 1.0
+    max_coupler: 10.0
+  options:
+    exclude_qubits:
+    - QB9
+    - QB25
+    - QB41
+    - QB46
+    - QB47
+artifacts:
+  root: results
+  save_raw_measurements: true
+  save_syndromes: true
+  save_report: true

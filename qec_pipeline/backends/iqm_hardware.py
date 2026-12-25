@@ -190,6 +190,7 @@ def prepare_iqm_request(
         stim_circuit,
         omit_initial_resets=omit_initial_resets,
         group_measurements=bool(options.get("group_measurements", True)),
+        merge_final_readout=circuit_info.get("final_readout") == "merged",
     )
     mapping_info = circuit_info.get("mapping")
     if mapping_info is None:
@@ -220,6 +221,7 @@ def prepare_iqm_request(
         "mapping_info": mapping_info,
         "omit_initial_resets": omit_initial_resets,
         "mid_circuit_reset": circuit_info.get("mid_circuit_reset", "reset"),
+        "final_readout": circuit_info.get("final_readout", "separate"),
     }
 
 
@@ -273,6 +275,7 @@ def _raw_info(backend: dict[str, Any], item: dict[str, Any], batch_index: int, b
         "physical_loci": item.get("physical_loci"),
         "omit_initial_resets": item["omit_initial_resets"],
         "mid_circuit_reset": item["mid_circuit_reset"],
+        "final_readout": item.get("final_readout", "separate"),
         "compilation_options": _compilation_options_record(backend.get("options", {}) or {}),
         "stim_to_dense": item["stim_to_dense"],
         "meas_order": item["meas_order"],

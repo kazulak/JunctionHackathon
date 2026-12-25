@@ -68,7 +68,7 @@ Each component is a function registered by name in its package `__init__.py` and
 
 | Component | Signature | Registry | YAML | Available |
 | --- | --- | --- | --- | --- |
-| Code | `build(code, noise, basis) -> (stim_circuit, detector_model, measurement_order, circuit_info)` | `qec_pipeline/codes/__init__.py` | `code.family` | `surface_code`, `surface_code_iqm`, `surface_code_unrotated` |
+| Code | `build(code, noise, basis) -> (stim_circuit, detector_model, measurement_order, circuit_info)` | `qec_pipeline/codes/__init__.py` | `code.family` | `surface_code`, `surface_code_iqm`, `surface_code_unrotated`, `repetition_code` |
 | Decoder | `decode(decoder, circuit, syndromes) -> (predicted, failures, ler, uncertainty, info)` | `qec_pipeline/decoders/__init__.py` | `decoder.name` | `observable_rate`, `pymatching`, `pymatching_calibrated`, `pymatching_auto`, `pymatching_pij` |
 | Backend | `run(backend, circuit) -> (measurements, counts, raw_info)` | `qec_pipeline/backends/__init__.py` | `backend.name` | `simulator`, `iqm_hardware` |
 

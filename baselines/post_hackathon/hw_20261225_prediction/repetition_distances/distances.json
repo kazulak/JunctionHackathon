@@ -1,0 +1,431 @@
+{
+  "per_round": [
+    {
+      "basis": "memory_z",
+      "distance": 3,
+      "error_per_round": 0.0037171425929965435,
+      "note": null,
+      "suppression": null,
+      "uncertainty": 6.180279628333314e-05
+    },
+    {
+      "basis": "memory_z",
+      "distance": 5,
+      "error_per_round": 0.0006632934026624449,
+      "note": null,
+      "suppression": 5.604069900403074,
+      "uncertainty": 6.845015130436198e-05
+    },
+    {
+      "basis": "memory_z",
+      "distance": 7,
+      "error_per_round": 0.00010087026730542312,
+      "note": "too few errors to fit the amplitude; fixed to 1",
+      "suppression": 6.575707791613873,
+      "uncertainty": 8.654466952299686e-06
+    },
+    {
+      "basis": "memory_z",
+      "distance": 9,
+      "error_per_round": 1.852287608426227e-05,
+      "note": "too few errors to fit the amplitude; fixed to 1",
+      "suppression": 5.445713011659473,
+      "uncertainty": 3.7048855014393023e-06
+    },
+    {
+      "basis": "memory_x",
+      "distance": 3,
+      "error_per_round": 0.0037241819031177004,
+      "note": null,
+      "suppression": null,
+      "uncertainty": 6.194247063949711e-05
+    },
+    {
+      "basis": "memory_x",
+      "distance": 5,
+      "error_per_round": 0.0007438264792050638,
+      "note": null,
+      "suppression": 5.00678855517187,
+      "uncertainty": 6.68833002909807e-05
+    },
+    {
+      "basis": "memory_x",
+      "distance": 7,
+      "error_per_round": null,
+      "note": "saturated: amplitude at its bound, the points do not follow an exponential decay",
+      "suppression": null,
+      "uncertainty": null
+    },
+    {
+      "basis": "memory_x",
+      "distance": 9,
+      "error_per_round": 1.1853636453234235e-05,
+      "note": "too few errors to fit the amplitude; fixed to 1",
+      "suppression": null,
+      "uncertainty": 2.9635412532533727e-06
+    }
+  ],
+  "rows": [
+    {
+      "basis": "memory_z",
+      "distance": 3,
+      "ler": 0.001962857142857143,
+      "rounds": 1,
+      "shots": 50000,
+      "uncertainty": 9.525735795673717e-05,
+      "window_ler": [
+        0.00182,
+        0.00202,
+        0.002,
+        0.00162,
+        0.00198,
+        0.00258,
+        0.00172
+      ],
+      "windows": 7
+    },
+    {
+      "basis": "memory_z",
+      "distance": 5,
+      "ler": 0.00016399999999999997,
+      "rounds": 1,
+      "shots": 50000,
+      "uncertainty": 3.416814422821351e-05,
+      "window_ler": [
+        8e-05,
+        0.00016,
+        0.00018,
+        0.00026,
+        0.00014
+      ],
+      "windows": 5
+    },
+    {
+      "basis": "memory_z",
+      "distance": 7,
+      "ler": 0.0,
+      "rounds": 1,
+      "shots": 50000,
+      "uncertainty": 0.0,
+      "window_ler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "windows": 3
+    },
+    {
+      "basis": "memory_z",
+      "distance": 9,
+      "ler": 0.0,
+      "rounds": 1,
+      "shots": 50000,
+      "uncertainty": 0.0,
+      "window_ler": [
+        0.0
+      ],
+      "windows": 1
+    },
+    {
+      "basis": "memory_x",
+      "distance": 3,
+      "ler": 0.0020685714285714283,
+      "rounds": 1,
+      "shots": 50000,
+      "uncertainty": 9.610863241400221e-05,
+      "window_ler": [
+        0.0019,
+        0.0024,
+        0.00258,
+        0.00228,
+        0.00194,
+        0.0018,
+        0.00158
+      ],
+      "windows": 7
+    },
+    {
+      "basis": "memory_x",
+      "distance": 5,
+      "ler": 0.000116,
+      "rounds": 1,
+      "shots": 50000,
+      "uncertainty": 2.5607242725447818e-05,
+      "window_ler": [
+        0.00014,
+        0.00012,
+        0.00014,
+        0.0001,
+        8e-05
+      ],
+      "windows": 5
+    },
+    {
+      "basis": "memory_x",
+      "distance": 7,
+      "ler": 6.666666666666667e-06,
+      "rounds": 1,
+      "shots": 50000,
+      "uncertainty": 6.6665999996666636e-06,
+      "window_ler": [
+        0.0,
+        0.0,
+        2e-05
+      ],
+      "windows": 3
+    },
+    {
+      "basis": "memory_x",
+      "distance": 9,
+      "ler": 0.0,
+      "rounds": 1,
+      "shots": 50000,
+      "uncertainty": 0.0,
+      "window_ler": [
+        0.0
+      ],
+      "windows": 1
+    },
+    {
+      "basis": "memory_z",
+      "distance": 3,
+      "ler": 0.030694285714285712,
+      "rounds": 9,
+      "shots": 50000,
+      "uncertainty": 0.00035334851870846915,
+      "window_ler": [
+        0.02434,
+        0.03506,
+        0.0336,
+        0.03074,
+        0.03252,
+        0.03164,
+        0.02696
+      ],
+      "windows": 7
+    },
+    {
+      "basis": "memory_z",
+      "distance": 5,
+      "ler": 0.004716000000000001,
+      "rounds": 9,
+      "shots": 50000,
+      "uncertainty": 0.0001781324981018343,
+      "window_ler": [
+        0.0042,
+        0.00526,
+        0.00556,
+        0.00478,
+        0.00378
+      ],
+      "windows": 5
+    },
+    {
+      "basis": "memory_z",
+      "distance": 7,
+      "ler": 0.0007666666666666666,
+      "rounds": 9,
+      "shots": 50000,
+      "uncertainty": 8.812503743104012e-05,
+      "window_ler": [
+        0.00086,
+        0.00074,
+        0.0007
+      ],
+      "windows": 3
+    },
+    {
+      "basis": "memory_z",
+      "distance": 9,
+      "ler": 0.00014,
+      "rounds": 9,
+      "shots": 50000,
+      "uncertainty": 5.291132203980543e-05,
+      "window_ler": [
+        0.00014
+      ],
+      "windows": 1
+    },
+    {
+      "basis": "memory_x",
+      "distance": 3,
+      "ler": 0.030082857142857144,
+      "rounds": 9,
+      "shots": 50000,
+      "uncertainty": 0.00034969144626632886,
+      "window_ler": [
+        0.02412,
+        0.03472,
+        0.03316,
+        0.0297,
+        0.03192,
+        0.03044,
+        0.02652
+      ],
+      "windows": 7
+    },
+    {
+      "basis": "memory_x",
+      "distance": 5,
+      "ler": 0.0040680000000000004,
+      "rounds": 9,
+      "shots": 50000,
+      "uncertainty": 0.0001622005780507579,
+      "window_ler": [
+        0.00296,
+        0.0045,
+        0.00508,
+        0.004,
+        0.0038
+      ],
+      "windows": 5
+    },
+    {
+      "basis": "memory_x",
+      "distance": 7,
+      "ler": 0.00048,
+      "rounds": 9,
+      "shots": 50000,
+      "uncertainty": 6.8603958421589e-05,
+      "window_ler": [
+        0.00036,
+        0.00058,
+        0.0005
+      ],
+      "windows": 3
+    },
+    {
+      "basis": "memory_x",
+      "distance": 9,
+      "ler": 4e-05,
+      "rounds": 9,
+      "shots": 50000,
+      "uncertainty": 2.828370555637999e-05,
+      "window_ler": [
+        4e-05
+      ],
+      "windows": 1
+    },
+    {
+      "basis": "memory_z",
+      "distance": 3,
+      "ler": 0.05813142857142857,
+      "rounds": 17,
+      "shots": 50000,
+      "uncertainty": 0.0004749290445821935,
+      "window_ler": [
+        0.04572,
+        0.06546,
+        0.06332,
+        0.05724,
+        0.06124,
+        0.06118,
+        0.05276
+      ],
+      "windows": 7
+    },
+    {
+      "basis": "memory_z",
+      "distance": 5,
+      "ler": 0.009948,
+      "rounds": 17,
+      "shots": 50000,
+      "uncertainty": 0.0002645840999002019,
+      "window_ler": [
+        0.00764,
+        0.01114,
+        0.01202,
+        0.01026,
+        0.00868
+      ],
+      "windows": 5
+    },
+    {
+      "basis": "memory_z",
+      "distance": 7,
+      "ler": 0.001953333333333333,
+      "rounds": 17,
+      "shots": 50000,
+      "uncertainty": 0.0001474649517682083,
+      "window_ler": [
+        0.0018,
+        0.0023,
+        0.00176
+      ],
+      "windows": 3
+    },
+    {
+      "basis": "memory_z",
+      "distance": 9,
+      "ler": 0.00036,
+      "rounds": 17,
+      "shots": 50000,
+      "uncertainty": 8.483753886104899e-05,
+      "window_ler": [
+        0.00036
+      ],
+      "windows": 1
+    },
+    {
+      "basis": "memory_x",
+      "distance": 3,
+      "ler": 0.05902285714285714,
+      "rounds": 17,
+      "shots": 50000,
+      "uncertainty": 0.00048168870225234777,
+      "window_ler": [
+        0.04526,
+        0.06684,
+        0.06454,
+        0.05878,
+        0.06246,
+        0.06176,
+        0.05352
+      ],
+      "windows": 7
+    },
+    {
+      "basis": "memory_x",
+      "distance": 5,
+      "ler": 0.00994,
+      "rounds": 17,
+      "shots": 50000,
+      "uncertainty": 0.00026118179109578066,
+      "window_ler": [
+        0.0077,
+        0.01128,
+        0.01232,
+        0.00978,
+        0.00862
+      ],
+      "windows": 5
+    },
+    {
+      "basis": "memory_x",
+      "distance": 7,
+      "ler": 0.0018533333333333331,
+      "rounds": 17,
+      "shots": 50000,
+      "uncertainty": 0.00014211956155919483,
+      "window_ler": [
+        0.0016,
+        0.00228,
+        0.00168
+      ],
+      "windows": 3
+    },
+    {
+      "basis": "memory_x",
+      "distance": 9,
+      "ler": 0.00028,
+      "rounds": 17,
+      "shots": 50000,
+      "uncertainty": 7.482267036132835e-05,
+      "window_ler": [
+        0.00028
+      ],
+      "windows": 1
+    }
+  ],
+  "source": "results/hw_repetition_d9_iqm__simulated_rounds_sweep/20261225T002426_878957Z"
+}
